@@ -1,1023 +1,2245 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Discrete Mathematics · Algorithms (Rosen) Visualizer</title>
-<style>
-  :root {
-    --bg: #f4f7fb;
-    --surface: #ffffff;
-    --surface-2: #f8fafc;
-    --border: #dbe2ee;
-    --text: #172033;
-    --muted: #64748b;
-    --accent: #4f46e5;
-    --accent-soft: #eef2ff;
-    --compare: #f59e0b;
-    --compare-bg: #fef3c7;
-    --found: #10b981;
-    --found-bg: #d1fae5;
-    --sorted: #3b82f6;
-    --sorted-bg: #dbeafe;
-    --discarded: #94a3b8;
-    --discarded-bg: #f1f5f9;
-    --cell-h: 54px;
-    --radius: 14px;
-    --shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
-  }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discrete Mathematics · Algorithms (Rosen) Visualizer</title>
+    <style>
+      :root {
+        --bg: #f4f7fb;
+        --surface: #ffffff;
+        --surface-2: #f8fafc;
+        --border: #dbe2ee;
+        --text: #172033;
+        --muted: #64748b;
+        --accent: #4f46e5;
+        --accent-soft: #eef2ff;
+        --compare: #f59e0b;
+        --compare-bg: #fef3c7;
+        --found: #10b981;
+        --found-bg: #d1fae5;
+        --sorted: #3b82f6;
+        --sorted-bg: #dbeafe;
+        --discarded: #94a3b8;
+        --discarded-bg: #f1f5f9;
+        --cell-h: 54px;
+        --radius: 14px;
+        --shadow:
+          0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+      }
 
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.5; -webkit-font-smoothing: antialiased;
-  }
-  button, input { font: inherit; }
-  button { cursor: pointer; }
-  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      code,
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
 
-  .app { max-width: 1320px; margin: 0 auto; padding: 26px 20px 48px; }
+      .app {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 26px 20px 48px;
+      }
 
-  /* ---------- Header ---------- */
-  header.top { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700;
-    letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
-    background: var(--accent-soft); padding: 5px 10px; border-radius: 999px;
-  }
-  h1 { margin: 10px 0 4px; font-size: clamp(23px, 3vw, 33px); letter-spacing: -.02em; }
-  .subtitle { margin: 0; color: var(--muted); font-size: 13.5px; }
-  .header-meta { display: flex; gap: 8px; flex-wrap: wrap; }
-  .pill { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-size: 12px; color: var(--muted); box-shadow: var(--shadow); }
-  .pill strong { color: var(--text); }
+      /* ---------- Header ---------- */
+      header.top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 5px 10px;
+        border-radius: 999px;
+      }
+      h1 {
+        margin: 10px 0 4px;
+        font-size: clamp(23px, 3vw, 33px);
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .header-meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 7px 12px;
+        font-size: 12px;
+        color: var(--muted);
+        box-shadow: var(--shadow);
+      }
+      .pill strong {
+        color: var(--text);
+      }
 
-  /* ---------- Shared card ---------- */
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
-  .tabs-card, .input-card { padding: 15px 18px; margin-bottom: 16px; }
+      /* ---------- Shared card ---------- */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .tabs-card,
+      .input-card {
+        padding: 15px 18px;
+        margin-bottom: 16px;
+      }
 
-  /* ---------- Tabs ---------- */
-  .tab-groups { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
-  .tab-group-title { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-  .tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tab {
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-    border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 650;
-    transition: all .18s ease; display: inline-flex; align-items: center; gap: 7px;
-  }
-  .tab:hover { border-color: #b9c6dd; background: #fff; transform: translateY(-1px); }
-  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(79,70,229,.25); }
-  .tab .num { font-size: 10px; font-weight: 800; opacity: .75; border: 1px solid currentColor; border-radius: 5px; padding: 0 4px; line-height: 15px; }
+      /* ---------- Tabs ---------- */
+      .tab-groups {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .tab-group-title {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .tab-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tab {
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 9px 12px;
+        font-size: 12.5px;
+        font-weight: 650;
+        transition: all 0.18s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .tab:hover {
+        border-color: #b9c6dd;
+        background: #fff;
+        transform: translateY(-1px);
+      }
+      .tab.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+      }
+      .tab .num {
+        font-size: 10px;
+        font-weight: 800;
+        opacity: 0.75;
+        border: 1px solid currentColor;
+        border-radius: 5px;
+        padding: 0 4px;
+        line-height: 15px;
+      }
 
-  /* ---------- Inputs ---------- */
-  .input-grid { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: end; }
-  .field label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .field input {
-    width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
-    color: var(--text); background: var(--surface-2); font-size: 14px; outline: none;
-    transition: border-color .18s, box-shadow .18s;
-  }
-  .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,70,229,.12); background: #fff; }
-  #arrayInput { min-width: 250px; }
-  #targetInput { width: 110px; }
-  .btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 650; transition: all .18s; white-space: nowrap; }
-  .btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-  .notice { margin-top: 12px; padding: 9px 12px; border-radius: 9px; font-size: 12.5px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
-  .notice.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
-  .hidden { display: none !important; }
+      /* ---------- Inputs ---------- */
+      .input-grid {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 14px;
+        align-items: end;
+      }
+      .field label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .field input {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        color: var(--text);
+        background: var(--surface-2);
+        font-size: 14px;
+        outline: none;
+        transition:
+          border-color 0.18s,
+          box-shadow 0.18s;
+      }
+      .field input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+        background: #fff;
+      }
+      #arrayInput {
+        min-width: 250px;
+      }
+      #targetInput {
+        width: 110px;
+      }
+      .btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 13px;
+        font-weight: 650;
+        transition: all 0.18s;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .notice {
+        margin-top: 12px;
+        padding: 9px 12px;
+        border-radius: 9px;
+        font-size: 12.5px;
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        color: #92400e;
+      }
+      .notice.ok {
+        background: #ecfdf5;
+        border-color: #a7f3d0;
+        color: #065f46;
+      }
+      .hidden {
+        display: none !important;
+      }
 
-  /* ---------- Main grid ---------- */
-  .main-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
-  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 18px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
-  .card-head h2 { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-  .chip { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
-  .chip.neutral { background: #f1f5f9; color: var(--muted); }
+      /* ---------- Main grid ---------- */
+      .main-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 18px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface-2);
+      }
+      .card-head h2 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .chip {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 9px;
+        border-radius: 7px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        white-space: nowrap;
+      }
+      .chip.neutral {
+        background: #f1f5f9;
+        color: var(--muted);
+      }
 
-  /* ---------- Stage ---------- */
-  .stage-wrap { padding: 8px 10px 0; overflow-x: auto; }
-  .stage { position: relative; min-height: 156px; }
-  .track { position: relative; height: 156px; margin: 0 auto; }
-  .layer { position: absolute; inset: 0; pointer-events: none; }
-  .slot-index {
-    position: absolute; top: 100px; text-align: center; font-size: 11px; color: var(--muted);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-  .block { position: absolute; top: 40px; transition: transform .38s cubic-bezier(.22,.8,.28,1); will-change: transform; }
-  .block-face {
-    height: var(--cell-h); display: flex; align-items: center; justify-content: center;
-    border-radius: 11px; font-weight: 750; font-size: 16px; background: #fff;
-    border: 2px solid #cbd5e1; color: var(--text); box-shadow: 0 2px 6px rgba(15,23,42,.06);
-    font-variant-numeric: tabular-nums;
-    transition: background .25s, border-color .25s, color .25s, box-shadow .25s, transform .25s;
-  }
-  .block.compare .block-face { background: var(--compare-bg); border-color: var(--compare); color: #92400e; box-shadow: 0 0 0 4px rgba(245,158,11,.16), 0 4px 12px rgba(245,158,11,.2); transform: translateY(-4px) scale(1.04); }
-  .block.found .block-face { background: var(--found-bg); border-color: var(--found); color: #065f46; box-shadow: 0 0 0 4px rgba(16,185,129,.16), 0 4px 12px rgba(16,185,129,.2); transform: translateY(-3px) scale(1.03); }
-  .block.sorted .block-face { background: var(--sorted-bg); border-color: var(--sorted); color: #1e40af; }
-  .block.discarded .block-face { background: var(--discarded-bg); border-color: #cbd5e1; color: #94a3b8; opacity: .5; box-shadow: none; }
-  .block.hole .block-face { background: repeating-linear-gradient(45deg,#f8fafc,#f8fafc 6px,#eef2f7 6px,#eef2f7 12px); border: 2px dashed #cbd5e1; color: transparent; }
+      /* ---------- Stage ---------- */
+      .stage-wrap {
+        padding: 8px 10px 0;
+        overflow-x: auto;
+      }
+      .stage {
+        position: relative;
+        min-height: 156px;
+      }
+      .track {
+        position: relative;
+        height: 156px;
+        margin: 0 auto;
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .slot-index {
+        position: absolute;
+        top: 100px;
+        text-align: center;
+        font-size: 11px;
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .block {
+        position: absolute;
+        top: 40px;
+        transition: transform 0.38s cubic-bezier(0.22, 0.8, 0.28, 1);
+        will-change: transform;
+      }
+      .block-face {
+        height: var(--cell-h);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 11px;
+        font-weight: 750;
+        font-size: 16px;
+        background: #fff;
+        border: 2px solid #cbd5e1;
+        color: var(--text);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        font-variant-numeric: tabular-nums;
+        transition:
+          background 0.25s,
+          border-color 0.25s,
+          color 0.25s,
+          box-shadow 0.25s,
+          transform 0.25s;
+      }
+      .block.compare .block-face {
+        background: var(--compare-bg);
+        border-color: var(--compare);
+        color: #92400e;
+        box-shadow:
+          0 0 0 4px rgba(245, 158, 11, 0.16),
+          0 4px 12px rgba(245, 158, 11, 0.2);
+        transform: translateY(-4px) scale(1.04);
+      }
+      .block.found .block-face {
+        background: var(--found-bg);
+        border-color: var(--found);
+        color: #065f46;
+        box-shadow:
+          0 0 0 4px rgba(16, 185, 129, 0.16),
+          0 4px 12px rgba(16, 185, 129, 0.2);
+        transform: translateY(-3px) scale(1.03);
+      }
+      .block.sorted .block-face {
+        background: var(--sorted-bg);
+        border-color: var(--sorted);
+        color: #1e40af;
+      }
+      .block.discarded .block-face {
+        background: var(--discarded-bg);
+        border-color: #cbd5e1;
+        color: #94a3b8;
+        opacity: 0.5;
+        box-shadow: none;
+      }
+      .block.hole .block-face {
+        background: repeating-linear-gradient(
+          45deg,
+          #f8fafc,
+          #f8fafc 6px,
+          #eef2f7 6px,
+          #eef2f7 12px
+        );
+        border: 2px dashed #cbd5e1;
+        color: transparent;
+      }
 
-  .pointer {
-    position: absolute; top: 0; min-width: 30px; height: 20px; padding: 0 5px;
-    display: flex; align-items: center; justify-content: center; border-radius: 6px;
-    font-size: 10px; font-weight: 850; color: #fff; box-shadow: 0 2px 6px rgba(15,23,42,.16);
-    transition: transform .38s cubic-bezier(.22,.8,.28,1); will-change: transform;
-  }
-  .pointer[data-name="i"] { background: #7c3aed; }
-  .pointer[data-name="j"] { background: #0284c7; }
-  .pointer[data-name="j+1"] { background: #0891b2; }
-  .pointer[data-name="m"] { background: #d97706; }
-  .pointer[data-name="max"] { background: #059669; }
-  .pointer[data-name="x"] { background: #e11d48; }
-  .pointer[data-name="location"] { background: #0d9488; }
-  .pointer[data-name="k"] { background: #db2777; }
+      .pointer {
+        position: absolute;
+        top: 0;
+        min-width: 30px;
+        height: 20px;
+        padding: 0 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        font-size: 10px;
+        font-weight: 850;
+        color: #fff;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+        transition: transform 0.38s cubic-bezier(0.22, 0.8, 0.28, 1);
+        will-change: transform;
+      }
+      .pointer[data-name="i"] {
+        background: #7c3aed;
+      }
+      .pointer[data-name="j"] {
+        background: #0284c7;
+      }
+      .pointer[data-name="j+1"] {
+        background: #0891b2;
+      }
+      .pointer[data-name="m"] {
+        background: #d97706;
+      }
+      .pointer[data-name="max"] {
+        background: #059669;
+      }
+      .pointer[data-name="x"] {
+        background: #e11d48;
+      }
+      .pointer[data-name="location"] {
+        background: #0d9488;
+      }
+      .pointer[data-name="k"] {
+        background: #db2777;
+      }
 
-  .temp-box {
-    position: absolute; top: 124px; height: 24px; padding: 0 8px;
-    display: flex; align-items: center; gap: 5px; border-radius: 7px;
-    background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412;
-    font-size: 11px; font-weight: 800; white-space: nowrap;
-    box-shadow: 0 2px 6px rgba(154,52,18,.1);
-    transition: transform .38s cubic-bezier(.22,.8,.28,1);
-  }
-  .temp-box span { font-size: 9px; opacity: .75; }
+      .temp-box {
+        position: absolute;
+        top: 124px;
+        height: 24px;
+        padding: 0 8px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        border-radius: 7px;
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        color: #9a3412;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+        box-shadow: 0 2px 6px rgba(154, 52, 18, 0.1);
+        transition: transform 0.38s cubic-bezier(0.22, 0.8, 0.28, 1);
+      }
+      .temp-box span {
+        font-size: 9px;
+        opacity: 0.75;
+      }
 
-  .vars-strip { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 18px 0; }
-  .var-chip {
-    display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 9px;
-    border-radius: 8px; background: #f8fafc; border: 1px solid var(--border); font-size: 12px;
-  }
-  .var-chip .vn { font-size: 10px; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .var-chip .vv { font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); font-variant-numeric: tabular-nums; }
-  .var-chip.highlight { background: var(--accent-soft); border-color: #c7d2fe; }
-  .var-chip.highlight .vn { color: var(--accent); }
+      .vars-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 18px 0;
+      }
+      .var-chip {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 6px;
+        padding: 5px 9px;
+        border-radius: 8px;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        font-size: 12px;
+      }
+      .var-chip .vn {
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .var-chip .vv {
+        font-weight: 800;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+      .var-chip.highlight {
+        background: var(--accent-soft);
+        border-color: #c7d2fe;
+      }
+      .var-chip.highlight .vn {
+        color: var(--accent);
+      }
 
-  .explain { margin: 12px 18px 14px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); border-left: 4px solid var(--accent); font-size: 13.5px; color: #312e81; min-height: 46px; display: flex; align-items: center; }
-  .explain .tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-right: 10px; flex: none; }
-  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 12px 18px; border-top: 1px solid var(--border); background: var(--surface-2); }
-  .legend-item { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--muted); }
-  .swatch { width: 13px; height: 13px; border-radius: 4px; border: 2px solid; }
-  .swatch.default { background:#fff; border-color:#cbd5e1; }
-  .swatch.compare { background:var(--compare-bg); border-color:var(--compare); }
-  .swatch.found { background:var(--found-bg); border-color:var(--found); }
-  .swatch.sorted { background:var(--sorted-bg); border-color:var(--sorted); }
-  .swatch.discarded { background:var(--discarded-bg); border-color:#cbd5e1; opacity:.6; }
+      .explain {
+        margin: 12px 18px 14px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: var(--accent-soft);
+        border-left: 4px solid var(--accent);
+        font-size: 13.5px;
+        color: #312e81;
+        min-height: 46px;
+        display: flex;
+        align-items: center;
+      }
+      .explain .tag {
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        margin-right: 10px;
+        flex: none;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        padding: 12px 18px;
+        border-top: 1px solid var(--border);
+        background: var(--surface-2);
+      }
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .swatch {
+        width: 13px;
+        height: 13px;
+        border-radius: 4px;
+        border: 2px solid;
+      }
+      .swatch.default {
+        background: #fff;
+        border-color: #cbd5e1;
+      }
+      .swatch.compare {
+        background: var(--compare-bg);
+        border-color: var(--compare);
+      }
+      .swatch.found {
+        background: var(--found-bg);
+        border-color: var(--found);
+      }
+      .swatch.sorted {
+        background: var(--sorted-bg);
+        border-color: var(--sorted);
+      }
+      .swatch.discarded {
+        background: var(--discarded-bg);
+        border-color: #cbd5e1;
+        opacity: 0.6;
+      }
 
-  /* ---------- Playback ---------- */
-  .playback { margin-top: 16px; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .playback .group { display: flex; gap: 8px; align-items: center; }
-  .icon-btn { min-width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; transition: all .18s; }
-  .icon-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-  .icon-btn:disabled { opacity: .38; cursor: not-allowed; }
-  .icon-btn.play { min-width: 106px; background: var(--accent); border-color: var(--accent); color: #fff; }
-  .icon-btn.play:hover { background: #4338ca; color: #fff; }
-  .progress-wrap { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-  .progress-text { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .progress-track { width: 130px; height: 7px; border-radius: 99px; background: #e8edf6; overflow: hidden; }
-  .progress-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s ease; }
-  .speed-wrap { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; color: var(--muted); }
-  input[type="range"] { accent-color: var(--accent); width: 120px; cursor: pointer; }
-  .kbd-hint { font-size: 11px; color: var(--muted); }
-  kbd { background: var(--surface-2); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; font-size: 10px; font-family: inherit; color: var(--text); }
+      /* ---------- Playback ---------- */
+      .playback {
+        margin-top: 16px;
+        padding: 14px 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .playback .group {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .icon-btn {
+        min-width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 15px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.18s;
+      }
+      .icon-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .icon-btn:disabled {
+        opacity: 0.38;
+        cursor: not-allowed;
+      }
+      .icon-btn.play {
+        min-width: 106px;
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .icon-btn.play:hover {
+        background: #4338ca;
+        color: #fff;
+      }
+      .progress-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+      }
+      .progress-text {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .progress-track {
+        width: 130px;
+        height: 7px;
+        border-radius: 99px;
+        background: #e8edf6;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: var(--accent);
+        border-radius: 99px;
+        transition: width 0.3s ease;
+      }
+      .speed-wrap {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      input[type="range"] {
+        accent-color: var(--accent);
+        width: 120px;
+        cursor: pointer;
+      }
+      .kbd-hint {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      kbd {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-bottom-width: 2px;
+        border-radius: 5px;
+        padding: 1px 5px;
+        font-size: 10px;
+        font-family: inherit;
+        color: var(--text);
+      }
 
-  /* ---------- Stats ---------- */
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
-  .stat { padding: 13px 15px; }
-  .stat .label { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .stat .value { font-size: 23px; font-weight: 800; margin-top: 5px; font-variant-numeric: tabular-nums; }
-  .stat .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .stat.complexity .value { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      /* ---------- Stats ---------- */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .stat {
+        padding: 13px 15px;
+      }
+      .stat .label {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .stat .value {
+        font-size: 23px;
+        font-weight: 800;
+        margin-top: 5px;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat .sub {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .stat.complexity .value {
+        color: var(--accent);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
 
-  /* ---------- Pseudocode ---------- */
-  .pseudo-scroll { overflow-x: auto; }
-  .pseudo-list { list-style: none; margin: 0; padding: 8px 10px 12px; min-width: max-content; }
-  .pseudo-line { display: flex; gap: 12px; padding: 6px 10px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: #334155; border-left: 3px solid transparent; transition: background .2s, border-color .2s, color .2s; }
-  .pseudo-line .ln { color: #94a3b8; min-width: 16px; text-align: right; user-select: none; font-size: 11px; }
-  .pseudo-line code { white-space: pre; font: inherit; }
-  .pseudo-line.active { background: var(--accent-soft); border-left-color: var(--accent); color: #312e81; font-weight: 700; }
-  .pseudo-line.active .ln { color: var(--accent); }
-  .insight { margin: 0 12px 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
-  .insight strong { color: var(--text); }
-  .note { font-size: 11px; color: var(--muted); padding: 0 18px 12px; }
+      /* ---------- Pseudocode ---------- */
+      .pseudo-scroll {
+        overflow-x: auto;
+      }
+      .pseudo-list {
+        list-style: none;
+        margin: 0;
+        padding: 8px 10px 12px;
+        min-width: max-content;
+      }
+      .pseudo-line {
+        display: flex;
+        gap: 12px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        color: #334155;
+        border-left: 3px solid transparent;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .pseudo-line .ln {
+        color: #94a3b8;
+        min-width: 16px;
+        text-align: right;
+        user-select: none;
+        font-size: 11px;
+      }
+      .pseudo-line code {
+        white-space: pre;
+        font: inherit;
+      }
+      .pseudo-line.active {
+        background: var(--accent-soft);
+        border-left-color: var(--accent);
+        color: #312e81;
+        font-weight: 700;
+      }
+      .pseudo-line.active .ln {
+        color: var(--accent);
+      }
+      .insight {
+        margin: 0 12px 12px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .insight strong {
+        color: var(--text);
+      }
+      .note {
+        font-size: 11px;
+        color: var(--muted);
+        padding: 0 18px 12px;
+      }
 
-  footer { margin-top: 22px; text-align: center; font-size: 11.5px; color: var(--muted); }
+      footer {
+        margin-top: 22px;
+        text-align: center;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
 
-  @media (max-width: 980px) {
-    .main-grid { grid-template-columns: 1fr; }
-    .progress-wrap { margin-left: 0; }
-  }
-  @media (max-width: 700px) {
-    .app { padding: 18px 12px 36px; }
-    .tab-groups { grid-template-columns: 1fr; gap: 12px; }
-    .input-grid { grid-template-columns: 1fr; align-items: stretch; }
-    .btn { width: 100%; }
-    .stats { grid-template-columns: 1fr 1fr; }
-    .stat.complexity { grid-column: 1 / -1; }
-    .progress-wrap { width: 100%; }
-    .progress-track { flex: 1; width: auto; }
-    .speed-wrap { width: 100%; }
-    input[type="range"] { flex: 1; }
-  }
-</style>
-</head>
-<body>
-<div class="app">
-
-  <header class="top">
-    <div>
-      <span class="eyebrow">Discrete Mathematics · Chapter: Algorithms</span>
-      <h1>Algorithm Visualizer</h1>
-      <p class="subtitle">Rosen-style pseudocode with <strong>1-based indexing</strong> — every step is pre-computed and reversible.</p>
-    </div>
-    <div class="header-meta">
-      <span class="pill"><strong>5</strong> algorithms</span>
-      <span class="pill"><strong>3</strong> categories</span>
-      <span class="pill">Snapshot engine</span>
-    </div>
-  </header>
-
-  <section class="tabs-card card">
-    <div class="tab-groups">
-      <div><div class="tab-group-title">Basic</div><div class="tab-group" id="tabs-basic"></div></div>
-      <div><div class="tab-group-title">Searching Algorithms</div><div class="tab-group" id="tabs-search"></div></div>
-      <div><div class="tab-group-title">Sorting Algorithms</div><div class="tab-group" id="tabs-sort"></div></div>
-    </div>
-  </section>
-
-  <section class="input-card card">
-    <div class="input-grid">
-      <div class="field">
-        <label for="arrayInput">Sequence a₁, a₂, … , aₙ (comma or space separated)</label>
-        <input id="arrayInput" type="text" value="12, 5, 23, 8, 17, 3" spellcheck="false" autocomplete="off" />
-      </div>
-      <div class="field hidden" id="targetWrap">
-        <label for="targetInput">Target value (x)</label>
-        <input id="targetInput" type="number" value="8" />
-      </div>
-      <button class="btn" id="randomizeBtn">🎲 Randomize</button>
-    </div>
-    <div class="notice hidden" id="notice"></div>
-  </section>
-
-  <div class="main-grid">
-    <div>
-      <section class="card">
-        <div class="card-head">
-          <h2>Visual Stage</h2>
-          <span class="chip neutral" id="algoChip">Find Maximum</span>
+      @media (max-width: 980px) {
+        .main-grid {
+          grid-template-columns: 1fr;
+        }
+        .progress-wrap {
+          margin-left: 0;
+        }
+      }
+      @media (max-width: 700px) {
+        .app {
+          padding: 18px 12px 36px;
+        }
+        .tab-groups {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .input-grid {
+          grid-template-columns: 1fr;
+          align-items: stretch;
+        }
+        .btn {
+          width: 100%;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stat.complexity {
+          grid-column: 1 / -1;
+        }
+        .progress-wrap {
+          width: 100%;
+        }
+        .progress-track {
+          flex: 1;
+          width: auto;
+        }
+        .speed-wrap {
+          width: 100%;
+        }
+        input[type="range"] {
+          flex: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div>
+          <span class="eyebrow"
+            >Discrete Mathematics · Chapter: Algorithms</span
+          >
+          <h1>Algorithm Visualizer</h1>
+          <p class="subtitle">
+            Rosen-style pseudocode with <strong>1-based indexing</strong> —
+            every step is pre-computed and reversible.
+          </p>
         </div>
+        <div class="header-meta">
+          <span class="pill"><strong>5</strong> algorithms</span>
+          <span class="pill"><strong>3</strong> categories</span>
+          <span class="pill">Snapshot engine</span>
+        </div>
+      </header>
 
-        <div class="stage-wrap">
-          <div class="stage" id="stage">
-            <div class="track" id="track">
-              <div class="layer" id="indexLayer"></div>
-              <div class="layer" id="blockLayer"></div>
-              <div class="layer" id="pointerLayer"></div>
-              <div class="layer" id="tempLayer"></div>
+      <section class="tabs-card card">
+        <div class="tab-groups">
+          <div>
+            <div class="tab-group-title">Basic</div>
+            <div class="tab-group" id="tabs-basic"></div>
+          </div>
+          <div>
+            <div class="tab-group-title">Searching Algorithms</div>
+            <div class="tab-group" id="tabs-search"></div>
+          </div>
+          <div>
+            <div class="tab-group-title">Sorting Algorithms</div>
+            <div class="tab-group" id="tabs-sort"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="input-card card">
+        <div class="input-grid">
+          <div class="field">
+            <label for="arrayInput"
+              >Sequence a₁, a₂, … , aₙ (comma or space separated)</label
+            >
+            <input
+              id="arrayInput"
+              type="text"
+              value="12, 5, 23, 8, 17, 3"
+              spellcheck="false"
+              autocomplete="off"
+            />
+          </div>
+          <div class="field hidden" id="targetWrap">
+            <label for="targetInput">Target value (x)</label>
+            <input id="targetInput" type="number" value="8" />
+          </div>
+          <button class="btn" id="randomizeBtn">🎲 Randomize</button>
+        </div>
+        <div class="notice hidden" id="notice"></div>
+      </section>
+
+      <div class="main-grid">
+        <div>
+          <section class="card">
+            <div class="card-head">
+              <h2>Visual Stage</h2>
+              <span class="chip neutral" id="algoChip">Find Maximum</span>
+            </div>
+
+            <div class="stage-wrap">
+              <div class="stage" id="stage">
+                <div class="track" id="track">
+                  <div class="layer" id="indexLayer"></div>
+                  <div class="layer" id="blockLayer"></div>
+                  <div class="layer" id="pointerLayer"></div>
+                  <div class="layer" id="tempLayer"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="vars-strip" id="varsStrip"></div>
+            <div class="explain">
+              <span class="tag">Step</span><span id="explanation"></span>
+            </div>
+
+            <div class="legend">
+              <span class="legend-item"
+                ><span class="swatch default"></span>Default</span
+              >
+              <span class="legend-item"
+                ><span class="swatch compare"></span>Comparing / Active</span
+              >
+              <span class="legend-item"
+                ><span class="swatch found"></span>Current max / Found
+                target</span
+              >
+              <span class="legend-item"
+                ><span class="swatch sorted"></span>Sorted / Locked</span
+              >
+              <span class="legend-item"
+                ><span class="swatch discarded"></span>Discarded / Out of
+                interval</span
+              >
+            </div>
+          </section>
+
+          <section class="playback card">
+            <div class="group">
+              <button class="icon-btn play" id="playBtn">▶ Play</button>
+              <button class="icon-btn" id="prevBtn" title="Previous step (←)">
+                ◀
+              </button>
+              <button class="icon-btn" id="nextBtn" title="Next step (→)">
+                ▶
+              </button>
+              <button
+                class="icon-btn"
+                id="resetBtn"
+                title="Reset to first step"
+              >
+                ↺
+              </button>
+            </div>
+            <div class="speed-wrap">
+              <span>Speed</span>
+              <input
+                type="range"
+                id="speedSlider"
+                min="0.5"
+                max="2.5"
+                step="0.1"
+                value="1"
+              />
+              <span id="speedLabel">1.0×</span>
+            </div>
+            <div class="progress-wrap">
+              <span class="progress-text" id="progressText">Step 1 / 1</span>
+              <div class="progress-track">
+                <div
+                  class="progress-fill"
+                  id="progressFill"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+            <div class="kbd-hint">
+              <kbd>Space</kbd> play/pause · <kbd>←</kbd><kbd>→</kbd> step
+            </div>
+          </section>
+
+          <div class="stats">
+            <div class="stat card">
+              <div class="label">Comparisons</div>
+              <div class="value" id="statComparisons">0</div>
+              <div class="sub">live count</div>
+            </div>
+            <div class="stat card">
+              <div class="label" id="statSecondLabel">Interchanges</div>
+              <div class="value" id="statSecond">—</div>
+              <div class="sub" id="statSecondSub">not applicable</div>
+            </div>
+            <div class="stat card complexity">
+              <div class="label">Time Complexity</div>
+              <div class="value" id="statComplexity">O(n)</div>
+              <div class="sub" id="statComplexitySub">Θ(n)</div>
             </div>
           </div>
         </div>
 
-        <div class="vars-strip" id="varsStrip"></div>
-        <div class="explain"><span class="tag">Step</span><span id="explanation"></span></div>
-
-        <div class="legend">
-          <span class="legend-item"><span class="swatch default"></span>Default</span>
-          <span class="legend-item"><span class="swatch compare"></span>Comparing / Active</span>
-          <span class="legend-item"><span class="swatch found"></span>Current max / Found target</span>
-          <span class="legend-item"><span class="swatch sorted"></span>Sorted / Locked</span>
-          <span class="legend-item"><span class="swatch discarded"></span>Discarded / Out of interval</span>
+        <div>
+          <section class="card">
+            <div class="card-head">
+              <h2>Pseudocode</h2>
+              <span class="chip" id="lineChip">Line 1</span>
+            </div>
+            <div class="pseudo-scroll">
+              <ol class="pseudo-list" id="pseudoList"></ol>
+            </div>
+            <div class="insight" id="insight"></div>
+            <div class="note">
+              Exact Rosen pseudocode · highlighted line = currently executing
+              statement.
+            </div>
+          </section>
         </div>
-      </section>
-
-      <section class="playback card">
-        <div class="group">
-          <button class="icon-btn play" id="playBtn">▶ Play</button>
-          <button class="icon-btn" id="prevBtn" title="Previous step (←)">◀</button>
-          <button class="icon-btn" id="nextBtn" title="Next step (→)">▶</button>
-          <button class="icon-btn" id="resetBtn" title="Reset to first step">↺</button>
-        </div>
-        <div class="speed-wrap">
-          <span>Speed</span>
-          <input type="range" id="speedSlider" min="0.5" max="2.5" step="0.1" value="1" />
-          <span id="speedLabel">1.0×</span>
-        </div>
-        <div class="progress-wrap">
-          <span class="progress-text" id="progressText">Step 1 / 1</span>
-          <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
-        </div>
-        <div class="kbd-hint"><kbd>Space</kbd> play/pause · <kbd>←</kbd><kbd>→</kbd> step</div>
-      </section>
-
-      <div class="stats">
-        <div class="stat card"><div class="label">Comparisons</div><div class="value" id="statComparisons">0</div><div class="sub">live count</div></div>
-        <div class="stat card"><div class="label" id="statSecondLabel">Interchanges</div><div class="value" id="statSecond">—</div><div class="sub" id="statSecondSub">not applicable</div></div>
-        <div class="stat card complexity"><div class="label">Time Complexity</div><div class="value" id="statComplexity">O(n)</div><div class="sub" id="statComplexitySub">Θ(n)</div></div>
       </div>
+
+      <footer>
+        Subscripts a₁ … aₙ follow the textbook · Positions shown are 1 through n
+        · <<شير في الخير>>
+      </footer>
     </div>
 
-    <div>
-      <section class="card">
-        <div class="card-head">
-          <h2>Pseudocode</h2>
-          <span class="chip" id="lineChip">Line 1</span>
-        </div>
-        <div class="pseudo-scroll"><ol class="pseudo-list" id="pseudoList"></ol></div>
-        <div class="insight" id="insight"></div>
-        <div class="note">Exact Rosen pseudocode · highlighted line = currently executing statement.</div>
-      </section>
-    </div>
-  </div>
+    <script>
+      (function () {
+        "use strict";
 
-  <footer>Subscripts a₁ … aₙ follow the textbook · Positions shown are 1 through n · Plain HTML, CSS &amp; JavaScript</footer>
-</div>
-
-<script>
-(function () {
-  "use strict";
-
-  /* ============================================================
+        /* ============================================================
      1. Exact pseudocode (verbatim) + metadata
      ============================================================ */
-  const ALGOS = {
-    max: {
-      name: "Find Maximum Element", short: "Find Maximum", group: "basic", search: false,
-      complexity: "O(n)", complexitySub: "n − 1 comparisons",
-      vars: ["max", "i"],
-      pseudo: [
-        "procedure max(a₁, a₂, … , aₙ: integers)",
-        "max := a₁",
-        "for i := 2 to n",
-        "    if max < aᵢ then max := aᵢ",
-        "return max {max is the largest element}"
-      ],
-      insight: "<strong>Algorithm 1.</strong> Initialize <code>max := a₁</code>, then test <code>max &lt; aᵢ</code> for i = 2, …, n. When the test is true, update max. The final value is the largest element of the sequence."
-    },
-    linear: {
-      name: "Linear Search", short: "Linear Search", group: "search", search: true,
-      complexity: "O(n)", complexitySub: "worst case: x at end / absent",
-      vars: ["x", "i", "location"],
-      pseudo: [
-        "procedure linear search(x: integer, a₁, a₂, … , aₙ: distinct integers)",
-        "i := 1",
-        "while (i ≤ n and x ≠ aᵢ)",
-        "    i := i + 1",
-        "if i ≤ n then location := i",
-        "else location := 0",
-        "return location {location is the subscript of the term that equals x, or is 0 if x is not found}"
-      ],
-      insight: "<strong>Algorithm 2.</strong> Compare x with a₁, a₂, … until a match is found or the sequence ends. Returns the 1-based subscript of x, or 0 when x is absent."
-    },
-    binary: {
-      name: "Binary Search", short: "Binary Search", group: "search", search: true,
-      complexity: "O(log n)", complexitySub: "interval halves each iteration",
-      vars: ["x", "i", "j", "m", "location"],
-      pseudo: [
-        "procedure binary search(x: integer, a₁, a₂, … , aₙ: increasing integers)",
-        "i := 1 {i is left endpoint of search interval}",
-        "j := n {j is right endpoint of search interval}",
-        "while i < j",
-        "    m := ⌊(i + j) / 2⌋",
-        "    if x > aₘ then i := m + 1",
-        "    else j := m",
-        "if x = aᵢ then location := i",
-        "else location := 0",
-        "return location {location is the subscript i of the term aᵢ equal to x, or 0 if x is not found}"
-      ],
-      insight: "<strong>Algorithm 3.</strong> Requires an <em>increasing</em> sequence. Maintain interval [i, j]; compare x with aₘ and discard the half that cannot contain x. When i = j, test aᵢ directly."
-    },
-    bubble: {
-      name: "Bubble Sort", short: "Bubble Sort", group: "sort", search: false,
-      complexity: "O(n²)", complexitySub: "Θ(n²) comparisons",
-      vars: ["i", "j"],
-      pseudo: [
-        "procedure bubblesort(a₁, … , aₙ: real numbers with n ≥ 2)",
-        "for i := 1 to n − 1",
-        "    for j := 1 to n − i",
-        "        if aⱼ > aⱼ₊₁ then interchange aⱼ and aⱼ₊₁",
-        "{a₁, … , aₙ is in increasing order}"
-      ],
-      insight: "<strong>Algorithm 4.</strong> Each pass compares adjacent terms aⱼ and aⱼ₊₁ and interchanges them when out of order. After pass i, the term at position n − i + 1 is locked in its final place."
-    },
-    insertion: {
-      name: "Insertion Sort", short: "Insertion Sort", group: "sort", search: false,
-      complexity: "O(n²)", complexitySub: "O(n) when nearly sorted",
-      vars: ["i", "j", "temp"],
-      pseudo: [
-        "procedure insertion sort(a₁, a₂, … , aₙ: real numbers with n ≥ 2)",
-        "for i := 2 to n",
-        "    temp := aᵢ",
-        "    j := i − 1",
-        "    while (j ≥ 1 and aⱼ > temp)",
-        "        aⱼ₊₁ := aⱼ",
-        "        j := j − 1",
-        "    aⱼ₊₁ := temp",
-        "{a₁, … , aₙ is in increasing order}"
-      ],
-      insight: "<strong>Algorithm 5.</strong> Hold <code>temp := aᵢ</code> aside, shift every larger aⱼ one position right via <code>aⱼ₊₁ := aⱼ</code>, then write <code>aⱼ₊₁ := temp</code> into the gap — like inserting a card into a sorted hand."
-    }
-  };
+        const ALGOS = {
+          max: {
+            name: "Find Maximum Element",
+            short: "Find Maximum",
+            group: "basic",
+            search: false,
+            complexity: "O(n)",
+            complexitySub: "n − 1 comparisons",
+            vars: ["max", "i"],
+            pseudo: [
+              "procedure max(a₁, a₂, … , aₙ: integers)",
+              "max := a₁",
+              "for i := 2 to n",
+              "    if max < aᵢ then max := aᵢ",
+              "return max {max is the largest element}",
+            ],
+            insight:
+              "<strong>Algorithm 1.</strong> Initialize <code>max := a₁</code>, then test <code>max &lt; aᵢ</code> for i = 2, …, n. When the test is true, update max. The final value is the largest element of the sequence.",
+          },
+          linear: {
+            name: "Linear Search",
+            short: "Linear Search",
+            group: "search",
+            search: true,
+            complexity: "O(n)",
+            complexitySub: "worst case: x at end / absent",
+            vars: ["x", "i", "location"],
+            pseudo: [
+              "procedure linear search(x: integer, a₁, a₂, … , aₙ: distinct integers)",
+              "i := 1",
+              "while (i ≤ n and x ≠ aᵢ)",
+              "    i := i + 1",
+              "if i ≤ n then location := i",
+              "else location := 0",
+              "return location {location is the subscript of the term that equals x, or is 0 if x is not found}",
+            ],
+            insight:
+              "<strong>Algorithm 2.</strong> Compare x with a₁, a₂, … until a match is found or the sequence ends. Returns the 1-based subscript of x, or 0 when x is absent.",
+          },
+          binary: {
+            name: "Binary Search",
+            short: "Binary Search",
+            group: "search",
+            search: true,
+            complexity: "O(log n)",
+            complexitySub: "interval halves each iteration",
+            vars: ["x", "i", "j", "m", "location"],
+            pseudo: [
+              "procedure binary search(x: integer, a₁, a₂, … , aₙ: increasing integers)",
+              "i := 1 {i is left endpoint of search interval}",
+              "j := n {j is right endpoint of search interval}",
+              "while i < j",
+              "    m := ⌊(i + j) / 2⌋",
+              "    if x > aₘ then i := m + 1",
+              "    else j := m",
+              "if x = aᵢ then location := i",
+              "else location := 0",
+              "return location {location is the subscript i of the term aᵢ equal to x, or 0 if x is not found}",
+            ],
+            insight:
+              "<strong>Algorithm 3.</strong> Requires an <em>increasing</em> sequence. Maintain interval [i, j]; compare x with aₘ and discard the half that cannot contain x. When i = j, test aᵢ directly.",
+          },
+          bubble: {
+            name: "Bubble Sort",
+            short: "Bubble Sort",
+            group: "sort",
+            search: false,
+            complexity: "O(n²)",
+            complexitySub: "Θ(n²) comparisons",
+            vars: ["i", "j"],
+            pseudo: [
+              "procedure bubblesort(a₁, … , aₙ: real numbers with n ≥ 2)",
+              "for i := 1 to n − 1",
+              "    for j := 1 to n − i",
+              "        if aⱼ > aⱼ₊₁ then interchange aⱼ and aⱼ₊₁",
+              "{a₁, … , aₙ is in increasing order}",
+            ],
+            insight:
+              "<strong>Algorithm 4.</strong> Each pass compares adjacent terms aⱼ and aⱼ₊₁ and interchanges them when out of order. After pass i, the term at position n − i + 1 is locked in its final place.",
+          },
+          insertion: {
+            name: "Insertion Sort",
+            short: "Insertion Sort",
+            group: "sort",
+            search: false,
+            complexity: "O(n²)",
+            complexitySub: "O(n) when nearly sorted",
+            vars: ["i", "j", "temp"],
+            pseudo: [
+              "procedure insertion sort(a₁, a₂, … , aₙ: real numbers with n ≥ 2)",
+              "for i := 2 to n",
+              "    temp := aᵢ",
+              "    j := i − 1",
+              "    while (j ≥ 1 and aⱼ > temp)",
+              "        aⱼ₊₁ := aⱼ",
+              "        j := j − 1",
+              "    aⱼ₊₁ := temp",
+              "{a₁, … , aₙ is in increasing order}",
+            ],
+            insight:
+              "<strong>Algorithm 5.</strong> Hold <code>temp := aᵢ</code> aside, shift every larger aⱼ one position right via <code>aⱼ₊₁ := aⱼ</code>, then write <code>aⱼ₊₁ := temp</code> into the gap — like inserting a card into a sorted hand.",
+          },
+        };
 
-  const TAB_NUM = { max: "1", linear: "2", binary: "3", bubble: "4", insertion: "5" };
-  const POINTER_ORDER = ["i", "j", "j+1", "m", "max", "x", "location"];
-  const SUB_DIGITS = { "0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉" };
-  const BASE_INTERVAL = 950;
-  const MAX_ITEMS = 24;
+        const TAB_NUM = {
+          max: "1",
+          linear: "2",
+          binary: "3",
+          bubble: "4",
+          insertion: "5",
+        };
+        const POINTER_ORDER = ["i", "j", "j+1", "m", "max", "x", "location"];
+        const SUB_DIGITS = {
+          0: "₀",
+          1: "₁",
+          2: "₂",
+          3: "₃",
+          4: "₄",
+          5: "₅",
+          6: "₆",
+          7: "₇",
+          8: "₈",
+          9: "₉",
+        };
+        const BASE_INTERVAL = 950;
+        const MAX_ITEMS = 24;
 
-  function sub(n) { return String(n).split("").map(d => SUB_DIGITS[d]).join(""); }
+        function sub(n) {
+          return String(n)
+            .split("")
+            .map((d) => SUB_DIGITS[d])
+            .join("");
+        }
 
-  /* ============================================================
+        /* ============================================================
      2. DOM + state
      ============================================================ */
-  const $ = (id) => document.getElementById(id);
-  const dom = {
-    arrayInput: $("arrayInput"), targetInput: $("targetInput"), targetWrap: $("targetWrap"),
-    randomizeBtn: $("randomizeBtn"), notice: $("notice"),
-    stage: $("stage"), track: $("track"), indexLayer: $("indexLayer"), blockLayer: $("blockLayer"),
-    pointerLayer: $("pointerLayer"), tempLayer: $("tempLayer"), varsStrip: $("varsStrip"),
-    explanation: $("explanation"), algoChip: $("algoChip"),
-    playBtn: $("playBtn"), prevBtn: $("prevBtn"), nextBtn: $("nextBtn"), resetBtn: $("resetBtn"),
-    speedSlider: $("speedSlider"), speedLabel: $("speedLabel"),
-    progressText: $("progressText"), progressFill: $("progressFill"),
-    statComparisons: $("statComparisons"), statSecond: $("statSecond"),
-    statSecondLabel: $("statSecondLabel"), statSecondSub: $("statSecondSub"),
-    statComplexity: $("statComplexity"), statComplexitySub: $("statComplexitySub"),
-    pseudoList: $("pseudoList"), lineChip: $("lineChip"), insight: $("insight")
-  };
+        const $ = (id) => document.getElementById(id);
+        const dom = {
+          arrayInput: $("arrayInput"),
+          targetInput: $("targetInput"),
+          targetWrap: $("targetWrap"),
+          randomizeBtn: $("randomizeBtn"),
+          notice: $("notice"),
+          stage: $("stage"),
+          track: $("track"),
+          indexLayer: $("indexLayer"),
+          blockLayer: $("blockLayer"),
+          pointerLayer: $("pointerLayer"),
+          tempLayer: $("tempLayer"),
+          varsStrip: $("varsStrip"),
+          explanation: $("explanation"),
+          algoChip: $("algoChip"),
+          playBtn: $("playBtn"),
+          prevBtn: $("prevBtn"),
+          nextBtn: $("nextBtn"),
+          resetBtn: $("resetBtn"),
+          speedSlider: $("speedSlider"),
+          speedLabel: $("speedLabel"),
+          progressText: $("progressText"),
+          progressFill: $("progressFill"),
+          statComparisons: $("statComparisons"),
+          statSecond: $("statSecond"),
+          statSecondLabel: $("statSecondLabel"),
+          statSecondSub: $("statSecondSub"),
+          statComplexity: $("statComplexity"),
+          statComplexitySub: $("statComplexitySub"),
+          pseudoList: $("pseudoList"),
+          lineChip: $("lineChip"),
+          insight: $("insight"),
+        };
 
-  const state = {
-    algo: "max", steps: [], current: 0, playing: false, timer: null, speed: 1, notice: "",
-    blockNodes: new Map(), pointerNodes: new Map(), tempNode: null
-  };
+        const state = {
+          algo: "max",
+          steps: [],
+          current: 0,
+          playing: false,
+          timer: null,
+          speed: 1,
+          notice: "",
+          blockNodes: new Map(),
+          pointerNodes: new Map(),
+          tempNode: null,
+        };
 
-  /* ============================================================
+        /* ============================================================
      3. Snapshot engine — all steps pre-computed, 1-based positions
      ============================================================ */
-  function buildSteps(algoKey, values, target) {
-    let arr = values.map((v, i) => ({ id: "e" + i, value: v }));
-    let uid = values.length;
-    const n = arr.length;
-    const steps = [];
-    const stats = { comparisons: 0, interchanges: 0, shifts: 0 };
-    const discarded = new Set();
-    const locked = new Set();
-    let vars = {};
-    let notice = "";
+        function buildSteps(algoKey, values, target) {
+          let arr = values.map((v, i) => ({ id: "e" + i, value: v }));
+          let uid = values.length;
+          const n = arr.length;
+          const steps = [];
+          const stats = { comparisons: 0, interchanges: 0, shifts: 0 };
+          const discarded = new Set();
+          const locked = new Set();
+          let vars = {};
+          let notice = "";
 
-    const at = (p) => arr[p - 1];
-    const put = (p, item) => { arr[p - 1] = item; };
-    const makeHole = () => ({ id: "h" + (uid++), value: null, hole: true });
+          const at = (p) => arr[p - 1];
+          const put = (p, item) => {
+            arr[p - 1] = item;
+          };
+          const makeHole = () => ({ id: "h" + uid++, value: null, hole: true });
 
-    function snap(o) {
-      o = o || {};
-      const highlights = {};
-      discarded.forEach(p => { highlights[p] = "discarded"; });
-      locked.forEach(p => { highlights[p] = "sorted"; });
-      if (o.highlights) Object.assign(highlights, o.highlights);
-      steps.push({
-        array: arr.map(x => ({ id: x.id, value: x.value, hole: !!x.hole })),
-        highlights: highlights,
-        pointers: Object.assign({}, o.pointers || {}),
-        vars: Object.assign({}, vars, o.vars || {}),
-        hold: o.hold || null,
-        line: o.line || 0,
-        explanation: o.explanation || "",
-        stats: Object.assign({}, stats)
-      });
-    }
-
-    /* ---- Algorithm 1: max ---- */
-    function buildMax() {
-      let maxVal = at(1).value, maxPos = 1;
-      vars = { max: maxVal, i: "—" };
-      snap({ line: 1, pointers: { max: 1 }, highlights: { 1: "found" },
-        explanation: "max := a₁ = " + maxVal + ". The first term is the initial maximum." });
-      for (let i = 2; i <= n; i++) {
-        vars.i = i;
-        snap({ line: 2, pointers: { i: i, max: maxPos }, highlights: { [i]: "compare", [maxPos]: "found" },
-          explanation: "for i := " + i + ". Consider a" + sub(i) + " = " + at(i).value + "." });
-        stats.comparisons++;
-        const better = maxVal < at(i).value;
-        snap({ line: 3, pointers: { i: i, max: maxPos }, highlights: { [i]: "compare", [maxPos]: "found" },
-          explanation: "Compare max (" + maxVal + ") < a" + sub(i) + " (" + at(i).value + ") → " + (better ? "true." : "false.") });
-        if (better) {
-          maxVal = at(i).value; maxPos = i; vars.max = maxVal;
-          snap({ line: 3, pointers: { i: i, max: maxPos }, highlights: { [maxPos]: "found" },
-            explanation: "Updating max := a" + sub(i) + " = " + maxVal + "." });
-        } else {
-          snap({ line: 3, pointers: { i: i, max: maxPos }, highlights: { [maxPos]: "found" },
-            explanation: "Keep max = " + maxVal + "; no assignment made." });
-        }
-        discarded.add(i);
-      }
-      snap({ line: 4, pointers: { max: maxPos }, highlights: { [maxPos]: "found" },
-        explanation: "return max = " + maxVal + " — the largest element, at position " + maxPos + "." });
-    }
-
-    /* ---- Algorithm 2: linear search ---- */
-    function buildLinear() {
-      vars = { x: target, i: 1, location: "—" };
-      snap({ line: 1, pointers: { i: 1, x: 1 }, highlights: { 1: "compare" },
-        explanation: "i := 1. Search for x = " + target + " starting at a₁." });
-      let found = false;
-      for (let i = 1; i <= n; i++) {
-        vars.i = i;
-        snap({ line: 2, pointers: { i: i, x: i }, highlights: { [i]: "compare" },
-          explanation: "while: i = " + i + " ≤ " + n + " and x = " + target + " ≠ a" + sub(i) + " = " + at(i).value + "?" });
-        stats.comparisons++;
-        if (at(i).value === target) {
-          vars.location = i;
-          snap({ line: 4, pointers: { i: i, x: i, location: i }, highlights: { [i]: "found" },
-            explanation: "Match: i ≤ n, so location := i = " + i + " (x = a" + sub(i) + ")." });
-          snap({ line: 6, pointers: { location: i, x: i, i: i }, highlights: { [i]: "found" },
-            explanation: "return location = " + i + "." });
-          found = true;
-          break;
-        }
-        snap({ line: 3, pointers: { i: i, x: i }, highlights: { [i]: "compare" },
-          explanation: "No match at a" + sub(i) + " → i := i + 1 = " + (i + 1) + "." });
-        discarded.add(i);
-      }
-      if (!found) {
-        vars.i = n + 1; vars.location = 0;
-        snap({ line: 5, pointers: {},
-          explanation: "i = " + (n + 1) + " > " + n + ", so location := 0 (x is not in the sequence)." });
-        snap({ line: 6, pointers: {},
-          explanation: "return location = 0." });
-      }
-    }
-
-    /* ---- Algorithm 3: binary search (Rosen: while i < j) ---- */
-    function buildBinary() {
-      const original = arr.map(o => o.value);
-      arr.sort((a, b) => a.value - b.value);
-      const sortedValues = arr.map(o => o.value);
-      const alreadySorted = original.every((v, k) => v === sortedValues[k]);
-      notice = alreadySorted
-        ? "Input is already increasing — Binary Search can begin directly."
-        : "Input was not increasing. Sequence sorted into increasing order before Binary Search.";
-
-      vars = { x: target, i: 1, j: n, m: "—", location: "—" };
-      snap({ line: 1, pointers: { i: 1, j: n, x: 1 },
-        explanation: "i := 1 — left endpoint of the search interval [1, " + n + "]." });
-      snap({ line: 2, pointers: { i: 1, j: n, x: 1 },
-        explanation: "j := n = " + n + " — right endpoint of the search interval [1, " + n + "]." });
-
-      let i = 1, j = n;
-      while (i < j) {
-        snap({ line: 3, pointers: { i: i, j: j, x: i },
-          explanation: "while i < j: " + i + " < " + j + " is true — continue in interval [" + i + ", " + j + "]." });
-        const m = Math.floor((i + j) / 2);
-        vars.m = m;
-        snap({ line: 4, pointers: { i: i, j: j, m: m, x: m }, highlights: { [m]: "compare" },
-          explanation: "m := ⌊(i + j)/2⌋ = ⌊(" + i + " + " + j + ")/2⌋ = " + m + "." });
-        stats.comparisons++;
-        const v = at(m).value;
-        if (target > v) {
-          const oldJ = j;
-          snap({ line: 5, pointers: { i: i, j: j, m: m, x: m }, highlights: { [m]: "compare" },
-            explanation: "x = " + target + " > a" + sub(m) + " = " + v + " is true — discard positions 1…" + m + "." });
-          for (let p = 1; p <= m; p++) discarded.add(p);
-          i = m + 1; vars.i = i;
-          snap({ line: 5, pointers: { i: i, j: j, m: m, x: m },
-            explanation: "i := m + 1 = " + i + ". New interval [" + i + ", " + oldJ + "]." });
-        } else {
-          snap({ line: 6, pointers: { i: i, j: j, m: m, x: m }, highlights: { [m]: "compare" },
-            explanation: "x = " + target + " > a" + sub(m) + " = " + v + " is false — discard positions " + (m + 1) + "…" + j + "." });
-          for (let p = m + 1; p <= j; p++) discarded.add(p);
-          j = m; vars.j = j;
-          snap({ line: 6, pointers: { i: i, j: j, m: m, x: m },
-            explanation: "j := m = " + j + ". New interval [" + i + ", " + j + "]." });
-        }
-      }
-      stats.comparisons++;
-      snap({ line: 7, pointers: { i: i, j: j, x: i }, highlights: { [i]: "compare" },
-        explanation: "i = j = " + i + ". Test: x = " + target + " = a" + sub(i) + " = " + at(i).value + "?" });
-      if (target === at(i).value) {
-        vars.location = i;
-        snap({ line: 7, pointers: { i: i, j: j, x: i, location: i }, highlights: { [i]: "found" },
-          explanation: "True — location := i = " + i + "." });
-      } else {
-        vars.location = 0;
-        snap({ line: 8, pointers: { i: i, j: j, x: i },
-          explanation: "False — location := 0 (x is not in the sequence)." });
-      }
-      snap({ line: 9, pointers: vars.location === 0 ? {} : { location: vars.location },
-        highlights: vars.location === 0 ? {} : { [vars.location]: "found" },
-        explanation: "return location = " + vars.location + "." });
-    }
-
-    /* ---- Algorithm 4: bubble sort ---- */
-    function buildBubble() {
-      vars = { i: "—", j: "—" };
-      snap({ line: 0, explanation: "procedure bubblesort with n = " + n + " (n ≥ 2)." });
-      for (let i = 1; i <= n - 1; i++) {
-        vars.i = i; vars.j = "—";
-        snap({ line: 1, pointers: { i: i },
-          explanation: "for i := " + i + " to n − 1 — pass " + i + " pushes the largest remaining term to position " + (n - i + 1) + "." });
-        for (let j = 1; j <= n - i; j++) {
-          vars.j = j;
-          const v1 = at(j).value, v2 = at(j + 1).value;
-          snap({ line: 2, pointers: { i: i, j: j, "j+1": j + 1 }, highlights: { [j]: "compare", [j + 1]: "compare" },
-            explanation: "for j := " + j + " to n − i = " + (n - i) + ". Examine a" + sub(j) + " = " + v1 + " and a" + sub(j + 1) + " = " + v2 + "." });
-          stats.comparisons++;
-          if (v1 > v2) {
-            const a1 = at(j), a2 = at(j + 1);
-            put(j, a2); put(j + 1, a1);
-            stats.interchanges++;
-            snap({ line: 3, pointers: { i: i, j: j, "j+1": j + 1 }, highlights: { [j]: "found", [j + 1]: "compare" },
-              explanation: "a" + sub(j) + " (" + v1 + ") > a" + sub(j + 1) + " (" + v2 + ") → interchange a" + sub(j) + " and a" + sub(j + 1) + "." });
-          } else {
-            snap({ line: 3, pointers: { i: i, j: j, "j+1": j + 1 }, highlights: { [j]: "compare", [j + 1]: "compare" },
-              explanation: "a" + sub(j) + " (" + v1 + ") ≤ a" + sub(j + 1) + " (" + v2 + ") → no interchange." });
+          function snap(o) {
+            o = o || {};
+            const highlights = {};
+            discarded.forEach((p) => {
+              highlights[p] = "discarded";
+            });
+            locked.forEach((p) => {
+              highlights[p] = "sorted";
+            });
+            if (o.highlights) Object.assign(highlights, o.highlights);
+            steps.push({
+              array: arr.map((x) => ({
+                id: x.id,
+                value: x.value,
+                hole: !!x.hole,
+              })),
+              highlights: highlights,
+              pointers: Object.assign({}, o.pointers || {}),
+              vars: Object.assign({}, vars, o.vars || {}),
+              hold: o.hold || null,
+              line: o.line || 0,
+              explanation: o.explanation || "",
+              stats: Object.assign({}, stats),
+            });
           }
+
+          /* ---- Algorithm 1: max ---- */
+          function buildMax() {
+            let maxVal = at(1).value,
+              maxPos = 1;
+            vars = { max: maxVal, i: "—" };
+            snap({
+              line: 1,
+              pointers: { max: 1 },
+              highlights: { 1: "found" },
+              explanation:
+                "max := a₁ = " +
+                maxVal +
+                ". The first term is the initial maximum.",
+            });
+            for (let i = 2; i <= n; i++) {
+              vars.i = i;
+              snap({
+                line: 2,
+                pointers: { i: i, max: maxPos },
+                highlights: { [i]: "compare", [maxPos]: "found" },
+                explanation:
+                  "for i := " +
+                  i +
+                  ". Consider a" +
+                  sub(i) +
+                  " = " +
+                  at(i).value +
+                  ".",
+              });
+              stats.comparisons++;
+              const better = maxVal < at(i).value;
+              snap({
+                line: 3,
+                pointers: { i: i, max: maxPos },
+                highlights: { [i]: "compare", [maxPos]: "found" },
+                explanation:
+                  "Compare max (" +
+                  maxVal +
+                  ") < a" +
+                  sub(i) +
+                  " (" +
+                  at(i).value +
+                  ") → " +
+                  (better ? "true." : "false."),
+              });
+              if (better) {
+                maxVal = at(i).value;
+                maxPos = i;
+                vars.max = maxVal;
+                snap({
+                  line: 3,
+                  pointers: { i: i, max: maxPos },
+                  highlights: { [maxPos]: "found" },
+                  explanation:
+                    "Updating max := a" + sub(i) + " = " + maxVal + ".",
+                });
+              } else {
+                snap({
+                  line: 3,
+                  pointers: { i: i, max: maxPos },
+                  highlights: { [maxPos]: "found" },
+                  explanation: "Keep max = " + maxVal + "; no assignment made.",
+                });
+              }
+              discarded.add(i);
+            }
+            snap({
+              line: 4,
+              pointers: { max: maxPos },
+              highlights: { [maxPos]: "found" },
+              explanation:
+                "return max = " +
+                maxVal +
+                " — the largest element, at position " +
+                maxPos +
+                ".",
+            });
+          }
+
+          /* ---- Algorithm 2: linear search ---- */
+          function buildLinear() {
+            vars = { x: target, i: 1, location: "—" };
+            snap({
+              line: 1,
+              pointers: { i: 1, x: 1 },
+              highlights: { 1: "compare" },
+              explanation:
+                "i := 1. Search for x = " + target + " starting at a₁.",
+            });
+            let found = false;
+            for (let i = 1; i <= n; i++) {
+              vars.i = i;
+              snap({
+                line: 2,
+                pointers: { i: i, x: i },
+                highlights: { [i]: "compare" },
+                explanation:
+                  "while: i = " +
+                  i +
+                  " ≤ " +
+                  n +
+                  " and x = " +
+                  target +
+                  " ≠ a" +
+                  sub(i) +
+                  " = " +
+                  at(i).value +
+                  "?",
+              });
+              stats.comparisons++;
+              if (at(i).value === target) {
+                vars.location = i;
+                snap({
+                  line: 4,
+                  pointers: { i: i, x: i, location: i },
+                  highlights: { [i]: "found" },
+                  explanation:
+                    "Match: i ≤ n, so location := i = " +
+                    i +
+                    " (x = a" +
+                    sub(i) +
+                    ").",
+                });
+                snap({
+                  line: 6,
+                  pointers: { location: i, x: i, i: i },
+                  highlights: { [i]: "found" },
+                  explanation: "return location = " + i + ".",
+                });
+                found = true;
+                break;
+              }
+              snap({
+                line: 3,
+                pointers: { i: i, x: i },
+                highlights: { [i]: "compare" },
+                explanation:
+                  "No match at a" + sub(i) + " → i := i + 1 = " + (i + 1) + ".",
+              });
+              discarded.add(i);
+            }
+            if (!found) {
+              vars.i = n + 1;
+              vars.location = 0;
+              snap({
+                line: 5,
+                pointers: {},
+                explanation:
+                  "i = " +
+                  (n + 1) +
+                  " > " +
+                  n +
+                  ", so location := 0 (x is not in the sequence).",
+              });
+              snap({
+                line: 6,
+                pointers: {},
+                explanation: "return location = 0.",
+              });
+            }
+          }
+
+          /* ---- Algorithm 3: binary search (Rosen: while i < j) ---- */
+          function buildBinary() {
+            const original = arr.map((o) => o.value);
+            arr.sort((a, b) => a.value - b.value);
+            const sortedValues = arr.map((o) => o.value);
+            const alreadySorted = original.every(
+              (v, k) => v === sortedValues[k],
+            );
+            notice = alreadySorted
+              ? "Input is already increasing — Binary Search can begin directly."
+              : "Input was not increasing. Sequence sorted into increasing order before Binary Search.";
+
+            vars = { x: target, i: 1, j: n, m: "—", location: "—" };
+            snap({
+              line: 1,
+              pointers: { i: 1, j: n, x: 1 },
+              explanation:
+                "i := 1 — left endpoint of the search interval [1, " + n + "].",
+            });
+            snap({
+              line: 2,
+              pointers: { i: 1, j: n, x: 1 },
+              explanation:
+                "j := n = " +
+                n +
+                " — right endpoint of the search interval [1, " +
+                n +
+                "].",
+            });
+
+            let i = 1,
+              j = n;
+            while (i < j) {
+              snap({
+                line: 3,
+                pointers: { i: i, j: j, x: i },
+                explanation:
+                  "while i < j: " +
+                  i +
+                  " < " +
+                  j +
+                  " is true — continue in interval [" +
+                  i +
+                  ", " +
+                  j +
+                  "].",
+              });
+              const m = Math.floor((i + j) / 2);
+              vars.m = m;
+              snap({
+                line: 4,
+                pointers: { i: i, j: j, m: m, x: m },
+                highlights: { [m]: "compare" },
+                explanation:
+                  "m := ⌊(i + j)/2⌋ = ⌊(" + i + " + " + j + ")/2⌋ = " + m + ".",
+              });
+              stats.comparisons++;
+              const v = at(m).value;
+              if (target > v) {
+                const oldJ = j;
+                snap({
+                  line: 5,
+                  pointers: { i: i, j: j, m: m, x: m },
+                  highlights: { [m]: "compare" },
+                  explanation:
+                    "x = " +
+                    target +
+                    " > a" +
+                    sub(m) +
+                    " = " +
+                    v +
+                    " is true — discard positions 1…" +
+                    m +
+                    ".",
+                });
+                for (let p = 1; p <= m; p++) discarded.add(p);
+                i = m + 1;
+                vars.i = i;
+                snap({
+                  line: 5,
+                  pointers: { i: i, j: j, m: m, x: m },
+                  explanation:
+                    "i := m + 1 = " +
+                    i +
+                    ". New interval [" +
+                    i +
+                    ", " +
+                    oldJ +
+                    "].",
+                });
+              } else {
+                snap({
+                  line: 6,
+                  pointers: { i: i, j: j, m: m, x: m },
+                  highlights: { [m]: "compare" },
+                  explanation:
+                    "x = " +
+                    target +
+                    " > a" +
+                    sub(m) +
+                    " = " +
+                    v +
+                    " is false — discard positions " +
+                    (m + 1) +
+                    "…" +
+                    j +
+                    ".",
+                });
+                for (let p = m + 1; p <= j; p++) discarded.add(p);
+                j = m;
+                vars.j = j;
+                snap({
+                  line: 6,
+                  pointers: { i: i, j: j, m: m, x: m },
+                  explanation:
+                    "j := m = " + j + ". New interval [" + i + ", " + j + "].",
+                });
+              }
+            }
+            stats.comparisons++;
+            snap({
+              line: 7,
+              pointers: { i: i, j: j, x: i },
+              highlights: { [i]: "compare" },
+              explanation:
+                "i = j = " +
+                i +
+                ". Test: x = " +
+                target +
+                " = a" +
+                sub(i) +
+                " = " +
+                at(i).value +
+                "?",
+            });
+            if (target === at(i).value) {
+              vars.location = i;
+              snap({
+                line: 7,
+                pointers: { i: i, j: j, x: i, location: i },
+                highlights: { [i]: "found" },
+                explanation: "True — location := i = " + i + ".",
+              });
+            } else {
+              vars.location = 0;
+              snap({
+                line: 8,
+                pointers: { i: i, j: j, x: i },
+                explanation:
+                  "False — location := 0 (x is not in the sequence).",
+              });
+            }
+            snap({
+              line: 9,
+              pointers: vars.location === 0 ? {} : { location: vars.location },
+              highlights:
+                vars.location === 0 ? {} : { [vars.location]: "found" },
+              explanation: "return location = " + vars.location + ".",
+            });
+          }
+
+          /* ---- Algorithm 4: bubble sort ---- */
+          function buildBubble() {
+            vars = { i: "—", j: "—" };
+            snap({
+              line: 0,
+              explanation: "procedure bubblesort with n = " + n + " (n ≥ 2).",
+            });
+            for (let i = 1; i <= n - 1; i++) {
+              vars.i = i;
+              vars.j = "—";
+              snap({
+                line: 1,
+                pointers: { i: i },
+                explanation:
+                  "for i := " +
+                  i +
+                  " to n − 1 — pass " +
+                  i +
+                  " pushes the largest remaining term to position " +
+                  (n - i + 1) +
+                  ".",
+              });
+              for (let j = 1; j <= n - i; j++) {
+                vars.j = j;
+                const v1 = at(j).value,
+                  v2 = at(j + 1).value;
+                snap({
+                  line: 2,
+                  pointers: { i: i, j: j, "j+1": j + 1 },
+                  highlights: { [j]: "compare", [j + 1]: "compare" },
+                  explanation:
+                    "for j := " +
+                    j +
+                    " to n − i = " +
+                    (n - i) +
+                    ". Examine a" +
+                    sub(j) +
+                    " = " +
+                    v1 +
+                    " and a" +
+                    sub(j + 1) +
+                    " = " +
+                    v2 +
+                    ".",
+                });
+                stats.comparisons++;
+                if (v1 > v2) {
+                  const a1 = at(j),
+                    a2 = at(j + 1);
+                  put(j, a2);
+                  put(j + 1, a1);
+                  stats.interchanges++;
+                  snap({
+                    line: 3,
+                    pointers: { i: i, j: j, "j+1": j + 1 },
+                    highlights: { [j]: "found", [j + 1]: "compare" },
+                    explanation:
+                      "a" +
+                      sub(j) +
+                      " (" +
+                      v1 +
+                      ") > a" +
+                      sub(j + 1) +
+                      " (" +
+                      v2 +
+                      ") → interchange a" +
+                      sub(j) +
+                      " and a" +
+                      sub(j + 1) +
+                      ".",
+                  });
+                } else {
+                  snap({
+                    line: 3,
+                    pointers: { i: i, j: j, "j+1": j + 1 },
+                    highlights: { [j]: "compare", [j + 1]: "compare" },
+                    explanation:
+                      "a" +
+                      sub(j) +
+                      " (" +
+                      v1 +
+                      ") ≤ a" +
+                      sub(j + 1) +
+                      " (" +
+                      v2 +
+                      ") → no interchange.",
+                  });
+                }
+              }
+              locked.add(n - i + 1);
+              snap({
+                line: 1,
+                pointers: { i: i },
+                explanation:
+                  "Pass " +
+                  i +
+                  " complete — a" +
+                  sub(n - i + 1) +
+                  " = " +
+                  at(n - i + 1).value +
+                  " is locked in increasing order.",
+              });
+            }
+            for (let p = 1; p <= n; p++) locked.add(p);
+            snap({
+              line: 4,
+              explanation:
+                "a₁, … , aₙ is in increasing order — Bubble Sort is complete.",
+            });
+          }
+
+          /* ---- Algorithm 5: insertion sort (temp / i / j) ---- */
+          function buildInsertion() {
+            vars = { i: "—", j: "—", temp: "—" };
+            snap({
+              line: 0,
+              explanation:
+                "procedure insertion sort with n = " + n + " (n ≥ 2).",
+            });
+            for (let i = 2; i <= n; i++) {
+              const temp = at(i).value;
+              const keyObj = at(i);
+              vars.i = i;
+              vars.j = "—";
+              vars.temp = "—";
+              snap({
+                line: 1,
+                pointers: { i: i },
+                highlights: { [i]: "compare" },
+                explanation:
+                  "for i := " +
+                  i +
+                  " to n — insert a" +
+                  sub(i) +
+                  " = " +
+                  temp +
+                  " into the sorted prefix a₁ … a" +
+                  sub(i - 1) +
+                  ".",
+              });
+
+              vars.temp = temp;
+              snap({
+                line: 2,
+                pointers: { i: i },
+                highlights: { [i]: "found" },
+                hold: { pos: i, value: temp },
+                explanation:
+                  "temp := a" +
+                  sub(i) +
+                  " = " +
+                  temp +
+                  " — save it in the temp box.",
+              });
+
+              let j = i - 1;
+              vars.j = j;
+              put(i, makeHole());
+              snap({
+                line: 3,
+                pointers: { i: i, j: j },
+                hold: { pos: i, value: temp },
+                explanation:
+                  "j := i − 1 = " +
+                  j +
+                  " — begin comparing a" +
+                  sub(j) +
+                  " with temp (" +
+                  temp +
+                  ").",
+              });
+
+              while (j >= 1 && at(j).value > temp) {
+                stats.comparisons++;
+                const vj = at(j).value;
+                snap({
+                  line: 4,
+                  pointers: { i: i, j: j },
+                  highlights: { [j]: "compare" },
+                  hold: { pos: j + 1, value: temp },
+                  explanation:
+                    "while: j = " +
+                    j +
+                    " ≥ 1 and a" +
+                    sub(j) +
+                    " (" +
+                    vj +
+                    ") > temp (" +
+                    temp +
+                    ") → true.",
+                });
+                put(j + 1, at(j));
+                put(j, makeHole());
+                stats.shifts++;
+                snap({
+                  line: 5,
+                  pointers: { i: i, j: j },
+                  highlights: { [j + 1]: "compare" },
+                  hold: { pos: j, value: temp },
+                  explanation:
+                    "a" +
+                    sub(j + 1) +
+                    " := a" +
+                    sub(j) +
+                    " — shift " +
+                    vj +
+                    " right to position " +
+                    (j + 1) +
+                    ".",
+                });
+                j--;
+                vars.j = j;
+                snap({
+                  line: 6,
+                  pointers: j >= 1 ? { i: i, j: j } : { i: i },
+                  hold: { pos: j + 1, value: temp },
+                  explanation: "j := j − 1 = " + j + ".",
+                });
+              }
+
+              const insertPos = j + 1;
+              let reason;
+              if (j < 1) {
+                reason = "j = 0 < 1";
+              } else {
+                stats.comparisons++;
+                reason =
+                  "a" +
+                  sub(j) +
+                  " (" +
+                  at(j).value +
+                  ") > temp (" +
+                  temp +
+                  ") is false";
+              }
+              snap({
+                line: 4,
+                pointers: { i: i },
+                hold: { pos: insertPos, value: temp },
+                explanation:
+                  "while: " +
+                  reason +
+                  " → stop. The gap at a" +
+                  sub(insertPos) +
+                  " receives temp.",
+              });
+              snap({
+                line: 7,
+                pointers: { i: i },
+                hold: { pos: insertPos, value: temp },
+                explanation:
+                  "a" +
+                  sub(insertPos) +
+                  " := temp = " +
+                  temp +
+                  " — insert temp into the gap.",
+              });
+
+              put(insertPos, keyObj);
+              snap({
+                line: 7,
+                pointers: { i: i },
+                highlights: { [insertPos]: "found" },
+                explanation:
+                  "temp inserted at a" +
+                  sub(insertPos) +
+                  "; a₁ … a" +
+                  sub(i) +
+                  " are now in increasing order.",
+              });
+              for (let p = 1; p <= i; p++) locked.add(p);
+              snap({
+                line: 1,
+                pointers: { i: i },
+                explanation:
+                  "Sorted prefix a₁ … a" + sub(i) + " is ready for the next i.",
+              });
+            }
+            for (let p = 1; p <= n; p++) locked.add(p);
+            snap({
+              line: 8,
+              explanation:
+                "a₁, … , aₙ is in increasing order — Insertion Sort is complete.",
+            });
+          }
+
+          switch (algoKey) {
+            case "max":
+              buildMax();
+              break;
+            case "linear":
+              buildLinear();
+              break;
+            case "binary":
+              buildBinary();
+              break;
+            case "bubble":
+              buildBubble();
+              break;
+            case "insertion":
+              buildInsertion();
+              break;
+          }
+          return { steps: steps, notice: notice };
         }
-        locked.add(n - i + 1);
-        snap({ line: 1, pointers: { i: i },
-          explanation: "Pass " + i + " complete — a" + sub(n - i + 1) + " = " + at(n - i + 1).value + " is locked in increasing order." });
-      }
-      for (let p = 1; p <= n; p++) locked.add(p);
-      snap({ line: 4, explanation: "a₁, … , aₙ is in increasing order — Bubble Sort is complete." });
-    }
 
-    /* ---- Algorithm 5: insertion sort (temp / i / j) ---- */
-    function buildInsertion() {
-      vars = { i: "—", j: "—", temp: "—" };
-      snap({ line: 0, explanation: "procedure insertion sort with n = " + n + " (n ≥ 2)." });
-      for (let i = 2; i <= n; i++) {
-        const temp = at(i).value;
-        const keyObj = at(i);
-        vars.i = i; vars.j = "—"; vars.temp = "—";
-        snap({ line: 1, pointers: { i: i }, highlights: { [i]: "compare" },
-          explanation: "for i := " + i + " to n — insert a" + sub(i) + " = " + temp + " into the sorted prefix a₁ … a" + sub(i - 1) + "." });
-
-        vars.temp = temp;
-        snap({ line: 2, pointers: { i: i }, highlights: { [i]: "found" }, hold: { pos: i, value: temp },
-          explanation: "temp := a" + sub(i) + " = " + temp + " — save it in the temp box." });
-
-        let j = i - 1;
-        vars.j = j;
-        put(i, makeHole());
-        snap({ line: 3, pointers: { i: i, j: j }, hold: { pos: i, value: temp },
-          explanation: "j := i − 1 = " + j + " — begin comparing a" + sub(j) + " with temp (" + temp + ")." });
-
-        while (j >= 1 && at(j).value > temp) {
-          stats.comparisons++;
-          const vj = at(j).value;
-          snap({ line: 4, pointers: { i: i, j: j }, highlights: { [j]: "compare" }, hold: { pos: j + 1, value: temp },
-            explanation: "while: j = " + j + " ≥ 1 and a" + sub(j) + " (" + vj + ") > temp (" + temp + ") → true." });
-          put(j + 1, at(j));
-          put(j, makeHole());
-          stats.shifts++;
-          snap({ line: 5, pointers: { i: i, j: j }, highlights: { [j + 1]: "compare" }, hold: { pos: j, value: temp },
-            explanation: "a" + sub(j + 1) + " := a" + sub(j) + " — shift " + vj + " right to position " + (j + 1) + "." });
-          j--; vars.j = j;
-          snap({ line: 6, pointers: j >= 1 ? { i: i, j: j } : { i: i }, hold: { pos: j + 1, value: temp },
-            explanation: "j := j − 1 = " + j + "." });
-        }
-
-        const insertPos = j + 1;
-        let reason;
-        if (j < 1) {
-          reason = "j = 0 < 1";
-        } else {
-          stats.comparisons++;
-          reason = "a" + sub(j) + " (" + at(j).value + ") > temp (" + temp + ") is false";
-        }
-        snap({ line: 4, pointers: { i: i }, hold: { pos: insertPos, value: temp },
-          explanation: "while: " + reason + " → stop. The gap at a" + sub(insertPos) + " receives temp." });
-        snap({ line: 7, pointers: { i: i }, hold: { pos: insertPos, value: temp },
-          explanation: "a" + sub(insertPos) + " := temp = " + temp + " — insert temp into the gap." });
-
-        put(insertPos, keyObj);
-        snap({ line: 7, pointers: { i: i }, highlights: { [insertPos]: "found" },
-          explanation: "temp inserted at a" + sub(insertPos) + "; a₁ … a" + sub(i) + " are now in increasing order." });
-        for (let p = 1; p <= i; p++) locked.add(p);
-        snap({ line: 1, pointers: { i: i },
-          explanation: "Sorted prefix a₁ … a" + sub(i) + " is ready for the next i." });
-      }
-      for (let p = 1; p <= n; p++) locked.add(p);
-      snap({ line: 8, explanation: "a₁, … , aₙ is in increasing order — Insertion Sort is complete." });
-    }
-
-    switch (algoKey) {
-      case "max": buildMax(); break;
-      case "linear": buildLinear(); break;
-      case "binary": buildBinary(); break;
-      case "bubble": buildBubble(); break;
-      case "insertion": buildInsertion(); break;
-    }
-    return { steps: steps, notice: notice };
-  }
-
-  /* ============================================================
+        /* ============================================================
      4. Input helpers
      ============================================================ */
-  function parseArray(text) {
-    const parts = (text.match(/-?\d+/g) || []).map(Number).slice(0, MAX_ITEMS);
-    return parts.length ? parts : [12, 5, 23, 8, 17, 3];
-  }
-  function randomArray() {
-    const count = 7 + Math.floor(Math.random() * 5), out = [];
-    for (let i = 0; i < count; i++) out.push(Math.floor(Math.random() * 61) - 20);
-    return out;
-  }
-  function clearStage() {
-    dom.blockLayer.innerHTML = ""; dom.pointerLayer.innerHTML = "";
-    dom.indexLayer.innerHTML = ""; dom.tempLayer.innerHTML = "";
-    state.blockNodes.clear(); state.pointerNodes.clear(); state.tempNode = null;
-  }
+        function parseArray(text) {
+          const parts = (text.match(/-?\d+/g) || [])
+            .map(Number)
+            .slice(0, MAX_ITEMS);
+          return parts.length ? parts : [12, 5, 23, 8, 17, 3];
+        }
+        function randomArray() {
+          const count = 7 + Math.floor(Math.random() * 5),
+            out = [];
+          for (let i = 0; i < count; i++)
+            out.push(Math.floor(Math.random() * 61) - 20);
+          return out;
+        }
+        function clearStage() {
+          dom.blockLayer.innerHTML = "";
+          dom.pointerLayer.innerHTML = "";
+          dom.indexLayer.innerHTML = "";
+          dom.tempLayer.innerHTML = "";
+          state.blockNodes.clear();
+          state.pointerNodes.clear();
+          state.tempNode = null;
+        }
 
-  /* ============================================================
+        /* ============================================================
      5. Rendering (positions 1..n everywhere)
      ============================================================ */
-  function currentStep() { return state.steps[state.current]; }
-
-  function getMetrics(count) {
-    const available = Math.max(240, dom.stage.clientWidth - 24);
-    const gap = 8;
-    const cell = Math.max(34, Math.min(72, Math.floor((available - gap * (count - 1)) / count)));
-    return { cell: cell, gap: gap, width: count * cell + (count - 1) * gap };
-  }
-
-  function renderIndices(step, m) {
-    const signature = step.array.length + "|" + m.cell;
-    if (dom.indexLayer.dataset.signature === signature) return;
-    dom.indexLayer.dataset.signature = signature;
-    dom.indexLayer.innerHTML = "";
-    step.array.forEach((_, k) => {
-      const el = document.createElement("div");
-      el.className = "slot-index";
-      el.style.width = m.cell + "px";
-      el.style.transform = "translateX(" + (k * (m.cell + m.gap)) + "px)";
-      el.textContent = k + 1; // 1-based labels a₁ … aₙ
-      dom.indexLayer.appendChild(el);
-    });
-  }
-
-  function renderBlocks(step, m) {
-    const present = new Set();
-    step.array.forEach((item, k) => {
-      present.add(item.id);
-      let el = state.blockNodes.get(item.id);
-      if (!el) {
-        el = document.createElement("div");
-        el.className = "block";
-        const face = document.createElement("div");
-        face.className = "block-face";
-        el.appendChild(face);
-        dom.blockLayer.appendChild(el);
-        state.blockNodes.set(item.id, el);
-        el.style.transition = "none";
-        el.style.transform = "translateX(" + (k * (m.cell + m.gap)) + "px)";
-        void el.offsetWidth;
-        el.style.transition = "";
-      }
-      el.firstChild.textContent = item.hole ? "·" : String(item.value);
-      el.style.width = m.cell + "px";
-      el.style.transform = "translateX(" + (k * (m.cell + m.gap)) + "px)";
-      el.className = "block " + (step.highlights[k + 1] || "default") + (item.hole ? " hole" : "");
-    });
-    state.blockNodes.forEach((el, id) => {
-      if (!present.has(id)) { el.remove(); state.blockNodes.delete(id); }
-    });
-  }
-
-  function renderPointers(step, m) {
-    const groups = {};
-    Object.keys(step.pointers).forEach(name => {
-      const pos = step.pointers[name];
-      if (!(pos >= 1 && pos <= step.array.length)) return;
-      (groups[pos] || (groups[pos] = [])).push(name);
-    });
-    Object.keys(groups).forEach(k => groups[k].sort((a, b) => POINTER_ORDER.indexOf(a) - POINTER_ORDER.indexOf(b)));
-
-    const present = new Set();
-    Object.keys(groups).forEach(pos => {
-      groups[pos].forEach(name => {
-        present.add(name);
-        let el = state.pointerNodes.get(name);
-        if (!el) {
-          el = document.createElement("div");
-          el.className = "pointer";
-          el.dataset.name = name;
-          el.textContent = name;
-          dom.pointerLayer.appendChild(el);
-          state.pointerNodes.set(name, el);
-          el.style.transition = "none";
-          void el.offsetWidth;
-          el.style.transition = "";
+        function currentStep() {
+          return state.steps[state.current];
         }
-        const level = groups[pos].indexOf(name);
-        const x = (Number(pos) - 1) * (m.cell + m.gap) + m.cell / 2 - 15;
-        el.style.transform = "translate(" + x + "px," + (4 + level * 21) + "px)";
-      });
-    });
-    state.pointerNodes.forEach((el, name) => {
-      if (!present.has(name)) { el.remove(); state.pointerNodes.delete(name); }
-    });
-  }
 
-  function renderTemp(step, m) {
-    const hold = step.hold;
-    if (!hold || hold.pos < 1 || hold.pos > step.array.length) {
-      if (state.tempNode) { state.tempNode.remove(); state.tempNode = null; }
-      return;
-    }
-    if (!state.tempNode) {
-      state.tempNode = document.createElement("div");
-      state.tempNode.className = "temp-box";
-      state.tempNode.innerHTML = "<span>temp =</span><strong></strong>";
-      dom.tempLayer.appendChild(state.tempNode);
-    }
-    state.tempNode.querySelector("strong").textContent = hold.value;
-    const w = state.tempNode.offsetWidth || 82;
-    const x = (hold.pos - 1) * (m.cell + m.gap) + m.cell / 2 - w / 2;
-    state.tempNode.style.transform = "translate(" + x + "px,0)";
-  }
+        function getMetrics(count) {
+          const available = Math.max(240, dom.stage.clientWidth - 24);
+          const gap = 8;
+          const cell = Math.max(
+            34,
+            Math.min(72, Math.floor((available - gap * (count - 1)) / count)),
+          );
+          return {
+            cell: cell,
+            gap: gap,
+            width: count * cell + (count - 1) * gap,
+          };
+        }
 
-  function renderVars(step, algoKey) {
-    const names = ALGOS[algoKey].vars;
-    const signature = names.map(k => k + "=" + step.vars[k]).join("|");
-    if (dom.varsStrip.dataset.signature === signature) return;
-    dom.varsStrip.dataset.signature = signature;
-    dom.varsStrip.innerHTML = "";
-    names.forEach(name => {
-      const chip = document.createElement("span");
-      chip.className = "var-chip";
-      if (step.vars[name] !== "—" && step.vars[name] !== undefined) chip.classList.add("highlight");
-      chip.innerHTML = '<span class="vn"></span><span class="vv"></span>';
-      chip.querySelector(".vn").textContent = name;
-      chip.querySelector(".vv").textContent = step.vars[name] === undefined ? "—" : step.vars[name];
-      dom.varsStrip.appendChild(chip);
-    });
-  }
+        function renderIndices(step, m) {
+          const signature = step.array.length + "|" + m.cell;
+          if (dom.indexLayer.dataset.signature === signature) return;
+          dom.indexLayer.dataset.signature = signature;
+          dom.indexLayer.innerHTML = "";
+          step.array.forEach((_, k) => {
+            const el = document.createElement("div");
+            el.className = "slot-index";
+            el.style.width = m.cell + "px";
+            el.style.transform = "translateX(" + k * (m.cell + m.gap) + "px)";
+            el.textContent = k + 1; // 1-based labels a₁ … aₙ
+            dom.indexLayer.appendChild(el);
+          });
+        }
 
-  function renderPseudo(algoKey, line) {
-    const lines = ALGOS[algoKey].pseudo;
-    if (dom.pseudoList.children.length !== lines.length) {
-      dom.pseudoList.innerHTML = "";
-      lines.forEach((text, k) => {
-        const li = document.createElement("li");
-        li.className = "pseudo-line";
-        li.innerHTML = '<span class="ln"></span><code></code>';
-        li.querySelector(".ln").textContent = k + 1;
-        li.querySelector("code").textContent = text;
-        dom.pseudoList.appendChild(li);
-      });
-    }
-    Array.from(dom.pseudoList.children).forEach((li, k) => li.classList.toggle("active", k === line));
-    dom.lineChip.textContent = "Line " + (line + 1);
-  }
+        function renderBlocks(step, m) {
+          const present = new Set();
+          step.array.forEach((item, k) => {
+            present.add(item.id);
+            let el = state.blockNodes.get(item.id);
+            if (!el) {
+              el = document.createElement("div");
+              el.className = "block";
+              const face = document.createElement("div");
+              face.className = "block-face";
+              el.appendChild(face);
+              dom.blockLayer.appendChild(el);
+              state.blockNodes.set(item.id, el);
+              el.style.transition = "none";
+              el.style.transform = "translateX(" + k * (m.cell + m.gap) + "px)";
+              void el.offsetWidth;
+              el.style.transition = "";
+            }
+            el.firstChild.textContent = item.hole ? "·" : String(item.value);
+            el.style.width = m.cell + "px";
+            el.style.transform = "translateX(" + k * (m.cell + m.gap) + "px)";
+            el.className =
+              "block " +
+              (step.highlights[k + 1] || "default") +
+              (item.hole ? " hole" : "");
+          });
+          state.blockNodes.forEach((el, id) => {
+            if (!present.has(id)) {
+              el.remove();
+              state.blockNodes.delete(id);
+            }
+          });
+        }
 
-  function renderStats(step, algoKey) {
-    dom.statComparisons.textContent = step.stats.comparisons;
-    if (algoKey === "bubble") {
-      dom.statSecondLabel.textContent = "Interchanges";
-      dom.statSecond.textContent = step.stats.interchanges;
-      dom.statSecondSub.textContent = "aⱼ ↔ aⱼ₊₁ operations";
-    } else if (algoKey === "insertion") {
-      dom.statSecondLabel.textContent = "Shifts";
-      dom.statSecond.textContent = step.stats.shifts;
-      dom.statSecondSub.textContent = "right-shift assignments";
-    } else {
-      dom.statSecondLabel.textContent = "Interchanges / Shifts";
-      dom.statSecond.textContent = "—";
-      dom.statSecondSub.textContent = "not applicable";
-    }
-    dom.statComplexity.textContent = ALGOS[algoKey].complexity;
-    dom.statComplexitySub.textContent = ALGOS[algoKey].complexitySub;
-  }
+        function renderPointers(step, m) {
+          const groups = {};
+          Object.keys(step.pointers).forEach((name) => {
+            const pos = step.pointers[name];
+            if (!(pos >= 1 && pos <= step.array.length)) return;
+            (groups[pos] || (groups[pos] = [])).push(name);
+          });
+          Object.keys(groups).forEach((k) =>
+            groups[k].sort(
+              (a, b) => POINTER_ORDER.indexOf(a) - POINTER_ORDER.indexOf(b),
+            ),
+          );
 
-  function render() {
-    const step = currentStep();
-    if (!step) return;
-    const m = getMetrics(step.array.length);
-    dom.track.style.width = m.width + "px";
-    renderIndices(step, m);
-    renderBlocks(step, m);
-    renderPointers(step, m);
-    renderTemp(step, m);
-    renderVars(step, state.algo);
-    renderPseudo(state.algo, step.line);
-    renderStats(step, state.algo);
-    dom.explanation.textContent = step.explanation;
-    dom.progressText.textContent = "Step " + (state.current + 1) + " / " + state.steps.length;
-    dom.progressFill.style.width = ((state.current + 1) / state.steps.length * 100) + "%";
-    dom.prevBtn.disabled = state.current === 0;
-    dom.nextBtn.disabled = state.current >= state.steps.length - 1;
-    dom.resetBtn.disabled = state.current === 0;
-  }
+          const present = new Set();
+          Object.keys(groups).forEach((pos) => {
+            groups[pos].forEach((name) => {
+              present.add(name);
+              let el = state.pointerNodes.get(name);
+              if (!el) {
+                el = document.createElement("div");
+                el.className = "pointer";
+                el.dataset.name = name;
+                el.textContent = name;
+                dom.pointerLayer.appendChild(el);
+                state.pointerNodes.set(name, el);
+                el.style.transition = "none";
+                void el.offsetWidth;
+                el.style.transition = "";
+              }
+              const level = groups[pos].indexOf(name);
+              const x = (Number(pos) - 1) * (m.cell + m.gap) + m.cell / 2 - 15;
+              el.style.transform =
+                "translate(" + x + "px," + (4 + level * 21) + "px)";
+            });
+          });
+          state.pointerNodes.forEach((el, name) => {
+            if (!present.has(name)) {
+              el.remove();
+              state.pointerNodes.delete(name);
+            }
+          });
+        }
 
-  /* ============================================================
+        function renderTemp(step, m) {
+          const hold = step.hold;
+          if (!hold || hold.pos < 1 || hold.pos > step.array.length) {
+            if (state.tempNode) {
+              state.tempNode.remove();
+              state.tempNode = null;
+            }
+            return;
+          }
+          if (!state.tempNode) {
+            state.tempNode = document.createElement("div");
+            state.tempNode.className = "temp-box";
+            state.tempNode.innerHTML = "<span>temp =</span><strong></strong>";
+            dom.tempLayer.appendChild(state.tempNode);
+          }
+          state.tempNode.querySelector("strong").textContent = hold.value;
+          const w = state.tempNode.offsetWidth || 82;
+          const x = (hold.pos - 1) * (m.cell + m.gap) + m.cell / 2 - w / 2;
+          state.tempNode.style.transform = "translate(" + x + "px,0)";
+        }
+
+        function renderVars(step, algoKey) {
+          const names = ALGOS[algoKey].vars;
+          const signature = names.map((k) => k + "=" + step.vars[k]).join("|");
+          if (dom.varsStrip.dataset.signature === signature) return;
+          dom.varsStrip.dataset.signature = signature;
+          dom.varsStrip.innerHTML = "";
+          names.forEach((name) => {
+            const chip = document.createElement("span");
+            chip.className = "var-chip";
+            if (step.vars[name] !== "—" && step.vars[name] !== undefined)
+              chip.classList.add("highlight");
+            chip.innerHTML = '<span class="vn"></span><span class="vv"></span>';
+            chip.querySelector(".vn").textContent = name;
+            chip.querySelector(".vv").textContent =
+              step.vars[name] === undefined ? "—" : step.vars[name];
+            dom.varsStrip.appendChild(chip);
+          });
+        }
+
+        function renderPseudo(algoKey, line) {
+          const lines = ALGOS[algoKey].pseudo;
+          if (dom.pseudoList.children.length !== lines.length) {
+            dom.pseudoList.innerHTML = "";
+            lines.forEach((text, k) => {
+              const li = document.createElement("li");
+              li.className = "pseudo-line";
+              li.innerHTML = '<span class="ln"></span><code></code>';
+              li.querySelector(".ln").textContent = k + 1;
+              li.querySelector("code").textContent = text;
+              dom.pseudoList.appendChild(li);
+            });
+          }
+          Array.from(dom.pseudoList.children).forEach((li, k) =>
+            li.classList.toggle("active", k === line),
+          );
+          dom.lineChip.textContent = "Line " + (line + 1);
+        }
+
+        function renderStats(step, algoKey) {
+          dom.statComparisons.textContent = step.stats.comparisons;
+          if (algoKey === "bubble") {
+            dom.statSecondLabel.textContent = "Interchanges";
+            dom.statSecond.textContent = step.stats.interchanges;
+            dom.statSecondSub.textContent = "aⱼ ↔ aⱼ₊₁ operations";
+          } else if (algoKey === "insertion") {
+            dom.statSecondLabel.textContent = "Shifts";
+            dom.statSecond.textContent = step.stats.shifts;
+            dom.statSecondSub.textContent = "right-shift assignments";
+          } else {
+            dom.statSecondLabel.textContent = "Interchanges / Shifts";
+            dom.statSecond.textContent = "—";
+            dom.statSecondSub.textContent = "not applicable";
+          }
+          dom.statComplexity.textContent = ALGOS[algoKey].complexity;
+          dom.statComplexitySub.textContent = ALGOS[algoKey].complexitySub;
+        }
+
+        function render() {
+          const step = currentStep();
+          if (!step) return;
+          const m = getMetrics(step.array.length);
+          dom.track.style.width = m.width + "px";
+          renderIndices(step, m);
+          renderBlocks(step, m);
+          renderPointers(step, m);
+          renderTemp(step, m);
+          renderVars(step, state.algo);
+          renderPseudo(state.algo, step.line);
+          renderStats(step, state.algo);
+          dom.explanation.textContent = step.explanation;
+          dom.progressText.textContent =
+            "Step " + (state.current + 1) + " / " + state.steps.length;
+          dom.progressFill.style.width =
+            ((state.current + 1) / state.steps.length) * 100 + "%";
+          dom.prevBtn.disabled = state.current === 0;
+          dom.nextBtn.disabled = state.current >= state.steps.length - 1;
+          dom.resetBtn.disabled = state.current === 0;
+        }
+
+        /* ============================================================
      6. Playback
      ============================================================ */
-  function pause() {
-    state.playing = false;
-    if (state.timer) { clearTimeout(state.timer); state.timer = null; }
-    dom.playBtn.textContent = "▶ Play";
-  }
-  function scheduleTick() {
-    if (state.timer) clearTimeout(state.timer);
-    state.timer = setTimeout(() => {
-      if (!state.playing) return;
-      if (state.current < state.steps.length - 1) { state.current++; render(); scheduleTick(); }
-      else pause();
-    }, BASE_INTERVAL / state.speed);
-  }
-  function play() {
-    if (state.current >= state.steps.length - 1) state.current = 0;
-    state.playing = true;
-    dom.playBtn.textContent = "❚❚ Pause";
-    render();
-    scheduleTick();
-  }
-  function togglePlay() { state.playing ? pause() : play(); }
-  function setStep(i) {
-    pause();
-    state.current = Math.max(0, Math.min(state.steps.length - 1, i));
-    render();
-  }
+        function pause() {
+          state.playing = false;
+          if (state.timer) {
+            clearTimeout(state.timer);
+            state.timer = null;
+          }
+          dom.playBtn.textContent = "▶ Play";
+        }
+        function scheduleTick() {
+          if (state.timer) clearTimeout(state.timer);
+          state.timer = setTimeout(() => {
+            if (!state.playing) return;
+            if (state.current < state.steps.length - 1) {
+              state.current++;
+              render();
+              scheduleTick();
+            } else pause();
+          }, BASE_INTERVAL / state.speed);
+        }
+        function play() {
+          if (state.current >= state.steps.length - 1) state.current = 0;
+          state.playing = true;
+          dom.playBtn.textContent = "❚❚ Pause";
+          render();
+          scheduleTick();
+        }
+        function togglePlay() {
+          state.playing ? pause() : play();
+        }
+        function setStep(i) {
+          pause();
+          state.current = Math.max(0, Math.min(state.steps.length - 1, i));
+          render();
+        }
 
-  /* ============================================================
+        /* ============================================================
      7. Rebuild + wiring
      ============================================================ */
-  function rebuild() {
-    pause();
-    const values = parseArray(dom.arrayInput.value);
-    const raw = parseInt(dom.targetInput.value, 10);
-    const target = isNaN(raw) ? 0 : raw;
-    const result = buildSteps(state.algo, values, target);
-    state.steps = result.steps;
-    state.current = 0;
-    state.notice = result.notice;
-    clearStage();
-    dom.varsStrip.dataset.signature = "";
+        function rebuild() {
+          pause();
+          const values = parseArray(dom.arrayInput.value);
+          const raw = parseInt(dom.targetInput.value, 10);
+          const target = isNaN(raw) ? 0 : raw;
+          const result = buildSteps(state.algo, values, target);
+          state.steps = result.steps;
+          state.current = 0;
+          state.notice = result.notice;
+          clearStage();
+          dom.varsStrip.dataset.signature = "";
 
-    dom.notice.classList.toggle("hidden", !state.notice);
-    dom.notice.textContent = state.notice;
-    dom.notice.classList.toggle("ok", state.notice.indexOf("already increasing") !== -1);
+          dom.notice.classList.toggle("hidden", !state.notice);
+          dom.notice.textContent = state.notice;
+          dom.notice.classList.toggle(
+            "ok",
+            state.notice.indexOf("already increasing") !== -1,
+          );
 
-    const algo = ALGOS[state.algo];
-    dom.algoChip.textContent = algo.name;
-    dom.insight.innerHTML = algo.insight;
-    dom.targetWrap.classList.toggle("hidden", !algo.search);
-    render();
-  }
+          const algo = ALGOS[state.algo];
+          dom.algoChip.textContent = algo.name;
+          dom.insight.innerHTML = algo.insight;
+          dom.targetWrap.classList.toggle("hidden", !algo.search);
+          render();
+        }
 
-  function buildTabs() {
-    Object.keys(ALGOS).forEach(key => {
-      const btn = document.createElement("button");
-      btn.className = "tab";
-      btn.dataset.algo = key;
-      btn.innerHTML = '<span class="num">' + TAB_NUM[key] + "</span>" + ALGOS[key].short;
-      btn.addEventListener("click", () => {
-        if (state.algo === key) return;
-        state.algo = key;
-        document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.algo === key));
+        function buildTabs() {
+          Object.keys(ALGOS).forEach((key) => {
+            const btn = document.createElement("button");
+            btn.className = "tab";
+            btn.dataset.algo = key;
+            btn.innerHTML =
+              '<span class="num">' +
+              TAB_NUM[key] +
+              "</span>" +
+              ALGOS[key].short;
+            btn.addEventListener("click", () => {
+              if (state.algo === key) return;
+              state.algo = key;
+              document
+                .querySelectorAll(".tab")
+                .forEach((t) =>
+                  t.classList.toggle("active", t.dataset.algo === key),
+                );
+              rebuild();
+            });
+            const holder = $("tabs-" + ALGOS[key].group);
+            if (holder) holder.appendChild(btn);
+          });
+          document
+            .querySelector('.tab[data-algo="' + state.algo + '"]')
+            .classList.add("active");
+        }
+
+        let debounce = null;
+        function debouncedRebuild() {
+          if (debounce) clearTimeout(debounce);
+          debounce = setTimeout(rebuild, 260);
+        }
+        dom.arrayInput.addEventListener("input", debouncedRebuild);
+        dom.targetInput.addEventListener("input", debouncedRebuild);
+        dom.randomizeBtn.addEventListener("click", () => {
+          dom.arrayInput.value = randomArray().join(", ");
+          rebuild();
+        });
+        dom.playBtn.addEventListener("click", togglePlay);
+        dom.prevBtn.addEventListener("click", () => setStep(state.current - 1));
+        dom.nextBtn.addEventListener("click", () => setStep(state.current + 1));
+        dom.resetBtn.addEventListener("click", () => setStep(0));
+        dom.speedSlider.addEventListener("input", () => {
+          state.speed = parseFloat(dom.speedSlider.value);
+          dom.speedLabel.textContent = state.speed.toFixed(1) + "×";
+          if (state.playing) scheduleTick();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          const tag = ((e.target && e.target.tagName) || "").toLowerCase();
+          if (tag === "input" || tag === "textarea" || tag === "select") return;
+          if (e.code === "Space") {
+            e.preventDefault();
+            togglePlay();
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            setStep(state.current - 1);
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            setStep(state.current + 1);
+          }
+        });
+
+        let resizeTimer = null;
+        window.addEventListener("resize", () => {
+          if (resizeTimer) clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            dom.indexLayer.dataset.signature = "";
+            render();
+          }, 120);
+        });
+
+        buildTabs();
         rebuild();
-      });
-      const holder = $("tabs-" + ALGOS[key].group);
-      if (holder) holder.appendChild(btn);
-    });
-    document.querySelector('.tab[data-algo="' + state.algo + '"]').classList.add("active");
-  }
-
-  let debounce = null;
-  function debouncedRebuild() {
-    if (debounce) clearTimeout(debounce);
-    debounce = setTimeout(rebuild, 260);
-  }
-  dom.arrayInput.addEventListener("input", debouncedRebuild);
-  dom.targetInput.addEventListener("input", debouncedRebuild);
-  dom.randomizeBtn.addEventListener("click", () => { dom.arrayInput.value = randomArray().join(", "); rebuild(); });
-  dom.playBtn.addEventListener("click", togglePlay);
-  dom.prevBtn.addEventListener("click", () => setStep(state.current - 1));
-  dom.nextBtn.addEventListener("click", () => setStep(state.current + 1));
-  dom.resetBtn.addEventListener("click", () => setStep(0));
-  dom.speedSlider.addEventListener("input", () => {
-    state.speed = parseFloat(dom.speedSlider.value);
-    dom.speedLabel.textContent = state.speed.toFixed(1) + "×";
-    if (state.playing) scheduleTick();
-  });
-
-  document.addEventListener("keydown", (e) => {
-    const tag = (e.target && e.target.tagName || "").toLowerCase();
-    if (tag === "input" || tag === "textarea" || tag === "select") return;
-    if (e.code === "Space") { e.preventDefault(); togglePlay(); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); setStep(state.current - 1); }
-    else if (e.key === "ArrowRight") { e.preventDefault(); setStep(state.current + 1); }
-  });
-
-  let resizeTimer = null;
-  window.addEventListener("resize", () => {
-    if (resizeTimer) clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { dom.indexLayer.dataset.signature = ""; render(); }, 120);
-  });
-
-  buildTabs();
-  rebuild();
-})();
-</script>
-</body>
+      })();
+    </script>
+  </body>
 </html>
