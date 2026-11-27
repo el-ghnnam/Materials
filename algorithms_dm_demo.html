@@ -112,6 +112,26 @@
       .pill strong {
         color: var(--text);
       }
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text);
+        box-shadow: var(--shadow);
+        transition: all 0.18s ease;
+      }
+      .theme-toggle:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-soft);
+        transform: translateY(-1px);
+      }
 
       /* ---------- Shared card ---------- */
       .card {
@@ -754,6 +774,117 @@
         color: var(--muted);
       }
 
+      /* ---------- Dark theme ---------- */
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0a1120;
+        --surface: #111a2b;
+        --surface-2: #16223a;
+        --border: #2b3b58;
+        --text: #e8eef9;
+        --muted: #9aabc4;
+        --accent: #8b9bff;
+        --accent-soft: #1d274c;
+        --compare-bg: #4a3410;
+        --found-bg: #0e4032;
+        --sorted-bg: #14365f;
+        --discarded-bg: #1b2639;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.28);
+      }
+      :root[data-theme="dark"] .tab.active,
+      :root[data-theme="dark"] .icon-btn.play {
+        background: #4f46e5;
+        border-color: #4f46e5;
+        color: #fff;
+      }
+      :root[data-theme="dark"] .tab:hover {
+        border-color: #4a5c80;
+        background: #1b2942;
+      }
+      :root[data-theme="dark"] .field input:focus {
+        background: #0d1728;
+      }
+      :root[data-theme="dark"] .notice {
+        background: #3a2e10;
+        border-color: #8a6a1c;
+        color: #fde68a;
+      }
+      :root[data-theme="dark"] .notice.ok {
+        background: #0e3a2b;
+        border-color: #1c7a5c;
+        color: #a7f3d0;
+      }
+      :root[data-theme="dark"] .chip.neutral {
+        background: #1d2a42;
+        color: var(--muted);
+      }
+      :root[data-theme="dark"] .block-face {
+        background: #1a2740;
+        border-color: #3d4f70;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      }
+      :root[data-theme="dark"] .block.compare .block-face {
+        color: #fcd34d;
+        box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2),
+          0 4px 12px rgba(245, 158, 11, 0.18);
+      }
+      :root[data-theme="dark"] .block.found .block-face {
+        color: #6ee7b7;
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2),
+          0 4px 12px rgba(16, 185, 129, 0.18);
+      }
+      :root[data-theme="dark"] .block.sorted .block-face {
+        color: #93c5fd;
+      }
+      :root[data-theme="dark"] .block.discarded .block-face {
+        border-color: #3d4f70;
+        color: #8190a8;
+        opacity: 0.45;
+      }
+      :root[data-theme="dark"] .block.hole .block-face {
+        background: repeating-linear-gradient(
+          45deg,
+          #16223a,
+          #16223a 6px,
+          #1f2f4c 6px,
+          #1f2f4c 12px
+        );
+        border-color: #3d4f70;
+      }
+      :root[data-theme="dark"] .temp-box {
+        background: #3a2a13;
+        border-color: #9a631f;
+        color: #fed7aa;
+      }
+      :root[data-theme="dark"] .var-chip {
+        background: #16223a;
+      }
+      :root[data-theme="dark"] .var-chip.highlight {
+        border-color: #40509a;
+      }
+      :root[data-theme="dark"] .explain {
+        color: #dbe2ff;
+      }
+      :root[data-theme="dark"] .swatch.default {
+        background: #1a2740;
+        border-color: #3d4f70;
+      }
+      :root[data-theme="dark"] .swatch.discarded {
+        border-color: #3d4f70;
+      }
+      :root[data-theme="dark"] .progress-track {
+        background: #26344e;
+      }
+      :root[data-theme="dark"] .pseudo-line {
+        color: #cbd5e1;
+      }
+      :root[data-theme="dark"] .pseudo-line .ln {
+        color: #6f819f;
+      }
+      :root[data-theme="dark"] .pseudo-line.active {
+        color: #e0e7ff;
+      }
+
       @media (max-width: 980px) {
         .main-grid {
           grid-template-columns: 1fr;
@@ -823,6 +954,9 @@
           <span class="pill"><strong>5</strong> algorithms</span>
           <span class="pill"><strong>3</strong> categories</span>
           <span class="pill">Snapshot engine</span>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+            🌙 Dark
+          </button>
         </div>
       </header>
 
@@ -1174,6 +1308,7 @@
           pseudoList: $("pseudoList"),
           lineChip: $("lineChip"),
           insight: $("insight"),
+          themeToggle: $("themeToggle"),
         };
 
         const state = {
@@ -2241,6 +2376,43 @@
             dom.indexLayer.dataset.signature = "";
             render();
           }, 120);
+        });
+
+        /* ---------- Theme (persisted, follows OS until changed) ---------- */
+        const THEME_KEY = "discrete-math-algorithms-theme";
+        const root = document.documentElement;
+
+        function applyTheme(theme) {
+          const dark = theme === "dark";
+          root.dataset.theme = theme;
+          dom.themeToggle.textContent = dark ? "☀️ Light" : "🌙 Dark";
+          dom.themeToggle.setAttribute(
+            "aria-label",
+            dark ? "Switch to light theme" : "Switch to dark theme"
+          );
+          try {
+            localStorage.setItem(THEME_KEY, theme);
+          } catch (e) {
+            /* storage may be unavailable in some contexts */
+          }
+        }
+
+        let savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem(THEME_KEY);
+        } catch (e) {
+          /* ignore */
+        }
+        if (savedTheme !== "dark" && savedTheme !== "light") {
+          savedTheme =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        }
+        applyTheme(savedTheme);
+        dom.themeToggle.addEventListener("click", () => {
+          applyTheme(root.dataset.theme === "dark" ? "light" : "dark");
         });
 
         buildTabs();
