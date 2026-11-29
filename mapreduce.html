@@ -1554,6 +1554,108 @@
       }
       .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
       .viz-controls #vizPrev .icon { transform: rotate(180deg); }
+      .viz-controls #viz2Prev .icon { transform: rotate(180deg); }
+
+      /* ---------- Task 2: Even & Odd visualizer + takeaways ---------- */
+      .task-chip.link {
+        text-decoration: none;
+        border-color: rgba(56, 189, 248, 0.45);
+        color: var(--cyan);
+        background: rgba(56, 189, 248, 0.08);
+        transition: all 0.18s ease;
+      }
+      .task-chip.link:hover {
+        border-color: var(--cyan);
+        color: var(--text);
+        background: rgba(56, 189, 248, 0.16);
+      }
+      .eo-token-even {
+        color: #fde047;
+        border-color: rgba(250, 204, 21, 0.45);
+        background: rgba(250, 204, 21, 0.12);
+      }
+      .eo-token-odd {
+        color: #67e8f9;
+        border-color: rgba(56, 189, 248, 0.45);
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .eo-token-skip {
+        color: #fca5a5;
+        border-color: rgba(248, 113, 113, 0.42);
+        background: rgba(248, 113, 113, 0.1);
+        opacity: 0.86;
+      }
+      .eo-calc-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .eo-calc {
+        padding: 14px;
+        border-radius: 11px;
+        background: var(--card);
+        border: 1px solid var(--border);
+      }
+      .eo-calc .block-title { margin-bottom: 10px; }
+      .eo-list,
+      .eo-math {
+        display: block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.77rem;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+      }
+      .eo-list { color: var(--muted); }
+      .eo-math { color: var(--text); font-weight: 600; }
+      .eo-math strong { color: var(--yellow); }
+      .eo-final {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 18px;
+      }
+      .eo-final-line {
+        display: block;
+        padding: 9px 12px;
+        border-radius: 9px;
+        background: var(--code-bg);
+        border: 1px solid var(--code-border);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.8rem;
+        color: var(--code-text);
+        white-space: pre;
+      }
+      .eo-takeaways {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .eo-takeaway {
+        padding: 15px;
+        border-radius: 11px;
+        background: var(--card-2);
+        border: 1px solid var(--border);
+      }
+      .eo-takeaway .eo-takeaway-num {
+        display: inline-grid;
+        place-items: center;
+        width: 25px;
+        height: 25px;
+        margin-bottom: 9px;
+        border-radius: 7px;
+        background: rgba(250, 204, 21, 0.14);
+        color: var(--yellow);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+      .eo-takeaway strong {
+        display: block;
+        color: var(--text);
+        font-size: 0.87rem;
+        margin-bottom: 5px;
+      }
+      .eo-takeaway p { font-size: 0.8rem; }
 
       .breakdown-grid {
         display: grid;
@@ -1802,12 +1904,15 @@
       }
       @media (max-width: 900px) {
         .breakdown-grid,
-        .clip-methods { grid-template-columns: 1fr; }
+        .clip-methods,
+        .eo-takeaways { grid-template-columns: 1fr; }
       }
       @media (max-width: 640px) {
         .viz-inputs,
         .viz-groups,
-        .viz-output { grid-template-columns: 1fr; }
+        .viz-output,
+        .eo-calc-grid,
+        .eo-final { grid-template-columns: 1fr; }
         .viz-controls { justify-content: center; }
         .viz-step-count { order: -1; width: 100%; }
       }
@@ -1980,7 +2085,11 @@
             Folder</a
           >
           <a class="nav-link" href="#tasks" data-route="tasks"
-            ><svg class="icon"><use href="#i-checklist"></use></svg>Tasks</a
+            ><svg class="icon"><use href="#i-checklist"></use></svg>Task 1</a
+          >
+          <a class="nav-link" href="#tasks2" data-route="tasks2"
+            ><svg class="icon"><use href="#i-cpu"></use></svg>Task 2 ·
+            Even/Odd</a
           >
         </nav>
 
@@ -2166,6 +2275,22 @@ Course: Big Data Analytics
                 </p>
                 <div class="tags">
                   <span class="tag">MapReduce</span
+                  ><span class="tag">HDFS</span>
+                </div>
+              </a>
+              <a class="roadmap-card" href="#tasks2" data-route="tasks2">
+                <span class="num">MODULE 06</span>
+                <span class="card-icon"
+                  ><svg class="icon"><use href="#i-cpu"></use></svg
+                ></span>
+                <h3>Task 2: Even &amp; Odd Sum &amp; Count</h3>
+                <p>
+                  Emit real values, compute Sum and Count per key, and skip
+                  invalid tokens with defensive parsing.
+                </p>
+                <div class="tags">
+                  <span class="tag">try-catch</span
+                  ><span class="tag">package eo</span
                   ><span class="tag">HDFS</span>
                 </div>
               </a>
@@ -3210,9 +3335,7 @@ Make Permanent: Yes</code></pre>
       </section>
 
       <!-- ==========================================================
-         VIEW 6/6 — TASKS / MAPREDUCE TASK 1: WORDCOUNT
-         To add Task 2: duplicate this <section>, give it a new id,
-         add a nav link with data-route, and register it in the router.
+         VIEW 6/7 — TASKS / MAPREDUCE TASK 1: WORDCOUNT
          ========================================================== -->
       <section class="view" id="view-tasks" aria-label="MapReduce tasks">
         <div class="wrap">
@@ -3235,9 +3358,13 @@ Make Permanent: Yes</code></pre>
               </svg>
               Task 1: WordCount</span
             >
-            <span class="task-chip locked" title="More tasks will be added here"
-              ><svg class="icon icon-sm"><use href="#i-package"></use></svg>
-              Task 2 — coming soon</span
+            <a
+              class="task-chip link"
+              href="#tasks2"
+              data-route="tasks2"
+              title="Open Task 2: Even &amp; Odd Sum &amp; Count"
+              ><svg class="icon icon-sm"><use href="#i-cpu"></use></svg>
+              Task 2: Even &amp; Odd</a
             >
           </div>
 
@@ -3878,12 +4005,647 @@ scales      1</pre>
                 Task 2?
               </h3>
               <p class="subhead-space">
-                This page is built to grow. To add another task: duplicate the
-                <code class="mono">#view-tasks</code> section, give it a new id,
-                add a NavBar link with a new
-                <code class="mono">data-route</code>, and register that route in
-                the small router at the bottom of this file.
+                You now know how to count words. Next, emit the
+                <em>actual numbers</em> so one Reducer can produce two answers
+                per key — a Sum and a Count — while skipping bad tokens safely.
               </p>
+              <a
+                class="btn btn-primary btn-sm"
+                href="#tasks2"
+                data-route="tasks2"
+                >Open Task 2: Even &amp; Odd
+                <svg class="icon icon-sm"><use href="#i-arrow"></use></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+           VIEW 7/7 — MAPREDUCE TASK 2: EVEN & ODD SUM & COUNT
+           ========================================================== -->
+      <section
+        class="view"
+        id="view-tasks2"
+        aria-label="MapReduce Task 2: Even and Odd Sum and Count"
+      >
+        <div class="wrap">
+          <div class="section-head">
+            <span class="section-badge">06</span>
+            <div>
+              <span class="eyebrow">Module 06 · MapReduce lab</span>
+              <h2>MapReduce Task 2 — Even &amp; Odd Sum &amp; Count</h2>
+              <p>
+                Move beyond counting: emit real values, calculate two answers
+                per key, and safely skip messy tokens.
+              </p>
+            </div>
+          </div>
+
+          <div class="task-bar">
+            <a
+              class="task-chip link"
+              href="#tasks"
+              data-route="tasks"
+              title="Back to Task 1: WordCount"
+              ><svg class="icon icon-sm"><use href="#i-checklist"></use></svg>
+              Task 1: WordCount</a
+            >
+            <span class="task-chip active"
+              ><svg class="icon icon-sm"><use href="#i-cpu"></use></svg>
+              Task 2: Even &amp; Odd</span
+            >
+          </div>
+
+          <div class="on-page">
+            <a href="#eo-objective" data-scroll="eo-objective"
+              >1 · Objective &amp; data</a
+            >
+            <a href="#eo-visualizer" data-scroll="eo-visualizer"
+              >2 · Pipeline visualizer</a
+            >
+            <a href="#eo-code" data-scroll="eo-code">3 · Java code &amp; breakdown</a>
+            <a href="#eo-run" data-scroll="eo-run">4 · Run on Cloudera</a>
+          </div>
+
+          <div class="stack">
+            <!-- ---------- Objective + sample data ---------- -->
+            <div class="card" id="eo-objective">
+              <h3 class="block-title">
+                <svg class="icon"><use href="#i-bulb"></use></svg> Objective &amp;
+                Sample Data
+              </h3>
+              <p class="subhead-space">
+                Every number is classified by
+                <code class="mono">number % 2 != 0</code>. The Mapper emits the
+                <em>actual number</em>, so the Reducer can produce both a
+                <strong>Sum</strong> and a <strong>Count</strong> for each key.
+              </p>
+
+              <div class="grid-2 subhead-space">
+                <div>
+                  <h4 class="block-title">
+                    <svg class="icon"><use href="#i-folder"></use></svg>
+                    numbers.txt (Input File)
+                  </h4>
+                  <div class="code-card">
+                    <div class="code-head">
+                      <span class="code-name"
+                        ><span class="code-dots"><i></i><i></i><i></i></span>
+                        numbers.txt (Input File)</span
+                      >
+                      <button
+                        class="copy-btn"
+                        type="button"
+                        data-copy
+                        aria-label="Copy code"
+                      >
+                        <svg class="icon icon-sm"><use href="#i-copy"></use></svg
+                        ><span>Copy code</span>
+                      </button>
+                    </div>
+                    <pre><code>10 15 22 7
+4 9 18
+3 12 N/A 5
+8 11 1</code></pre>
+                  </div>
+                </div>
+                <div>
+                  <h4 class="block-title">
+                    <svg class="icon"><use href="#i-check-circle"></use></svg>
+                    Expected Output (part-r-00000)
+                  </h4>
+                  <div class="code-card">
+                    <div class="code-head">
+                      <span class="code-name"
+                        ><span class="code-dots"><i></i><i></i><i></i></span>
+                        part-r-00000 (Expected Output)</span
+                      >
+                      <button
+                        class="copy-btn"
+                        type="button"
+                        data-copy
+                        aria-label="Copy code"
+                      >
+                        <svg class="icon icon-sm"><use href="#i-copy"></use></svg
+                        ><span>Copy code</span>
+                      </button>
+                    </div>
+                    <pre><code>EVEN    74
+EVEN    6
+ODD     51
+ODD     7</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="callout tip subhead-space">
+                <div class="callout-icon">
+                  <svg class="icon"><use href="#i-info"></use></svg>
+                </div>
+                <div>
+                  <strong>How to read the output</strong>
+                  <p>
+                    For each key, the <b>first line is the Sum</b>
+                    (<code class="mono">EVEN = 74</code>,
+                    <code class="mono">ODD = 51</code>) and the
+                    <b>second line is the Count</b>
+                    (<code class="mono">EVEN = 6</code>,
+                    <code class="mono">ODD = 7</code>). The
+                    <code class="mono">N/A</code> token was safely skipped by
+                    <code class="mono">try-catch</code>
+                    (<code class="mono">NumberFormatException</code>), so it
+                    never reached the Reducer.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ---------- Interactive 4-stage visualizer ---------- -->
+            <div class="card viz-card" id="eo-visualizer">
+              <div class="viz-head">
+                <div>
+                  <span class="eyebrow">Interactive walkthrough · numbers.txt</span>
+                  <h3 class="block-title subhead-space">
+                    <svg class="icon"><use href="#i-layers"></use></svg>
+                    Even &amp; Odd MapReduce Visualizer
+                  </h3>
+                  <p class="viz-note">
+                    Click a stage tab, or use Previous / Next, to follow the
+                    exact 4 lines of <code class="mono">numbers.txt</code> from
+                    Map to the final <code class="mono">part-r-00000</code>.
+                  </p>
+                </div>
+                <span class="pill pill-yellow">4 interactive stages</span>
+              </div>
+
+              <div class="viz-tabs" role="tablist" aria-label="Even/Odd MapReduce stages">
+                <button class="viz-tab active" type="button" data-viz-tab="0" role="tab" aria-selected="true"><span>1</span> Input</button>
+                <button class="viz-tab" type="button" data-viz-tab="1" role="tab" aria-selected="false"><span>2</span> Map Phase</button>
+                <button class="viz-tab" type="button" data-viz-tab="2" role="tab" aria-selected="false"><span>3</span> Shuffle &amp; Sort</button>
+                <button class="viz-tab" type="button" data-viz-tab="3" role="tab" aria-selected="false"><span>4</span> Reduce &amp; Output</button>
+              </div>
+
+              <!-- Stage 1: raw input lines -->
+              <div class="viz-stage" data-viz-stage="0" role="tabpanel">
+                <p class="viz-note"><strong>Stage 1 — Input:</strong> the 4 lines stored in <code class="mono">numbers.txt</code>, ready to be read by Hadoop.</p>
+                <div class="viz-inputs">
+                  <div class="viz-line"><span class="line-no">1</span><code>10 15 22 7</code></div>
+                  <div class="viz-line"><span class="line-no">2</span><code>4 9 18</code></div>
+                  <div class="viz-line"><span class="line-no">3</span><code>3 12 N/A 5</code></div>
+                  <div class="viz-line"><span class="line-no">4</span><code>8 11 1</code></div>
+                </div>
+              </div>
+
+              <!-- Stage 2: emitted (category, value) pairs -->
+              <div class="viz-stage" data-viz-stage="1" role="tabpanel" hidden>
+                <p class="viz-note"><strong>Stage 2 — Map Phase (EOMapper):</strong> each line is split with <code class="mono">split("\\s+")</code>, parsed with <code class="mono">Integer.parseInt(num.trim())</code>, and classified with <code class="mono">number % 2 != 0</code>. Valid numbers become colored <code class="mono">("EVEN", value)</code> / <code class="mono">("ODD", value)</code> pairs.</p>
+                <div class="viz-grid" id="viz2Map"></div>
+              </div>
+
+              <!-- Stage 3: grouped values by key -->
+              <div class="viz-stage" data-viz-stage="2" role="tabpanel" hidden>
+                <p class="viz-note"><strong>Stage 3 — Shuffle &amp; Sort:</strong> Hadoop groups by key and sorts alphabetically, so <code class="mono">EVEN</code> arrives before <code class="mono">ODD</code>. Each key now carries its own list of real integer values.</p>
+                <div class="viz-groups" id="viz2Shuffle"></div>
+              </div>
+
+              <!-- Stage 4: sum + count, then final output -->
+              <div class="viz-stage" data-viz-stage="3" role="tabpanel" hidden>
+                <p class="viz-note"><strong>Stage 4 — Reduce &amp; Output (EOReducer):</strong> one loop computes both <code class="mono">sum</code> and <code class="mono">count</code>. The Reducer writes the <b>Sum first</b>, then the <b>Count</b>, for each key.</p>
+                <div class="eo-calc-grid" id="viz2Calc"></div>
+                <h4 class="block-title subhead-space">
+                  <svg class="icon"><use href="#i-check-circle"></use></svg>
+                  Final part-r-00000
+                </h4>
+                <div class="eo-final" id="viz2Output"></div>
+              </div>
+
+              <div class="viz-controls">
+                <button class="btn btn-ghost btn-sm" type="button" id="viz2Prev">
+                  <svg class="icon icon-sm"><use href="#i-arrow"></use></svg> Previous Step
+                </button>
+                <span class="viz-step-count" id="viz2StepCount" aria-live="polite">Step 1 of 4 · Input</span>
+                <button class="btn btn-primary btn-sm" type="button" id="viz2Next">
+                  Next Step <svg class="icon icon-sm"><use href="#i-arrow"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- ---------- Exact Java code + 3-card breakdown ---------- -->
+            <div class="card" id="eo-code">
+              <h3 class="block-title">
+                <svg class="icon"><use href="#i-code"></use></svg> Exact Java
+                Code: EvenOddCount.java
+              </h3>
+              <p class="subhead-space">
+                Create the package <code class="mono">eo</code>, add the class
+                <code class="mono">EvenOddCount</code>, and paste this file
+                exactly as written.
+              </p>
+
+              <div class="code-card">
+                <div class="code-head">
+                  <span class="code-name"
+                    ><span class="code-dots"><i></i><i></i><i></i></span>
+                    EvenOddCount.java</span
+                  >
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Copy code"
+                  >
+                    <svg class="icon icon-sm"><use href="#i-copy"></use></svg
+                    ><span>Copy code</span>
+                  </button>
+                </div>
+                <pre><code><span class="kw">package</span> eo;
+
+<span class="kw">import</span> java.io.IOException;
+
+<span class="kw">import</span> org.apache.hadoop.conf.Configuration;
+<span class="kw">import</span> org.apache.hadoop.fs.Path;
+<span class="kw">import</span> org.apache.hadoop.io.IntWritable;
+<span class="kw">import</span> org.apache.hadoop.io.LongWritable;
+<span class="kw">import</span> org.apache.hadoop.io.Text;
+<span class="kw">import</span> org.apache.hadoop.mapreduce.Job;
+<span class="kw">import</span> org.apache.hadoop.mapreduce.Mapper;
+<span class="kw">import</span> org.apache.hadoop.mapreduce.Reducer;
+<span class="kw">import</span> org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+<span class="kw">import</span> org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+<span class="kw">public class</span> <span class="type">EvenOddCount</span> {
+
+    <span class="comment">// 1. MAPPER: Classifies numbers as ODD or EVEN</span>
+    <span class="kw">public static class</span> <span class="type">EOMapper</span> <span class="kw">extends</span> Mapper&lt;LongWritable, Text, Text, IntWritable&gt; {
+        
+        <span class="kw">private</span> Text category = <span class="kw">new</span> Text();
+        <span class="kw">private</span> IntWritable numberWritable = <span class="kw">new</span> IntWritable();
+
+        <span class="kw">@Override</span>
+        <span class="kw">public void</span> map(LongWritable key, Text value, Context context) 
+                <span class="kw">throws</span> IOException, InterruptedException {
+            
+            String[] data = value.toString().trim().split("\\s+");
+            
+            <span class="kw">for</span> (String num : data) {
+                <span class="kw">try</span> {
+                    <span class="kw">int</span> number = Integer.parseInt(num.trim());
+                    numberWritable.set(number);
+
+                    <span class="kw">if</span> (number % 2 != <span class="str">0</span>) {
+                        category.set(<span class="str">"ODD"</span>);
+                        context.write(category, numberWritable);
+                    } <span class="kw">else</span> {
+                        category.set(<span class="str">"EVEN"</span>);
+                        context.write(category, numberWritable);
+                    }
+
+                } <span class="kw">catch</span> (NumberFormatException e) {
+                    <span class="comment">// Skip non-numeric tokens (e.g. empty strings, headers)</span>
+                    System.err.println(<span class="str">"Skipping non-numeric value: "</span> + num);
+                }
+            }
+        }
+    }
+
+    <span class="comment">// 2. REDUCER: Calculates Sum and Count</span>
+    <span class="kw">public static class</span> <span class="type">EOReducer</span> <span class="kw">extends</span> Reducer&lt;Text, IntWritable, Text, IntWritable&gt; {
+        
+        <span class="kw">private</span> IntWritable result = <span class="kw">new</span> IntWritable();
+
+        <span class="kw">@Override</span>
+        <span class="kw">public void</span> reduce(Text key, Iterable&lt;IntWritable&gt; values, Context context) 
+                <span class="kw">throws</span> IOException, InterruptedException {
+            
+            <span class="kw">int</span> sum = <span class="str">0</span>;
+            <span class="kw">int</span> count = <span class="str">0</span>;
+
+            <span class="comment">// Same logic: loop through all values for the given key</span>
+            <span class="kw">for</span> (IntWritable val : values) {
+                sum += val.get();
+                count++;
+            }
+
+            <span class="comment">// Output the Sum first, then the Count</span>
+            result.set(sum);
+            context.write(key, result);
+
+            result.set(count);
+            context.write(key, result);
+        }
+    }
+
+    <span class="comment">// 3. DRIVER: Configure and launch the job</span>
+    <span class="kw">public static void</span> main(String[] args) <span class="kw">throws</span> Exception {
+        <span class="kw">if</span> (args.length &lt; <span class="str">2</span>) {
+            System.err.println(<span class="str">"Usage: EvenOddCount &lt;input path&gt; &lt;output path&gt;"</span>);
+            System.exit(-<span class="str">1</span>);
+        }
+
+        Configuration conf = <span class="kw">new</span> Configuration();
+        Job job = Job.getInstance(conf, <span class="str">"Even Odd Sum and Count"</span>);
+        job.setJarByClass(EvenOddCount.<span class="kw">class</span>);
+
+        <span class="comment">// Set Mapper and Reducer classes</span>
+        job.setMapperClass(EOMapper.<span class="kw">class</span>);
+        job.setReducerClass(EOReducer.<span class="kw">class</span>);
+        
+        <span class="comment">// The HashPartitioner is used by default, but you can explicitly set it if you want</span>
+        <span class="comment">// job.setPartitionerClass(HashPartitioner.class); </span>
+
+        <span class="comment">// Set Output Key and Value classes for Mapper and Reducer</span>
+        job.setMapOutputKeyClass(Text.<span class="kw">class</span>);
+        job.setMapOutputValueClass(IntWritable.<span class="kw">class</span>);
+        
+        job.setOutputKeyClass(Text.<span class="kw">class</span>);
+        job.setOutputValueClass(IntWritable.<span class="kw">class</span>);
+
+        <span class="comment">// Set Input and Output paths</span>
+        FileInputFormat.addInputPath(job, <span class="kw">new</span> Path(args[<span class="str">0</span>]));
+        FileOutputFormat.setOutputPath(job, <span class="kw">new</span> Path(args[<span class="str">1</span>]));
+
+        <span class="comment">// Submit job and wait for completion</span>
+        System.exit(job.waitForCompletion(<span class="kw">true</span>) ? <span class="str">0</span> : <span class="str">1</span>);
+    }
+}</code></pre>
+              </div>
+
+              <div class="subhead-space">
+                <h3 class="block-title">
+                  <svg class="icon"><use href="#i-book"></use></svg> Understand
+                  the Code, Don't Just Copy-Paste
+                </h3>
+                <p class="subhead-space">
+                  The same three-part MapReduce pattern is reused — but now the
+                  value travelling through the pipeline is a real number.
+                </p>
+
+                <div class="breakdown-grid subhead-space">
+                  <article class="breakdown-card">
+                    <div class="breakdown-top">
+                      <span class="breakdown-num">1</span>
+                      <span class="breakdown-tag">EOMapper</span>
+                    </div>
+                    <h4>The Mapper Class (<code class="mono">EOMapper</code>)</h4>
+                    <div class="breakdown-copy">
+                      <p class="role">
+                        <strong>Role:</strong> Splits each line by whitespace,
+                        parses integers, classifies them as
+                        <code class="mono">"ODD"</code> or
+                        <code class="mono">"EVEN"</code>, and emits
+                        <code class="mono">(category, actualNumber)</code>.
+                      </p>
+                      <p>
+                        <strong>How it works:</strong> Every token is parsed with
+                        <code class="mono">Integer.parseInt(num.trim())</code>.
+                        Odd numbers go to <code class="mono">ODD</code>, even
+                        numbers go to <code class="mono">EVEN</code>, and the
+                        original number is written as the value.
+                      </p>
+                    </div>
+                    <div class="in-code">
+                      <span class="in-code-label">In the code · EOMapper</span>
+                      <code>String[] data = value.toString().trim().split("\\s+");
+<span class="code-hl">int number = Integer.parseInt(num.trim());
+if (number % 2 != 0) {
+    category.set("ODD");
+}</span>
+<span class="code-hl">context.write(category, numberWritable);</span>
+<span class="code-hl">} catch (NumberFormatException e) {
+    System.err.println("Skipping non-numeric value: " + num);
+}</span></code>
+                      <p class="in-code-note">
+                        The <strong>catch</strong> block protects the whole job:
+                        <code class="mono">N/A</code> is skipped instead of
+                        crashing the Mapper.
+                      </p>
+                    </div>
+                    <div class="mini-example">
+                      <span>Mini example</span>
+                      <code>"10 15 N/A"<br />→ ("EVEN", 10), ("ODD", 15)<br />(skips N/A)</code>
+                    </div>
+                  </article>
+
+                  <article class="breakdown-card">
+                    <div class="breakdown-top">
+                      <span class="breakdown-num">2</span>
+                      <span class="breakdown-tag">EOReducer</span>
+                    </div>
+                    <h4>The Reducer Class (<code class="mono">EOReducer</code>)</h4>
+                    <div class="breakdown-copy">
+                      <p class="role">
+                        <strong>Role:</strong> Receives all numbers grouped under
+                        <code class="mono">EVEN</code> or
+                        <code class="mono">ODD</code>, calculates both their
+                        <b>Sum</b> and <b>Count</b> in one loop, and writes two
+                        output records per key.
+                      </p>
+                      <p>
+                        <strong>How it works:</strong> Hadoop's automatic
+                        <strong>Shuffle &amp; Sort</strong> groups the values
+                        before <code class="mono">reduce()</code> is called. The
+                        loop adds each value to <code class="mono">sum</code>
+                        and increments <code class="mono">count</code>.
+                      </p>
+                    </div>
+                    <div class="in-code">
+                      <span class="in-code-label">In the code · EOReducer</span>
+                      <code>int sum = 0;
+int count = 0;
+<span class="code-hl">for (IntWritable val : values) {
+    sum += val.get();
+    count++;
+}</span>
+<span class="code-hl">result.set(sum);
+context.write(key, result);
+result.set(count);
+context.write(key, result);</span></code>
+                      <p class="in-code-note">
+                        The first <code class="mono">context.write</code> is the
+                        <strong>Sum</strong>; the second is the
+                        <strong>Count</strong>.
+                      </p>
+                    </div>
+                    <div class="mini-example">
+                      <span>Mini example</span>
+                      <code>("ODD", [15, 7, 9, 3, 5, 11, 1])<br />→ ("ODD", 51)<br />→ ("ODD", 7)</code>
+                    </div>
+                  </article>
+
+                  <article class="breakdown-card">
+                    <div class="breakdown-top">
+                      <span class="breakdown-num">3</span>
+                      <span class="breakdown-tag">Driver</span>
+                    </div>
+                    <h4>The Driver Code (<code class="mono">main</code> method)</h4>
+                    <div class="breakdown-copy">
+                      <p class="role">
+                        <strong>Role:</strong> Validates CLI arguments, configures
+                        the Job, registers
+                        <code class="mono">EOMapper</code> and
+                        <code class="mono">EOReducer</code>, sets Map output and
+                        final output types, and launches the job.
+                      </p>
+                      <p>
+                        <strong>How it works:</strong> If
+                        <code class="mono">args.length &lt; 2</code>, it prints
+                        usage and exits. Otherwise it wires the classes, reads
+                        HDFS paths from <code class="mono">args[0]</code> and
+                        <code class="mono">args[1]</code>, and waits for
+                        completion.
+                      </p>
+                    </div>
+                    <div class="in-code">
+                      <span class="in-code-label">In the code · Driver</span>
+                      <code><span class="code-hl">if (args.length &lt; 2) {
+    System.err.println("Usage: EvenOddCount &lt;input path&gt; &lt;output path&gt;");
+    System.exit(-1);
+}</span>
+<span class="code-hl">job.setMapperClass(EOMapper.class);
+job.setReducerClass(EOReducer.class);</span>
+<span class="code-hl">job.setMapOutputKeyClass(Text.class);
+job.setMapOutputValueClass(IntWritable.class);
+job.setOutputKeyClass(Text.class);
+job.setOutputValueClass(IntWritable.class);</span>
+<span class="code-hl">FileInputFormat.addInputPath(job, new Path(args[0]));
+FileOutputFormat.setOutputPath(job, new Path(args[1]));</span></code>
+                      <p class="in-code-note">
+                        Map output types and final output types happen to match
+                        here, but Hadoop still needs both pairs declared.
+                      </p>
+                    </div>
+                    <div class="mini-example">
+                      <span>Mini example</span>
+                      <code>hadoop jar EvenOddCount.jar<br />eo.EvenOddCount<br />/input_eo /output_eo</code>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="callout tip subhead-space">
+                  <div class="callout-icon">
+                    <svg class="icon"><use href="#i-bulb"></use></svg>
+                  </div>
+                  <div>
+                    <strong>Key Takeaways &amp; New Concepts in Task 2</strong>
+                    <div class="eo-takeaways">
+                      <div class="eo-takeaway">
+                        <span class="eo-takeaway-num">1</span>
+                        <strong>Emitting Real Values Instead of <code class="mono">1</code></strong>
+                        <p>
+                          WordCount always emitted <code class="mono">1</code>.
+                          Here <code class="mono">EOMapper</code> emits the
+                          <b>actual integer</b>, so the Reducer can calculate
+                          both a Sum and a Count.
+                        </p>
+                      </div>
+                      <div class="eo-takeaway">
+                        <span class="eo-takeaway-num">2</span>
+                        <strong>Defensive Parsing (<code class="mono">try-catch</code>)</strong>
+                        <p>
+                          Real big data is messy. Catching
+                          <code class="mono">NumberFormatException</code> skips
+                          headers or bad tokens like <code class="mono">N/A</code>
+                          instead of crashing the whole job.
+                        </p>
+                      </div>
+                      <div class="eo-takeaway">
+                        <span class="eo-takeaway-num">3</span>
+                        <strong>Package Name Matters (<code class="mono">package eo;</code>)</strong>
+                        <p>
+                          Because the class lives in package
+                          <code class="mono">eo</code>, the JAR command must use
+                          the full name <code class="mono">eo.EvenOddCount</code>
+                          — not just <code class="mono">EvenOddCount</code>.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ---------- Eclipse + HDFS run steps ---------- -->
+            <div class="card" id="eo-run">
+              <h3 class="block-title">
+                <svg class="icon"><use href="#i-terminal"></use></svg> Run Task 2
+                in Eclipse &amp; Cloudera
+              </h3>
+
+              <ol class="steps subhead-space">
+                <li class="step">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    <h3>Create the package and class in Eclipse</h3>
+                    <p>
+                      In your Java project, create a package named
+                      <code class="mono">eo</code>, then create the class
+                      <code class="mono">EvenOddCount</code> inside it and paste
+                      the code above.
+                    </p>
+                  </div>
+                </li>
+                <li class="step">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    <h3>Add the Hadoop JARs and export the JAR</h3>
+                    <p>
+                      Add the Hadoop libraries from
+                      <code class="mono">/usr/lib/hadoop-0.20-mapreduce</code>
+                      through <strong>Build Path → Libraries → Add External
+                      JARs</strong>, then export the project as
+                      <code class="mono">EvenOddCount.jar</code>.
+                    </p>
+                  </div>
+                </li>
+                <li class="step">
+                  <span class="step-num">3</span>
+                  <div class="step-body">
+                    <h3>Run these commands in Cloudera Terminal</h3>
+                    <p class="subhead-space">
+                      Place <code class="mono">numbers.txt</code> and
+                      <code class="mono">EvenOddCount.jar</code> in the same
+                      folder, then run the commands one by one.
+                    </p>
+                    <div class="code-card">
+                      <div class="code-head">
+                        <span class="code-name"
+                          ><span class="code-dots"><i></i><i></i><i></i></span>
+                          Cloudera Terminal · Commands</span
+                        >
+                        <button
+                          class="copy-btn"
+                          type="button"
+                          data-copy
+                          aria-label="Copy code"
+                        >
+                          <svg class="icon icon-sm"><use href="#i-copy"></use></svg
+                          ><span>Copy code</span>
+                        </button>
+                      </div>
+                      <pre><code>hdfs dfs -mkdir -p /input_eo
+hdfs dfs -put numbers.txt /input_eo
+hadoop jar EvenOddCount.jar eo.EvenOddCount /input_eo /output_eo
+hdfs dfs -cat /output_eo/part-r-00000</code></pre>
+                    </div>
+                    <div class="callout terminal subhead-space">
+                      <div class="callout-icon">
+                        <svg class="icon"><use href="#i-info"></use></svg>
+                      </div>
+                      <div>
+                        <strong>Do not forget the package prefix</strong>
+                        <p>
+                          The run command uses
+                          <code class="mono">eo.EvenOddCount</code> because the
+                          source starts with <code class="mono">package eo;</code>.
+                          Running plain <code class="mono">EvenOddCount</code>
+                          will fail with a class-not-found error.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ol>
             </div>
           </div>
         </div>
@@ -3965,7 +4727,15 @@ scales      1</pre>
         /* ---------- 3. Tiny hash router (SPA-style view switching) ----------
          Add a new page: add a nav link with data-route="name", a
          <section class="view" id="view-name">, and "name" in ROUTES.      */
-        var ROUTES = ["home", "java", "cloudera", "jar", "shared", "tasks"];
+        var ROUTES = [
+          "home",
+          "java",
+          "cloudera",
+          "jar",
+          "shared",
+          "tasks",
+          "tasks2",
+        ];
 
         function normalize(hash) {
           var h = String(hash || "")
@@ -4209,6 +4979,174 @@ scales      1</pre>
               row.appendChild(make("viz-out-key " + tone(i), key));
               row.appendChild(make("viz-out-count", String(groups[key].length)));
               reduceBox.appendChild(row);
+            });
+          }
+
+          function show(index) {
+            current = Math.max(0, Math.min(STAGES.length - 1, index));
+            tabs.forEach(function (tab, i) {
+              var active = i === current;
+              tab.classList.toggle("active", active);
+              tab.setAttribute("aria-selected", active ? "true" : "false");
+            });
+            panels.forEach(function (panel, i) {
+              panel.hidden = i !== current;
+            });
+            stepCount.textContent =
+              "Step " + (current + 1) + " of " + STAGES.length + " · " + STAGES[current];
+            prevBtn.disabled = current === 0;
+            nextBtn.disabled = current === STAGES.length - 1;
+          }
+
+          tabs.forEach(function (tab, i) {
+            tab.addEventListener("click", function () { show(i); });
+          });
+          prevBtn.addEventListener("click", function () { show(current - 1); });
+          nextBtn.addEventListener("click", function () { show(current + 1); });
+
+          renderMap();
+          renderShuffle();
+          renderReduce();
+          show(0);
+        })();
+
+        /* ---------- 8b. Even/Odd pipeline visualizer ----------
+           Data is derived from the four numbers.txt lines so every stage
+           matches the Java logic and the final part-r-00000 output. */
+        (function initEvenOddVisualizer() {
+          var viz = document.getElementById("eo-visualizer");
+          if (!viz) return;
+
+          var LINES = ["10 15 22 7", "4 9 18", "3 12 N/A 5", "8 11 1"];
+          var STAGES = ["Input", "Map Phase", "Shuffle & Sort", "Reduce & Output"];
+
+          var tabs = viz.querySelectorAll("[data-viz-tab]");
+          var panels = viz.querySelectorAll("[data-viz-stage]");
+          var stepCount = viz.querySelector("#viz2StepCount");
+          var prevBtn = viz.querySelector("#viz2Prev");
+          var nextBtn = viz.querySelector("#viz2Next");
+          var mapBox = viz.querySelector("#viz2Map");
+          var shuffleBox = viz.querySelector("#viz2Shuffle");
+          var calcBox = viz.querySelector("#viz2Calc");
+          var outputBox = viz.querySelector("#viz2Output");
+          var current = 0;
+
+          // Stage 2: split on whitespace, parse defensively, classify with % 2.
+          var emitted = [];
+          LINES.forEach(function (line, lineIndex) {
+            line.trim().split(/\s+/).forEach(function (raw) {
+              try {
+                var number = parseInt(raw.trim(), 10);
+                if (isNaN(number)) throw new Error("NumberFormatException");
+                var category = number % 2 != 0 ? "ODD" : "EVEN";
+                emitted.push({
+                  raw: raw,
+                  value: number,
+                  category: category,
+                  line: lineIndex + 1,
+                  invalid: false,
+                });
+              } catch (e) {
+                emitted.push({
+                  raw: raw,
+                  line: lineIndex + 1,
+                  invalid: true,
+                });
+              }
+            });
+          });
+
+          // Stage 3: keys are sorted alphabetically: EVEN, then ODD.
+          var groups = { EVEN: [], ODD: [] };
+          emitted.forEach(function (item) {
+            if (!item.invalid) groups[item.category].push(item.value);
+          });
+          var keys = Object.keys(groups).sort();
+
+          function make(className, text) {
+            var node = document.createElement("span");
+            node.className = className;
+            if (text !== undefined) node.textContent = text;
+            return node;
+          }
+          function keyTone(key) {
+            return key === "EVEN" ? "eo-token-even" : "eo-token-odd";
+          }
+          function totals(key) {
+            var sum = 0;
+            var count = 0;
+            groups[key].forEach(function (value) {
+              sum += value;
+              count++;
+            });
+            return { sum: sum, count: count };
+          }
+
+          function renderMap() {
+            mapBox.textContent = "";
+            emitted.forEach(function (item) {
+              if (item.invalid) {
+                var skip = make(
+                  "viz-token eo-token-skip",
+                  item.raw + " — Skipped (NumberFormatException)",
+                );
+                skip.title = 'Line ' + item.line + ': "' + item.raw + '" is not a number';
+                mapBox.appendChild(skip);
+              } else {
+                var pill = make(
+                  "viz-token " + keyTone(item.category),
+                  '("' + item.category + '", ' + item.value + ")",
+                );
+                pill.title =
+                  "Line " +
+                  item.line +
+                  ': ("' +
+                  item.category +
+                  '", ' +
+                  item.value +
+                  ") via context.write(category, numberWritable)";
+                mapBox.appendChild(pill);
+              }
+            });
+          }
+
+          function renderShuffle() {
+            shuffleBox.textContent = "";
+            keys.forEach(function (key) {
+              var row = make("viz-group");
+              row.appendChild(make("viz-key " + keyTone(key), key));
+              row.appendChild(make("viz-arrow", "→"));
+              row.appendChild(make("viz-ones", "[" + groups[key].join(", ") + "]"));
+              shuffleBox.appendChild(row);
+            });
+          }
+
+          function renderReduce() {
+            calcBox.textContent = "";
+            keys.forEach(function (key) {
+              var t = totals(key);
+              var card = document.createElement("div");
+              card.className = "eo-calc";
+              var head = document.createElement("h4");
+              head.className = "block-title";
+              head.textContent = key + " group";
+              card.appendChild(head);
+              card.appendChild(make("eo-list", "[" + groups[key].join(", ") + "]"));
+              card.appendChild(make("eo-math", "sum = " + t.sum));
+              card.appendChild(make("eo-math", "count = " + t.count));
+              calcBox.appendChild(card);
+            });
+
+            outputBox.textContent = "";
+            keys.forEach(function (key) {
+              var t = totals(key);
+              var padding = key === "EVEN" ? "    " : "     ";
+              outputBox.appendChild(
+                make("eo-final-line", key + padding + t.sum),
+              );
+              outputBox.appendChild(
+                make("eo-final-line", key + padding + t.count),
+              );
             });
           }
 
