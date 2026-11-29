@@ -343,6 +343,102 @@
       html[data-theme="light"] .nav-link.active {
         color: #a16207;
       }
+
+      /* Tasks dropdown (desktop + mobile hamburger menu) */
+      .nav-dropdown {
+        position: relative;
+      }
+      .nav-dropdown-toggle {
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .nav-caret {
+        margin-left: 1px;
+        font-size: 0.72rem;
+        line-height: 1;
+        transition: transform 0.2s ease;
+      }
+      .nav-dropdown.open .nav-caret {
+        transform: rotate(180deg);
+      }
+      .tasks-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        z-index: 130;
+        width: 286px;
+        padding: 8px;
+        border-radius: 14px;
+        border: 1px solid var(--border-strong);
+        background: #1E293B;
+        box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.9);
+        animation: tasks-menu-in 0.18s ease both;
+      }
+      @keyframes tasks-menu-in {
+        from { opacity: 0; transform: translateY(-6px); }
+        to { opacity: 1; transform: none; }
+      }
+      .tasks-menu-label {
+        display: block;
+        padding: 8px 10px 6px;
+        font-size: 0.62rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-weight: 800;
+        color: var(--subtle);
+      }
+      .tasks-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 10px 11px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        color: var(--text);
+        text-decoration: none;
+        transition: all 0.18s ease;
+      }
+      .tasks-menu-item:hover {
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .tasks-menu-item.active {
+        border-color: rgba(250, 204, 21, 0.38);
+        background: linear-gradient(
+          90deg,
+          rgba(250, 204, 21, 0.16),
+          rgba(56, 189, 248, 0.1)
+        );
+      }
+      .tasks-menu-num {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #fde047;
+        background: rgba(250, 204, 21, 0.13);
+      }
+      .tasks-menu-copy { min-width: 0; }
+      .tasks-menu-copy strong {
+        display: block;
+        font-size: 0.82rem;
+        line-height: 1.25;
+      }
+      .tasks-menu-copy span {
+        display: block;
+        margin-top: 2px;
+        font-size: 0.72rem;
+        line-height: 1.35;
+        color: var(--muted);
+      }
+      html[data-theme="light"] .tasks-menu-label { color: #94a3b8; }
+      html[data-theme="light"] .tasks-menu-item { color: #f8fafc; }
+      html[data-theme="light"] .tasks-menu-item.active { color: #fde047; }
+      html[data-theme="light"] .tasks-menu-copy span { color: #cbd5e1; }
       .nav-actions {
         display: flex;
         align-items: center;
@@ -1283,6 +1379,21 @@
           padding: 11px 13px;
           font-size: 0.88rem;
         }
+        .nav-dropdown { width: 100%; }
+        .nav-dropdown-toggle {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .nav-caret { margin-left: auto; }
+        .tasks-menu {
+          position: static;
+          width: 100%;
+          margin-top: 4px;
+          top: auto;
+          right: auto;
+          box-shadow: none;
+          animation: none;
+        }
         .hero,
         .grid-2 {
           grid-template-columns: 1fr;
@@ -2084,13 +2195,53 @@
             ><svg class="icon"><use href="#i-folder"></use></svg>Shared
             Folder</a
           >
-          <a class="nav-link" href="#tasks" data-route="tasks"
-            ><svg class="icon"><use href="#i-checklist"></use></svg>Task 1</a
-          >
-          <a class="nav-link" href="#tasks2" data-route="tasks2"
-            ><svg class="icon"><use href="#i-cpu"></use></svg>Task 2 ·
-            Even/Odd</a
-          >
+          <div class="nav-dropdown" id="tasksDropdown">
+            <button
+              class="nav-link nav-dropdown-toggle"
+              id="tasksMenuBtn"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="tasksMenu"
+              aria-label="Open tasks menu"
+            >
+              <svg class="icon"><use href="#i-checklist"></use></svg>Tasks
+              <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div
+              class="tasks-menu"
+              id="tasksMenu"
+              role="menu"
+              aria-label="Tasks"
+              hidden
+            >
+              <span class="tasks-menu-label">MapReduce tasks</span>
+              <!-- Future tasks: add one more .tasks-menu-item with a data-route. -->
+              <a
+                class="tasks-menu-item"
+                href="#tasks"
+                data-route="tasks"
+                role="menuitem"
+              >
+                <span class="tasks-menu-num">01</span>
+                <span class="tasks-menu-copy"
+                  ><strong>Task 1</strong><span>WordCount</span></span
+                >
+              </a>
+              <a
+                class="tasks-menu-item"
+                href="#tasks2"
+                data-route="tasks2"
+                role="menuitem"
+              >
+                <span class="tasks-menu-num">02</span>
+                <span class="tasks-menu-copy"
+                  ><strong>Task 2</strong
+                  ><span>Even &amp; Odd Sum &amp; Count</span></span
+                >
+              </a>
+            </div>
+          </div>
         </nav>
 
         <div class="nav-actions">
@@ -3794,6 +3945,7 @@ FileOutputFormat.setOutputPath(job, new Path(args[1]));</span></code>
                 <pre><code><span class="comment">// If you use a package, add as the first line: package mapReduceTasks;
 // then run with the full name: hadoop jar WordCount.jar mapReduceTasks.WordCount /input /output</span>
 
+
 <span class="kw">import</span> java.io.IOException;
 <span class="kw">import</span> java.util.StringTokenizer;
 
@@ -4708,7 +4860,48 @@ hdfs dfs -cat /output_eo/part-r-00000</code></pre>
           menuBtn.setAttribute("aria-label", "Open menu");
           menuIcon.setAttribute("href", "#i-menu");
         }
+
+        /* Tasks dropdown — items are data-driven, so adding Task 3 later
+           only needs one more .tasks-menu-item in the navbar HTML. */
+        var tasksDropdown = document.getElementById("tasksDropdown");
+        var tasksToggle = document.getElementById("tasksMenuBtn");
+        var tasksMenu = document.getElementById("tasksMenu");
+        var taskItems = document.querySelectorAll(".tasks-menu-item");
+
+        function setTasksMenu(open) {
+          if (!tasksDropdown || !tasksToggle || !tasksMenu) return;
+          tasksDropdown.classList.toggle("open", open);
+          tasksMenu.hidden = !open;
+          tasksToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          tasksToggle.setAttribute(
+            "aria-label",
+            open ? "Close tasks menu" : "Open tasks menu",
+          );
+        }
+        function closeTasksMenu() {
+          setTasksMenu(false);
+        }
+        function isTaskRoute(route) {
+          for (var i = 0; i < taskItems.length; i++) {
+            if (taskItems[i].getAttribute("data-route") === route) return true;
+          }
+          return false;
+        }
+
+        if (tasksToggle) {
+          tasksToggle.addEventListener("click", function (e) {
+            e.stopPropagation();
+            setTasksMenu(tasksMenu.hidden);
+          });
+        }
+        if (tasksMenu) {
+          tasksMenu.addEventListener("click", function (e) {
+            if (e.target.closest("[data-route]")) closeTasksMenu();
+          });
+        }
+
         menuBtn.addEventListener("click", function () {
+          closeTasksMenu();
           var isOpen = navLinks.classList.toggle("open");
           menuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
           menuBtn.setAttribute(
@@ -4718,10 +4911,16 @@ hdfs dfs -cat /output_eo/part-r-00000</code></pre>
           menuIcon.setAttribute("href", isOpen ? "#i-close" : "#i-menu");
         });
         document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape") closeMenu();
+          if (e.key === "Escape") {
+            closeMenu();
+            closeTasksMenu();
+          }
         });
         document.addEventListener("click", function (e) {
           if (!e.target.closest(".site-header")) closeMenu();
+          if (tasksDropdown && !e.target.closest("#tasksDropdown")) {
+            closeTasksMenu();
+          }
         });
 
         /* ---------- 3. Tiny hash router (SPA-style view switching) ----------
@@ -4758,7 +4957,20 @@ hdfs dfs -cat /output_eo/part-r-00000</code></pre>
             if (active) links[j].setAttribute("aria-current", "page");
             else links[j].removeAttribute("aria-current");
           }
+          if (tasksToggle) {
+            var tasksActive = isTaskRoute(route);
+            tasksToggle.classList.toggle("active", tasksActive);
+            if (tasksActive) tasksToggle.setAttribute("aria-current", "page");
+            else tasksToggle.removeAttribute("aria-current");
+          }
+          for (var k = 0; k < taskItems.length; k++) {
+            var itemActive = taskItems[k].getAttribute("data-route") === route;
+            taskItems[k].classList.toggle("active", itemActive);
+            if (itemActive) taskItems[k].setAttribute("aria-current", "page");
+            else taskItems[k].removeAttribute("aria-current");
+          }
           closeMenu();
+          closeTasksMenu();
           window.scrollTo(0, 0);
           updateProgress();
         }
