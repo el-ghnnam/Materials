@@ -2848,34 +2848,85 @@ String course = <span class="str">"Big Data"</span>;</code></pre>
                       JARs...
                     </div>
                     <p>
-                      In the file browser, navigate to the MapReduce library
-                      folder:
+                      Add only these two essential JARs. Each card shows the
+                      exact folder and filename — use the Copy button to copy
+                      either one.
                     </p>
-                    <div class="path">
-                      File System <span>→</span> usr <span>→</span> lib
-                      <span>→</span> hadoop-0.20-mapreduce
+                    <div class="grid-2 subhead-space">
+                      <div>
+                        <h4 class="block-title">
+                          <svg class="icon"><use href="#i-package"></use></svg>
+                          1 · Hadoop Core / MapReduce
+                        </h4>
+                        <div class="path">
+                          File System <span>→</span> usr <span>→</span> lib
+                          <span>→</span> hadoop-0.20-mapreduce
+                        </div>
+                        <p>
+                          Path:
+                          <code class="mono">/usr/lib/hadoop-0.20-mapreduce</code>
+                        </p>
+                        <div class="code-card">
+                          <div class="code-head">
+                            <span class="code-name"
+                              ><span class="code-dots"
+                                ><i></i><i></i><i></i></span
+                              >
+                              hadoop-core-2.6.0-mr1-cdh5.13.0.jar</span
+                            >
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Copy code"
+                            >
+                              <svg class="icon icon-sm"
+                                ><use href="#i-copy"></use></svg
+                              ><span>Copy</span>
+                            </button>
+                          </div>
+                          <pre><code>/usr/lib/hadoop-0.20-mapreduce
+hadoop-core-2.6.0-mr1-cdh5.13.0.jar</code></pre>
+                        </div>
+                      </div>
+                      <div>
+                        <h4 class="block-title">
+                          <svg class="icon"><use href="#i-layers"></use></svg>
+                          2 · Hadoop Common
+                        </h4>
+                        <div class="path">
+                          File System <span>→</span> usr <span>→</span> lib
+                          <span>→</span> hadoop
+                        </div>
+                        <p>
+                          Path: <code class="mono">/usr/lib/hadoop</code>
+                        </p>
+                        <div class="code-card">
+                          <div class="code-head">
+                            <span class="code-name"
+                              ><span class="code-dots"
+                                ><i></i><i></i><i></i></span
+                              >
+                              hadoop-common-2.6.0-cdh5.13.0.jar</span
+                            >
+                            <button
+                              class="copy-btn"
+                              type="button"
+                              data-copy
+                              aria-label="Copy code"
+                            >
+                              <svg class="icon icon-sm"
+                                ><use href="#i-copy"></use></svg
+                              ><span>Copy</span>
+                            </button>
+                          </div>
+                          <pre><code>/usr/lib/hadoop
+hadoop-common-2.6.0-cdh5.13.0.jar</code></pre>
+                        </div>
+                      </div>
                     </div>
                     <p>
-                      Path:
-                      <code class="mono">/usr/lib/hadoop-0.20-mapreduce</code>
-                    </p>
-                    <p>Select exactly these JAR files from that folder:</p>
-                    <div class="terminal-code">
-                      <pre><code>hadoop-ant-2.6.0-mr1-cdh5.13.0.jar
-hadoop-ant-mr1.jar
-hadoop-core-2.6.0-mr1-cdh5.13.0.jar
-hadoop-core-mr1.jar
-hadoop-examples.jar
-hadoop-examples-2.6.0-mr1-cdh5.13.0.jar
-hadoop-examples-mr1.jar
-hadoop-test-2.6.0-mr1-cdh5.13.0.jar
-hadoop-test-mr1.jar
-hadoop-tools-2.6.0-mr1-cdh5.13.0.jar
-hadoop-tools-mr1.jar</code></pre>
-                    </div>
-                    <p>
-                      Select all the JARs listed above, click
-                      <strong>Open</strong>, then
+                      Select these two JARs, click <strong>Open</strong>, then
                       <strong>Apply and Close</strong>. Eclipse will rebuild the
                       project and the red import errors should disappear.
                     </p>
@@ -2886,10 +2937,15 @@ hadoop-tools-mr1.jar</code></pre>
                       <div>
                         <strong>Tip — imports still underlined?</strong>
                         <p>
-                          Check that the JARs came from
-                          <code class="mono">/usr/lib/hadoop-0.20-mapreduce</code>,
-                          confirm the project uses an installed JDK, then choose
-                          <strong>Project → Clean</strong> to force a rebuild.
+                          Confirm the two JARs came from their exact folders:
+                          <code class="mono"
+                            >/usr/lib/hadoop-0.20-mapreduce/hadoop-core-2.6.0-mr1-cdh5.13.0.jar</code
+                          >
+                          and
+                          <code class="mono"
+                            >/usr/lib/hadoop/hadoop-common-2.6.0-cdh5.13.0.jar</code
+                          >. Then choose <strong>Project → Clean</strong> to
+                          force a rebuild.
                         </p>
                       </div>
                     </aside>
@@ -3678,12 +3734,18 @@ Make Permanent: Yes</code></pre>
                     <p>
                       Create a Java project named
                       <code class="mono">WordCountProject</code>, add a class
-                      named <code class="mono">WordCount</code>, then link the
-                      Hadoop libraries through
+                      named <code class="mono">WordCount</code>, then use
                       <strong
                         >Build Path → Configure Build Path → Libraries → Add
                         External JARs</strong
-                      >.
+                      >
+                      to add exactly two JARs:
+                      <code class="mono">hadoop-core-2.6.0-mr1-cdh5.13.0.jar</code>
+                      from
+                      <code class="mono">/usr/lib/hadoop-0.20-mapreduce</code>
+                      and
+                      <code class="mono">hadoop-common-2.6.0-cdh5.13.0.jar</code>
+                      from <code class="mono">/usr/lib/hadoop</code>.
                     </p>
                     <a
                       class="btn btn-ghost btn-sm"
@@ -4742,11 +4804,15 @@ FileOutputFormat.setOutputPath(job, new Path(args[1]));</span></code>
                   <div class="step-body">
                     <h3>Add the Hadoop JARs and export the JAR</h3>
                     <p>
-                      Add the Hadoop libraries from
+                      Use <strong>Build Path → Libraries → Add External JARs</strong>
+                      to add exactly two JARs:
+                      <code class="mono">hadoop-core-2.6.0-mr1-cdh5.13.0.jar</code>
+                      from
                       <code class="mono">/usr/lib/hadoop-0.20-mapreduce</code>
-                      through <strong>Build Path → Libraries → Add External
-                      JARs</strong>, then export the project as
-                      <code class="mono">EvenOddCount.jar</code>.
+                      and
+                      <code class="mono">hadoop-common-2.6.0-cdh5.13.0.jar</code>
+                      from <code class="mono">/usr/lib/hadoop</code>. Then export
+                      the project as <code class="mono">EvenOddCount.jar</code>.
                     </p>
                   </div>
                 </li>
