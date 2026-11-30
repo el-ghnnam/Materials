@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Git & Terminal · Reference Guide</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Git &amp; Terminal · Reference Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <style>
     /* ----- RESET & BASE ----- */
     *,
@@ -31,12 +31,15 @@
       --border-medium: #2e3b4f;
       --text-primary: #e8edf5;
       --text-secondary: #a2b0c7;
-      --text-muted: #6b7a93;
+      --text-muted: #93a3bd;
       --accent: #6c8cff;
       --accent-soft: rgba(108, 140, 255, 0.12);
       --warning-bg: rgba(255, 107, 107, 0.12);
       --warning-border: #ff6b6b;
       --warning-text: #ff9b9b;
+      --caution: #f5b14c;
+      --caution-bg: rgba(245, 177, 76, 0.12);
+      --caution-border: #f5b14c;
       --success: #3ecf8e;
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
       --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
@@ -58,13 +61,16 @@
       --border-medium: #cbd4e1;
       --text-primary: #1a2332;
       --text-secondary: #4b5a72;
-      --text-muted: #7a8aa3;
-      --accent: #3b62e0;
-      --accent-soft: rgba(59, 98, 224, 0.08);
+      --text-muted: #56667e;
+      --accent: #3358d4;
+      --accent-soft: rgba(51, 88, 212, 0.08);
       --warning-bg: rgba(214, 62, 62, 0.08);
       --warning-border: #d63e3e;
       --warning-text: #b52e2e;
-      --success: #1e9e6a;
+      --caution: #8a5606;
+      --caution-bg: rgba(184, 116, 13, 0.1);
+      --caution-border: #b8740d;
+      --success: #0e7a4e;
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
       --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
@@ -496,6 +502,371 @@
       padding-left: 0.1rem;
     }
 
+    /* Command actions (badge + copy button) */
+    .cmd-actions {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Badge variants */
+    .badge--safe {
+      background: color-mix(in srgb, var(--success) 12%, transparent);
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 40%, transparent);
+    }
+
+    .badge--caution {
+      background: var(--caution-bg);
+      color: var(--caution);
+      border-color: color-mix(in srgb, var(--caution-border) 45%, transparent);
+    }
+
+    .badge--destructive {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      border-color: color-mix(in srgb, var(--warning-border) 35%, transparent);
+    }
+
+    /* Flag explanations */
+    .flag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 0.55rem 0.7rem;
+      background: var(--bg-surface-raised);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .flag-item {
+      display: flex;
+      gap: 0.55rem;
+      align-items: baseline;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .flag-item code {
+      flex-shrink: 0;
+    }
+
+    .flag-item span {
+      color: var(--text-secondary);
+    }
+
+    /* Terminal-style example block */
+    .terminal {
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .terminal__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.4rem 0.7rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .terminal pre {
+      margin: 0;
+      padding: 0.65rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .terminal__bar .copy-btn {
+      text-transform: none;
+    }
+
+    .terminal__prompt {
+      color: var(--accent);
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .terminal__out {
+      color: var(--text-secondary);
+    }
+
+    /* Callouts */
+    .callout {
+      display: flex;
+      gap: 0.65rem;
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--border-medium);
+      border-left-width: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-raised);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .callout p {
+      margin: 0.25rem 0 0;
+    }
+
+    .callout strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .callout__icon {
+      flex-shrink: 0;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .callout--info {
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .callout--caution {
+      border-left-color: var(--caution);
+      background: var(--caution-bg);
+    }
+
+    .callout--danger {
+      border-left-color: var(--warning-border);
+      background: var(--warning-bg);
+    }
+
+    .callout--caution .callout__icon {
+      color: var(--caution);
+    }
+
+    .callout--danger .callout__icon {
+      color: var(--warning-text);
+    }
+
+    /* Concept explainers and walkthrough */
+    .concept-card,
+    .walkthrough {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 0.95rem 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      transition: border-color var(--transition), box-shadow var(--transition), background 0.25s;
+    }
+
+    .concept-card h3,
+    .walkthrough h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .concept-card p,
+    .walkthrough > p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .walkthrough__steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 1.6rem minmax(0, 1fr);
+      gap: 0.7rem;
+      align-items: start;
+    }
+
+    .step__num {
+      display: grid;
+      place-items: center;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .step__body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 0;
+    }
+
+    .step__title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .step__desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .step code {
+      font-size: 0.78rem;
+    }
+
+    .commit-graph {
+      margin: 0;
+      padding: 0.8rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.7;
+      color: var(--text-primary);
+      overflow-x: auto;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .graph-label {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .graph-merge {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .graph-muted {
+      color: var(--text-muted);
+    }
+
+    /* Guide summary hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 1.25rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .hero__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero__eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      margin-top: 0.2rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .hero__lead {
+      margin-top: 0.4rem;
+      max-width: 56ch;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .hero__total {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .hero__total strong {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .hero__total span {
+      margin-top: 0.25rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .hero__stats {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .hero__stats a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-raised);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+
+    .hero__stats a:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .hero__stats strong {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+    }
+
     /* Empty state */
     .no-results {
       text-align: center;
@@ -575,6 +946,31 @@
         min-width: 56px;
         padding: 0.25rem 0.55rem;
       }
+      .hero {
+        padding: 1rem;
+      }
+      .hero h1 {
+        font-size: 1.25rem;
+      }
+      .hero__total {
+        align-items: flex-start;
+      }
+      .hero__stats {
+        grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      }
+      .step {
+        grid-template-columns: 1.35rem minmax(0, 1fr);
+        gap: 0.55rem;
+      }
+      .step__num {
+        width: 1.35rem;
+        height: 1.35rem;
+        font-size: 0.65rem;
+      }
+      .terminal pre,
+      .commit-graph {
+        font-size: 0.7rem;
+      }
     }
 
     @media (max-width: 400px) {
@@ -622,9 +1018,9 @@
               <circle cx="11" cy="11" r="8"/>
               <path d="m21 21-4.3-4.3"/>
             </svg>
-            <input type="text" id="search" placeholder="Search commands…" autocomplete="off" aria-label="Search commands" />
+            <input type="text" id="search" placeholder="Search commands…" autocomplete="off" aria-label="Search commands">
           </div>
-          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
             <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5"/>
               <path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>
@@ -643,6 +1039,8 @@
         <a href="#aliases" class="pill">Aliases</a>
         <a href="#deleting" class="pill">Deleting</a>
         <a href="#restoring" class="pill">Restoring</a>
+        <a href="#branching" class="pill">Branching</a>
+        <a href="#merging" class="pill">Merging</a>
       </nav>
     </div>
   </header>
@@ -651,6 +1049,32 @@
   <main>
     <div class="container">
       <div class="no-results" id="noResults">No matching commands found. Try another keyword.</div>
+
+      <!-- ========== GUIDE SUMMARY ========== -->
+      <div class="hero" id="guide-summary">
+        <div class="hero__head">
+          <div>
+            <p class="hero__eyebrow">Guide summary</p>
+            <h1>Git &amp; Terminal Reference</h1>
+            <p class="hero__lead">A compact, searchable reference for everyday Git and terminal work — from setup and staging to branching and merging.</p>
+          </div>
+          <div class="hero__total">
+            <strong>37</strong>
+            <span>commands · 9 sections</span>
+          </div>
+        </div>
+        <ul class="hero__stats">
+          <li><a href="#init"><span>Init</span><strong>2</strong></a></li>
+          <li><a href="#config"><span>Config</span><strong>6</strong></a></li>
+          <li><a href="#workflow"><span>Workflow</span><strong>4</strong></a></li>
+          <li><a href="#fileops"><span>File Ops</span><strong>3</strong></a></li>
+          <li><a href="#aliases"><span>Aliases</span><strong>3</strong></a></li>
+          <li><a href="#deleting"><span>Deleting</span><strong>5</strong></a></li>
+          <li><a href="#restoring"><span>Restoring</span><strong>3</strong></a></li>
+          <li><a href="#branching"><span>Branching</span><strong>9</strong></a></li>
+          <li><a href="#merging"><span>Merging</span><strong>2</strong></a></li>
+        </ul>
+      </div>
 
       <!-- ============================================================ -->
       <!-- 1. Repository Initialization                                  -->
@@ -668,7 +1092,7 @@
               <div class="cmd-code">
                 <code>git init</code>
               </div>
-              <button class="copy-btn" data-copy="git init" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="git init" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -684,7 +1108,7 @@
               <div class="cmd-code">
                 <code>git init &lt;folder_name&gt;</code>
               </div>
-              <button class="copy-btn" data-copy="git init <folder_name>" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="git init <folder_name>" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -713,7 +1137,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git config --global user.name "value"</code></div>
-              <button class="copy-btn" data-copy='git config --global user.name "value"' aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy='git config --global user.name "value"' aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -727,7 +1151,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git config --global user.email "value"</code></div>
-              <button class="copy-btn" data-copy='git config --global user.email "value"' aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy='git config --global user.email "value"' aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -743,7 +1167,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git config --global user.name "newvalue"</code></div>
-              <button class="copy-btn" data-copy='git config --global user.name "newvalue"' aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy='git config --global user.name "newvalue"' aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -757,7 +1181,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git config --global user.email "newvalue"</code></div>
-              <button class="copy-btn" data-copy='git config --global user.email "newvalue"' aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy='git config --global user.email "newvalue"' aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -773,7 +1197,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git config --global --unset user.name</code></div>
-              <button class="copy-btn" data-copy="git config --global --unset user.name" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="git config --global --unset user.name" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -787,7 +1211,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git config --global --unset user.email</code></div>
-              <button class="copy-btn" data-copy="git config --global --unset user.email" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="git config --global --unset user.email" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -815,7 +1239,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git status</code></div>
-              <button class="copy-btn" data-copy="git status" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="git status" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -830,7 +1254,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git add &lt;filename&gt;</code></div>
-              <button class="copy-btn" data-copy="git add <filename>" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="git add <filename>" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -845,7 +1269,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git add .</code></div>
-              <button class="copy-btn" data-copy="git add ." aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="git add ." aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -860,7 +1284,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git log</code></div>
-              <button class="copy-btn" data-copy="git log" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="git log" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -888,7 +1312,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>touch &lt;filename&gt;</code></div>
-              <button class="copy-btn" data-copy="touch <filename>" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="touch <filename>" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -902,7 +1326,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>cat &lt;filename&gt;</code></div>
-              <button class="copy-btn" data-copy="cat <filename>" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="cat <filename>" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -916,7 +1340,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>nano &lt;filename&gt;</code></div>
-              <button class="copy-btn" data-copy="nano <filename>" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="nano <filename>" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -950,7 +1374,7 @@
                 </span>
                 <code>git st</code>
               </div>
-              <button class="copy-btn" data-copy="git config --global alias.st status" aria-label="Copy alias setup">
+              <button type="button" class="copy-btn" data-copy="git config --global alias.st status" aria-label="Copy alias setup">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -971,7 +1395,7 @@
                 </span>
                 <code>git cm</code>
               </div>
-              <button class="copy-btn" data-copy='git config --global alias.cm "commit -m"' aria-label="Copy alias setup">
+              <button type="button" class="copy-btn" data-copy='git config --global alias.cm "commit -m"' aria-label="Copy alias setup">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -992,7 +1416,7 @@
                 </span>
                 <code>git res</code>
               </div>
-              <button class="copy-btn" data-copy='git config --global alias.res "restore --source"' aria-label="Copy alias setup">
+              <button type="button" class="copy-btn" data-copy='git config --global alias.res "restore --source"' aria-label="Copy alias setup">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -1021,7 +1445,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git clean -n</code></div>
-              <button class="copy-btn" data-copy="git clean -n" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="git clean -n" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -1035,12 +1459,12 @@
           <div class="command-card warning" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git clean -f</code></div>
-              <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+              <div class="cmd-actions">
                 <span class="badge">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                   Destructive
                 </span>
-                <button class="copy-btn" data-copy="git clean -f" aria-label="Copy command">
+                <button type="button" class="copy-btn" data-copy="git clean -f" aria-label="Copy command">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                   Copy
                 </button>
@@ -1057,7 +1481,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git rm file1.txt</code></div>
-              <button class="copy-btn" data-copy="git rm file1.txt" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="git rm file1.txt" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -1071,12 +1495,12 @@
           <div class="command-card warning" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git rm -f file1.txt</code></div>
-              <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+              <div class="cmd-actions">
                 <span class="badge">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                   Destructive
                 </span>
-                <button class="copy-btn" data-copy="git rm -f file1.txt" aria-label="Copy command">
+                <button type="button" class="copy-btn" data-copy="git rm -f file1.txt" aria-label="Copy command">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                   Copy
                 </button>
@@ -1093,12 +1517,12 @@
           <div class="command-card warning" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>rm &lt;filename&gt;</code></div>
-              <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+              <div class="cmd-actions">
                 <span class="badge">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                   Destructive
                 </span>
-                <button class="copy-btn" data-copy="rm <filename>" aria-label="Copy command">
+                <button type="button" class="copy-btn" data-copy="rm <filename>" aria-label="Copy command">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                   Copy
                 </button>
@@ -1127,7 +1551,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git restore file1.txt</code></div>
-              <button class="copy-btn" data-copy="git restore file1.txt" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="git restore file1.txt" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -1145,7 +1569,7 @@
                 <span class="alias-arrow" aria-hidden="true">/</span>
                 <code>git restore --source=&lt;HashValue&gt; &lt;filename&gt;</code>
               </div>
-              <button class="copy-btn" data-copy="git restore --source=<HashValue> ." aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="git restore --source=<HashValue> ." aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -1159,7 +1583,7 @@
           <div class="command-card" data-searchable>
             <div class="cmd-row">
               <div class="cmd-code"><code>git restore --staged &lt;filename&gt;</code></div>
-              <button class="copy-btn" data-copy="git restore --staged <filename>" aria-label="Copy command">
+              <button type="button" class="copy-btn" data-copy="git restore --staged <filename>" aria-label="Copy command">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copy
               </button>
@@ -1168,6 +1592,360 @@
             <div class="cmd-example">
               <span class="cmd-example-label">Example</span>
               <code>git restore --staged style.css</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 8. Branching                                                 -->
+      <!-- ============================================================ -->
+      <section class="category" id="branching" data-category>
+        <h2 class="category-title">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M6 7.5v9"/><path d="M8.5 5h5A4.5 4.5 0 0 1 18 9.5v0"/></svg>
+          </span>
+          Branching
+        </h2>
+        <div class="card-grid">
+          <div class="sub-label">Inspect and rename</div>
+
+          <div class="command-card" id="branch-list" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git branch</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Safe</span>
+                <button type="button" class="copy-btn" data-copy="git branch" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Lists local branches. The <code>*</code> marks the branch <code>HEAD</code> points to — the one that will receive your next commit. Listing changes nothing.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>(no argument)</code><span>List local branches only.</span></div>
+              <div class="flag-item"><code>-a</code><span>Also include remote-tracking branches such as <code>origin/main</code>.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git branch → * main · letters · numbers</code>
+            </div>
+          </div>
+
+          <div class="command-card" id="branch-rename-current" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git branch -m &lt;new-name&gt;</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Safe</span>
+                <button type="button" class="copy-btn" data-copy="git branch -m &lt;new-name&gt;" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Renames the branch you are currently on. Only the branch name changes; the commits behind it stay exactly where they are.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>-m &lt;new-name&gt;</code><span>Move or rename the current branch to a single-token name.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git switch letters &amp;&amp; git branch -m letters-v2</code>
+            </div>
+          </div>
+
+          <div class="command-card" id="branch-rename-other" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git branch -m &lt;old-name&gt; &lt;new-name&gt;</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Safe</span>
+                <button type="button" class="copy-btn" data-copy="git branch -m &lt;old-name&gt; &lt;new-name&gt;" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Renames any local branch without switching to it first. Useful when the branch you want to rename is not the one you are working on.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>&lt;old-name&gt;</code><span>The existing branch to rename.</span></div>
+              <div class="flag-item"><code>&lt;new-name&gt;</code><span>The new single-token name, for example <code>feature/login</code>.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git branch -m numbers digits</code>
+            </div>
+          </div>
+
+          <div class="sub-label">Delete branches</div>
+
+          <div class="command-card" id="branch-delete-safe" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git branch -d &lt;branch-name&gt;</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--caution"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Caution</span>
+                <button type="button" class="copy-btn" data-copy="git branch -d &lt;branch-name&gt;" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Safe delete. Removes the branch only if its commits are already merged, so unmerged work is protected. Git refuses with an error otherwise.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>-d</code><span>Delete a fully merged branch; fails if it still has unmerged commits.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git branch -d letters</code>
+            </div>
+            <div class="callout callout--info">
+              <span class="callout__icon" aria-hidden="true">i</span>
+              <span>Deleting a branch removes the <strong>pointer</strong>, not its commits. Do this after you have merged the branch.</span>
+            </div>
+          </div>
+
+          <div class="command-card warning" id="branch-delete-force" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git branch -D &lt;branch-name&gt;</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--destructive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Destructive</span>
+                <button type="button" class="copy-btn" data-copy="git branch -D &lt;branch-name&gt;" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Force delete. Removes the branch even when it has unmerged commits. Those commits may become unreachable and can eventually be lost.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>-D</code><span>Force the deletion; bypasses the merged-branch safety check.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git branch -D numbers</code>
+            </div>
+            <div class="callout callout--danger">
+              <span class="callout__icon" aria-hidden="true">!</span>
+              <span><strong>Unmerged commits can be lost.</strong> Try <code>git branch -d</code> first. Only use <code>-D</code> when you are certain the branch is disposable.</span>
+            </div>
+          </div>
+
+          <div class="sub-label">Switch branches</div>
+
+          <div class="command-card" id="branch-switch" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git switch &lt;branch-name&gt;</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Safe</span>
+                <button type="button" class="copy-btn" data-copy="git switch &lt;branch-name&gt;" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Switches to an existing branch. Introduced in Git 2.23, <code>switch</code> does one job — moving <code>HEAD</code> and updating your working tree to that branch's snapshot.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>&lt;branch-name&gt;</code><span>An existing local branch, for example <code>letters</code>.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git switch letters</code>
+            </div>
+            <div class="callout callout--caution">
+              <span class="callout__icon" aria-hidden="true">!</span>
+              <span>Commit or stash uncommitted edits before switching so they do not follow you to the wrong branch.</span>
+            </div>
+          </div>
+
+          <div class="command-card" id="branch-checkout" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git checkout &lt;branch-name&gt;</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--caution"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Caution</span>
+                <button type="button" class="copy-btn" data-copy="git checkout &lt;branch-name&gt;" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">The classic way to switch branches — it still works everywhere. Beginners should prefer <code>git switch</code> because <code>checkout</code> also restores files, so its behaviour depends on the arguments.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>&lt;branch-name&gt;</code><span>Switches to that branch when the name matches a branch.</span></div>
+              <div class="flag-item"><code>-- &lt;file&gt;</code><span>A different job: restores a file instead of switching branches.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git checkout main</code>
+            </div>
+          </div>
+
+          <div class="sub-label">Create and switch in one step</div>
+
+          <div class="command-card" id="branch-switch-create" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git switch -c &lt;new-branch-name&gt;</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Safe</span>
+                <button type="button" class="copy-btn" data-copy="git switch -c &lt;new-branch-name&gt;" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Creates a new branch at your current <code>HEAD</code> and switches to it immediately. Equivalent to <code>git branch &lt;name&gt;</code> followed by <code>git switch &lt;name&gt;</code>.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>-c</code> / <code>--create</code><span>Create the branch, then switch onto it in one command.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git switch -c letters</code>
+            </div>
+          </div>
+
+          <div class="command-card" id="branch-checkout-create" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git checkout -b &lt;new-branch-name&gt;</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Safe</span>
+                <button type="button" class="copy-btn" data-copy="git checkout -b &lt;new-branch-name&gt;" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">The classic equivalent of <code>git switch -c</code>: create a branch and check it out in one step. You will still see it in older tutorials and scripts.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>-b</code><span>Create a new branch, then switch to it.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git checkout -b numbers</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 9. Merging                                                   -->
+      <!-- ============================================================ -->
+      <section class="category" id="merging" data-category>
+        <h2 class="category-title">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7"/><path d="M8.5 6h3A4.5 4.5 0 0 1 16 10.5v0"/><path d="M8.5 18h3a4.5 4.5 0 0 0 4.5-4.5v0"/></svg>
+          </span>
+          Merging
+        </h2>
+        <div class="card-grid">
+          <div class="command-card" id="merge-branch" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git merge &lt;branch-name&gt;</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--caution"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Caution</span>
+                <button type="button" class="copy-btn" data-copy="git merge &lt;branch-name&gt;" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Merges the named branch <strong>into the branch you are currently on</strong>. Git finds a common ancestor and combines both histories — either by fast-forwarding or by creating a merge commit.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>&lt;branch-name&gt;</code><span>The source branch whose commits you want to bring in.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git switch main &amp;&amp; git merge letters</code>
+            </div>
+            <div class="callout callout--info">
+              <span class="callout__icon" aria-hidden="true">i</span>
+              <span>Check <code>git branch</code> first: the <code>*</code> branch is the destination of the merge.</span>
+            </div>
+          </div>
+
+          <div class="command-card" id="merge-abort" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git merge --abort</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Safe</span>
+                <button type="button" class="copy-btn" data-copy="git merge --abort" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Safely cancels an in-progress merge after conflicts and returns the working tree to its pre-merge state. Nothing from the aborted merge is committed.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>--abort</code><span>Stop the current merge and restore the state from before it started.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git merge --abort</code>
+            </div>
+            <div class="callout callout--caution">
+              <span class="callout__icon" aria-hidden="true">!</span>
+              <span>Only works while a merge is in progress. If you already committed the merge, undo it with a new commit or reset instead.</span>
+            </div>
+          </div>
+
+          <div class="concept-card" id="three-way-merge" data-searchable>
+            <h3>3-way merge: the mechanics</h3>
+            <p>When two branches have diverged, Git compares <strong>three</strong> commits: the common ancestor and the tip of each branch. It applies both sets of changes to the ancestor; non-conflicting edits combine automatically, and the result becomes a new merge commit with <strong>both tips as parents</strong>.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>common ancestor</code><span>The last commit both branches share.</span></div>
+              <div class="flag-item"><code>--ours</code><span>The current branch's side; use it to keep your version of a conflicted file.</span></div>
+              <div class="flag-item"><code>--theirs</code><span>The incoming branch's side; use it to keep the merged branch's version.</span></div>
+            </div>
+            <div class="callout callout--info">
+              <span class="callout__icon" aria-hidden="true">i</span>
+              <span>In our example, <code>m0</code> is the ancestor, <code>a1</code> is <code>letters</code>, and <code>n1</code> is <code>numbers</code>. The merge commit <code>M2</code> records both <code>a1</code> and <code>n1</code> as parents.</span>
+            </div>
+          </div>
+
+          <div class="concept-card" id="merge-autocommit" data-searchable>
+            <h3>When does Git auto-commit a merge?</h3>
+            <div class="callout callout--info">
+              <span class="callout__icon" aria-hidden="true">i</span>
+              <span><strong>Clean 3-way merge → automatic commit.</strong> Git combines both tips successfully and creates the merge commit for you. You do not need to run <code>git commit</code>.</span>
+            </div>
+            <div class="callout callout--caution">
+              <span class="callout__icon" aria-hidden="true">!</span>
+              <span><strong>Conflict → Git pauses.</strong> Resolve the conflicted files, run <code>git add</code> on them, then finish with <code>git commit</code> yourself. Use <code>git merge --abort</code> to back out instead.</span>
+            </div>
+            <div class="callout callout--info">
+              <span class="callout__icon" aria-hidden="true">i</span>
+              <span><strong>Fast-forward → no merge commit.</strong> When your current branch has not moved, Git just advances its pointer to the other branch's tip.</span>
+            </div>
+          </div>
+
+          <div class="walkthrough" id="merge-walkthrough" data-searchable>
+            <h3>Unified example: main → letters → numbers</h3>
+            <p>Both feature branches start from the same commit on <code>main</code>. Merging <code>letters</code> fast-forwards; merging <code>numbers</code> has diverged, so Git performs a 3-way merge and auto-commits the result.</p>
+            <div class="walkthrough__steps">
+              <div class="step">
+                <span class="step__num" aria-hidden="true">1</span>
+                <div class="step__body">
+                  <span class="step__title">Start on main</span>
+                  <span class="step__desc"><code>git switch main</code> — <code>main</code> points at the initial commit <code>m0</code>.</span>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__num" aria-hidden="true">2</span>
+                <div class="step__body">
+                  <span class="step__title">Build letters from main</span>
+                  <span class="step__desc"><code>git switch -c letters</code>, then <code>touch a.txt b.txt</code>, <code>git add .</code> and <code>git commit -m "Add letters"</code> → commit <code>a1</code>.</span>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__num" aria-hidden="true">3</span>
+                <div class="step__body">
+                  <span class="step__title">Build numbers from main</span>
+                  <span class="step__desc"><code>git switch main</code>, <code>git switch -c numbers</code>, then <code>touch 1.txt 2.txt</code>, <code>git add .</code> and <code>git commit -m "Add numbers"</code> → commit <code>n1</code>. The branches have now diverged.</span>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__num" aria-hidden="true">4</span>
+                <div class="step__body">
+                  <span class="step__title">Merge letters — fast-forward</span>
+                  <span class="step__desc"><code>git switch main</code> then <code>git merge letters</code>. Because <code>main</code> never moved, Git advances it from <code>m0</code> to <code>a1</code>. No merge commit is created.</span>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__num" aria-hidden="true">5</span>
+                <div class="step__body">
+                  <span class="step__title">Merge numbers — 3-way with auto-commit</span>
+                  <span class="step__desc"><code>git merge numbers</code>. The branches diverged at <code>m0</code>, so Git uses <code>m0</code>, <code>a1</code> and <code>n1</code>, combines them cleanly, and automatically creates merge commit <code>M2</code>.</span>
+                </div>
+              </div>
+            </div>
+            <pre class="commit-graph" tabindex="0" aria-label="Commit graph after step 5: letters a1 and numbers n1 both branch from m0; main points to merge commit M2"><span class="graph-muted">Commit graph after step 5:</span>
+<span class="graph-label">letters</span>   m0 ────── <span class="graph-label">a1</span>   (a.txt, b.txt)
+<span class="graph-label">numbers</span>   m0 ────── <span class="graph-label">n1</span>   (1.txt, 2.txt)
+<span class="graph-label">main</span>      m0 ────── a1 ────── <span class="graph-merge">M2</span>  <span class="graph-muted">← merge commit (parents a1 + n1)</span></pre>
+            <div class="terminal">
+              <div class="terminal__bar">
+                <span>Full sequence</span>
+                <button type="button" class="copy-btn" data-copy="git switch main&#10;git switch -c letters&#10;touch a.txt b.txt&#10;git add .&#10;git commit -m &quot;Add letters&quot;&#10;git switch main&#10;git switch -c numbers&#10;touch 1.txt 2.txt&#10;git add .&#10;git commit -m &quot;Add numbers&quot;&#10;git switch main&#10;git merge letters&#10;git merge numbers" aria-label="Copy full example sequence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+              <pre tabindex="0" aria-label="Terminal output for the full branch and merge example"><span class="terminal__prompt">$</span> git switch main
+<span class="terminal__prompt">$</span> git switch -c letters
+<span class="terminal__prompt">$</span> touch a.txt b.txt
+<span class="terminal__prompt">$</span> git add .
+<span class="terminal__prompt">$</span> git commit -m "Add letters"
+<span class="terminal__out">[letters a1] Add letters</span>
+<span class="terminal__prompt">$</span> git switch main
+<span class="terminal__prompt">$</span> git switch -c numbers
+<span class="terminal__prompt">$</span> touch 1.txt 2.txt
+<span class="terminal__prompt">$</span> git add .
+<span class="terminal__prompt">$</span> git commit -m "Add numbers"
+<span class="terminal__out">[numbers n1] Add numbers</span>
+<span class="terminal__prompt">$</span> git switch main
+<span class="terminal__prompt">$</span> git merge letters
+<span class="terminal__out">Fast-forward</span>
+<span class="terminal__prompt">$</span> git merge numbers
+<span class="terminal__out">Merge made by the 'ort' strategy.</span></pre>
             </div>
           </div>
         </div>
@@ -1291,7 +2069,10 @@
         const badgeText = badgeEl ? ' ' + badgeEl.textContent : '';
         const exampleEl = card.querySelector('.cmd-example code');
         const exampleText = exampleEl ? ' ' + exampleEl.textContent : '';
-        return (codeText + descText + badgeText + exampleText).toLowerCase();
+        const explainerText = card.matches('.concept-card, .walkthrough')
+          ? ' ' + card.textContent
+          : '';
+        return (codeText + descText + badgeText + exampleText + explainerText).toLowerCase();
       });
 
       function filterCards() {
