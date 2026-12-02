@@ -837,6 +837,58 @@
         }
       }
 
+      /* ---------- 8d. Eclipse workspace path tip ---------- */
+      .ws-tip {
+        margin-top: 16px;
+        border-left-color: var(--cyan);
+        background:
+          linear-gradient(135deg, rgba(56, 189, 248, 0.08), transparent 45%),
+          var(--card);
+      }
+      .ws-tip strong,
+      .ws-tip b,
+      .ws-tip code {
+        display: inline !important;
+      }
+      .ws-tip code {
+        overflow-wrap: anywhere;
+      }
+      .ws-tip .kbd,
+      .ws-tip kbd {
+        display: inline-block !important;
+        vertical-align: middle;
+      }
+      .ws-tip p {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .ws-path-bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+        padding: 9px 11px;
+        border-radius: 10px;
+        background: var(--card-2);
+        border: 1px solid var(--border);
+      }
+      .ws-path-bar code {
+        flex: 1 1 240px;
+        min-width: 0;
+        color: var(--text);
+        font-size: 0.8rem;
+      }
+      .ws-path-bar .copy-btn {
+        flex: none;
+      }
+      @media (max-width: 640px) {
+        .ws-path-bar .copy-btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
       /* ---------- 9. Numbered step timeline ---------- */
       .steps {
         list-style: none;
@@ -4068,6 +4120,54 @@ Make Permanent: Yes</code></pre>
                       <strong>Driver</strong> (<code class="mono">main</code>)
                       that configures and launches the job.
                     </p>
+
+                    <aside class="callout tip ws-tip">
+                      <div class="callout-icon">
+                        <svg class="icon"><use href="#i-folder"></use></svg>
+                      </div>
+                      <div>
+                        <strong
+                          >Where Does Eclipse Save Your Project? (Copying from
+                          Shared Folder)</strong
+                        >
+                        <p>
+                          All Eclipse projects are saved inside
+                          <code class="mono">/home/cloudera/workspace</code>.
+                          When copying a <code class="mono">.java</code> file
+                          from your Shared Folder (<code class="mono"
+                            >/media/sf_shared-folder</code
+                          >), navigate to
+                          <code class="mono">/home/cloudera/workspace</code> →
+                          <code class="mono">&lt;Your Project Folder&gt;</code> →
+                          <code class="mono">src</code> →
+                          <code class="mono">&lt;Package Folder&gt;</code>, paste
+                          your file inside the package folder, then click your
+                          project in Eclipse and press
+                          <span class="kbd">F5</span> (Refresh) so it appears
+                          immediately.
+                        </p>
+                        <p>
+                          Example for this task:
+                          <code class="mono"
+                            >/home/cloudera/workspace/&lt;ProjectName&gt;/src/&lt;PackageName&gt;/</code
+                          >
+                        </p>
+                        <div class="ws-path-bar">
+                          <code class="mono">/home/cloudera/workspace</code>
+                          <button
+                            class="copy-btn"
+                            type="button"
+                            data-copy-url="/home/cloudera/workspace"
+                            aria-label="Copy Eclipse workspace path"
+                          >
+                            <svg class="icon icon-sm">
+                              <use href="#i-copy"></use>
+                            </svg>
+                            <span>Copy Path</span>
+                          </button>
+                        </div>
+                      </div>
+                    </aside>
                   </div>
                 </li>
               </ol>
@@ -5148,6 +5248,54 @@ FileOutputFormat.setOutputPath(job, new Path(args[1]));</span></code>
                       <code class="mono">EvenOddCount</code> inside it and paste
                       the code above.
                     </p>
+
+                    <aside class="callout tip ws-tip">
+                      <div class="callout-icon">
+                        <svg class="icon"><use href="#i-folder"></use></svg>
+                      </div>
+                      <div>
+                        <strong
+                          >Where Does Eclipse Save Your Project? (Copying from
+                          Shared Folder)</strong
+                        >
+                        <p>
+                          All Eclipse projects are saved inside
+                          <code class="mono">/home/cloudera/workspace</code>.
+                          When copying a <code class="mono">.java</code> file
+                          from your Shared Folder (<code class="mono"
+                            >/media/sf_shared-folder</code
+                          >), navigate to
+                          <code class="mono">/home/cloudera/workspace</code> →
+                          <code class="mono">&lt;Your Project Folder&gt;</code> →
+                          <code class="mono">src</code> →
+                          <code class="mono">&lt;Package Folder&gt;</code>, paste
+                          your file inside the package folder, then click your
+                          project in Eclipse and press
+                          <span class="kbd">F5</span> (Refresh) so it appears
+                          immediately.
+                        </p>
+                        <p>
+                          Example for this task:
+                          <code class="mono"
+                            >/home/cloudera/workspace/&lt;ProjectName&gt;/src/eo/</code
+                          >
+                        </p>
+                        <div class="ws-path-bar">
+                          <code class="mono">/home/cloudera/workspace</code>
+                          <button
+                            class="copy-btn"
+                            type="button"
+                            data-copy-url="/home/cloudera/workspace"
+                            aria-label="Copy Eclipse workspace path"
+                          >
+                            <svg class="icon icon-sm">
+                              <use href="#i-copy"></use>
+                            </svg>
+                            <span>Copy Path</span>
+                          </button>
+                        </div>
+                      </div>
+                    </aside>
                   </div>
                 </li>
                 <li class="step">
@@ -5848,6 +5996,54 @@ FileOutputFormat.setOutputPath(job, new Path(args[1]));</span></code>
                       class <code class="mono">SalesAnalysis</code> inside it
                       and paste the code above.
                     </p>
+
+                    <aside class="callout tip ws-tip">
+                      <div class="callout-icon">
+                        <svg class="icon"><use href="#i-folder"></use></svg>
+                      </div>
+                      <div>
+                        <strong
+                          >Where Does Eclipse Save Your Project? (Copying from
+                          Shared Folder)</strong
+                        >
+                        <p>
+                          All Eclipse projects are saved inside
+                          <code class="mono">/home/cloudera/workspace</code>.
+                          When copying a <code class="mono">.java</code> file
+                          from your Shared Folder (<code class="mono"
+                            >/media/sf_shared-folder</code
+                          >), navigate to
+                          <code class="mono">/home/cloudera/workspace</code> →
+                          <code class="mono">&lt;Your Project Folder&gt;</code> →
+                          <code class="mono">src</code> →
+                          <code class="mono">&lt;Package Folder&gt;</code>, paste
+                          your file inside the package folder, then click your
+                          project in Eclipse and press
+                          <span class="kbd">F5</span> (Refresh) so it appears
+                          immediately.
+                        </p>
+                        <p>
+                          Example for this task:
+                          <code class="mono"
+                            >/home/cloudera/workspace/&lt;ProjectName&gt;/src/salesanalysis/</code
+                          >
+                        </p>
+                        <div class="ws-path-bar">
+                          <code class="mono">/home/cloudera/workspace</code>
+                          <button
+                            class="copy-btn"
+                            type="button"
+                            data-copy-url="/home/cloudera/workspace"
+                            aria-label="Copy Eclipse workspace path"
+                          >
+                            <svg class="icon icon-sm">
+                              <use href="#i-copy"></use>
+                            </svg>
+                            <span>Copy Path</span>
+                          </button>
+                        </div>
+                      </div>
+                    </aside>
                   </div>
                 </li>
                 <li class="step">
