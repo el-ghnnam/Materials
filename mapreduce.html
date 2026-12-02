@@ -787,242 +787,7 @@
         }
       }
 
-      /* ---------- 8c. Home troubleshooting banner ---------- */
-      .trouble {
-        position: relative;
-        padding: 26px;
-        border-radius: 20px;
-        border: 1px solid rgba(250, 204, 21, 0.5);
-        background:
-          radial-gradient(
-            130% 150% at 0% 0%,
-            rgba(250, 204, 21, 0.13),
-            transparent 55%
-          ),
-          var(--card);
-        box-shadow:
-          0 0 0 1px rgba(250, 204, 21, 0.07) inset,
-          0 30px 64px -38px rgba(250, 204, 21, 0.5),
-          var(--shadow);
-        overflow: hidden;
-      }
-      .trouble::before {
-        content: "";
-        position: absolute;
-        inset: 0 0 auto;
-        height: 4px;
-        background: linear-gradient(90deg, var(--yellow), #fb923c, var(--yellow));
-      }
-      .trouble-head {
-        display: flex;
-        align-items: flex-start;
-        gap: 16px;
-        margin-bottom: 22px;
-      }
-      .trouble-icon {
-        flex: none;
-        width: 54px;
-        height: 54px;
-        display: grid;
-        place-items: center;
-        border-radius: 15px;
-        color: #101828;
-        background: linear-gradient(135deg, var(--yellow), var(--yellow-deep));
-        box-shadow: 0 12px 28px -12px rgba(250, 204, 21, 0.85);
-      }
-      .trouble-icon .icon {
-        width: 28px;
-        height: 28px;
-        stroke-width: 2.2;
-      }
-      .trouble-head .eyebrow {
-        color: var(--yellow);
-      }
-      .trouble-head .eyebrow::before {
-        background: var(--yellow);
-      }
-      .trouble-head h2 {
-        margin: 4px 0 6px;
-        font-size: 1.5rem;
-        letter-spacing: -0.02em;
-      }
-      .trouble-head p {
-        max-width: 74ch;
-        color: var(--muted);
-        font-size: 0.93rem;
-      }
-      .trouble-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-      }
-      .trouble-card {
-        display: flex;
-        flex-direction: column;
-        gap: 13px;
-        padding: 20px;
-        border-radius: 16px;
-        background: var(--card);
-        border: 1px solid var(--border-strong);
-        box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.9);
-        transition:
-          transform 0.2s ease,
-          border-color 0.2s ease;
-      }
-      .trouble-card:hover {
-        transform: translateY(-3px);
-        border-color: rgba(250, 204, 21, 0.42);
-      }
-      .trouble-card-head {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-      }
-      .trouble-badge {
-        flex: none;
-        width: 38px;
-        height: 38px;
-        display: grid;
-        place-items: center;
-        border-radius: 11px;
-        color: var(--yellow);
-        background: rgba(250, 204, 21, 0.12);
-        border: 1px solid rgba(250, 204, 21, 0.3);
-      }
-      .trouble-badge .icon {
-        width: 19px;
-        height: 19px;
-      }
-      .trouble-card-head h3 {
-        margin: 1px 0 4px;
-        font-size: 1.02rem;
-        line-height: 1.35;
-      }
-      .trouble-card-head p {
-        color: var(--muted);
-        font-size: 0.82rem;
-      }
-      .ts-block {
-        padding: 12px 14px;
-        border-radius: 12px;
-        background: var(--card-2);
-        border: 1px solid var(--border);
-        border-left-width: 3px;
-      }
-      .ts-block p {
-        color: var(--muted);
-        font-size: 0.83rem;
-      }
-      .ts-block p + p {
-        margin-top: 7px;
-      }
-      .ts-block strong {
-        color: var(--text);
-      }
-      .ts-problem {
-        border-left-color: #f87171;
-      }
-      .ts-fix {
-        border-left-color: #4ade80;
-      }
-      .ts-permanent {
-        border-left-color: var(--cyan);
-      }
-      .ts-restart {
-        border-left-color: var(--yellow);
-      }
-      .ts-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        margin-bottom: 7px;
-        font-size: 0.65rem;
-        font-weight: 800;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-      .ts-label .icon {
-        width: 13px;
-        height: 13px;
-      }
-      .ts-problem .ts-label {
-        color: #f87171;
-      }
-      .ts-fix .ts-label {
-        color: #4ade80;
-      }
-      .ts-permanent .ts-label {
-        color: var(--cyan);
-      }
-      .ts-restart .ts-label {
-        color: var(--yellow);
-      }
-      .ts-steps {
-        list-style: none;
-        counter-reset: ts-step;
-        margin: 8px 0 0;
-        padding: 0;
-        display: grid;
-        gap: 7px;
-      }
-      .ts-steps li {
-        counter-increment: ts-step;
-        display: grid;
-        grid-template-columns: 20px 1fr;
-        gap: 9px;
-        align-items: start;
-        color: var(--muted);
-        font-size: 0.82rem;
-      }
-      .ts-steps li::before {
-        content: counter(ts-step);
-        width: 20px;
-        height: 20px;
-        display: grid;
-        place-items: center;
-        margin-top: 1px;
-        border-radius: 6px;
-        background: rgba(250, 204, 21, 0.14);
-        color: var(--yellow);
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.64rem;
-        font-weight: 700;
-      }
-      .ts-steps code {
-        font-size: 0.78rem;
-      }
-      .ts-code-card {
-        margin-top: 9px;
-        box-shadow: none;
-      }
-      .ts-code-card pre {
-        padding: 14px 16px;
-        font-size: 0.78rem;
-      }
-      .trouble-foot {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-top: 18px;
-        padding-top: 16px;
-        border-top: 1px dashed rgba(250, 204, 21, 0.28);
-      }
-      .trouble-foot p {
-        color: var(--muted);
-        font-size: 0.82rem;
-      }
-      .trouble-foot a:not(.btn) {
-        color: var(--yellow);
-        font-weight: 600;
-      }
-      .trouble-foot a:not(.btn):hover {
-        text-decoration: underline;
-      }
-
-      /* ---------- 8d. Shared Folder troubleshooting reminder ---------- */
+      /* ---------- 8c. Shared Folder quick-fix reminder ---------- */
       .shared-ts {
         border-left-color: var(--yellow);
         background:
@@ -1041,11 +806,12 @@
         background: var(--card-2);
         border: 1px solid var(--border);
       }
+      .shared-ts strong,
+      .shared-ts b,
+      .shared-ts code {
+        display: inline !important;
+      }
       .shared-ts-item strong {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        margin-bottom: 3px;
         color: var(--text);
         font-size: 0.84rem;
       }
@@ -1053,46 +819,19 @@
         width: 14px;
         height: 14px;
         color: var(--yellow);
+        margin-right: 6px;
+        vertical-align: middle;
       }
       .shared-ts-item p {
+        margin-top: 3px;
         color: var(--muted);
         font-size: 0.8rem;
       }
-      .shared-ts-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 10px;
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: var(--yellow);
-      }
-      .shared-ts-link .icon {
-        width: 14px;
-        height: 14px;
-      }
-      .shared-ts-link:hover {
-        text-decoration: underline;
-      }
-      @media (max-width: 900px) {
-        .trouble-grid {
-          grid-template-columns: 1fr;
-        }
+      .shared-ts .kbd {
+        display: inline-block !important;
+        vertical-align: middle;
       }
       @media (max-width: 640px) {
-        .trouble {
-          padding: 20px;
-        }
-        .trouble-head {
-          flex-direction: column;
-          gap: 12px;
-        }
-        .trouble-head h2 {
-          font-size: 1.25rem;
-        }
-        .trouble-card {
-          padding: 16px;
-        }
         .shared-ts-grid {
           grid-template-columns: 1fr;
         }
@@ -2773,207 +2512,6 @@ Course: Big Data Analytics
           </div>
 
           <div class="block-space">
-            <section
-              class="trouble"
-              id="troubleshoot"
-              aria-labelledby="trouble-title"
-            >
-              <div class="trouble-head">
-                <span class="trouble-icon" aria-hidden="true">
-                  <svg class="icon"><use href="#i-warning"></use></svg>
-                </span>
-                <div>
-                  <span class="eyebrow"
-                    >Important troubleshooting &amp; quick fixes</span
-                  >
-                  <h2 id="trouble-title">
-                    Common Cloudera &amp; Eclipse Issues (Read First!)
-                  </h2>
-                  <p>
-                    Almost everyone hits one of these two problems in the first
-                    lab. Try the fixes below before spending time debugging —
-                    they solve the issue in seconds.
-                  </p>
-                </div>
-              </div>
-
-              <div class="trouble-grid">
-                <article class="trouble-card">
-                  <div class="trouble-card-head">
-                    <span class="trouble-badge" aria-hidden="true">
-                      <svg class="icon"><use href="#i-refresh"></use></svg>
-                    </span>
-                    <div>
-                      <h3>File Not Showing Up in Eclipse After Copying It?</h3>
-                      <p>
-                        Your file is in the project folder but Eclipse still
-                        says it is missing.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="ts-block ts-problem">
-                    <span class="ts-label">
-                      <svg class="icon"><use href="#i-warning"></use></svg> The
-                      problem
-                    </span>
-                    <p>
-                      You copied a <code class="mono">.java</code> or
-                      <code class="mono">.txt</code> file from
-                      <code class="mono">sf_shared-folder</code> into your Eclipse
-                      project folder via the File Manager, but it doesn't appear
-                      inside Eclipse's <strong>Package Explorer</strong>.
-                    </p>
-                  </div>
-
-                  <div class="ts-block ts-fix">
-                    <span class="ts-label">
-                      <svg class="icon"><use href="#i-check"></use></svg> Quick
-                      fix — 1 second
-                    </span>
-                    <p>
-                      Click on your project or package in Eclipse's Package
-                      Explorer and press <span class="kbd">F5</span> (or
-                      <strong>Right-Click → Refresh</strong>). Your file will
-                      appear instantly.
-                    </p>
-                  </div>
-
-                  <div class="ts-block ts-permanent">
-                    <span class="ts-label">
-                      <svg class="icon"><use href="#i-wrench"></use></svg>
-                      Permanent fix — auto-refresh
-                    </span>
-                    <ol class="ts-steps">
-                      <li>
-                        In Eclipse, go to
-                        <code class="mono"
-                          >Window → Preferences → General → Workspace</code
-                        >.
-                      </li>
-                      <li>
-                        Check
-                        <strong>Refresh using native hooks or polling</strong>
-                        <em>(and <strong>Refresh on access</strong> if
-                        available)</em>.
-                      </li>
-                      <li>
-                        Click <strong>OK</strong> — Eclipse will now detect new
-                        files automatically.
-                      </li>
-                    </ol>
-                  </div>
-                </article>
-
-                <article class="trouble-card">
-                  <div class="trouble-card-head">
-                    <span class="trouble-badge" aria-hidden="true">
-                      <svg class="icon"><use href="#i-copy"></use></svg>
-                    </span>
-                    <div>
-                      <h3>
-                        Shared Clipboard Cutting Off Code (Only Pastes ~5
-                        Lines)?
-                      </h3>
-                      <p>
-                        Large blocks stop mid-way when pasting from your laptop
-                        into the VM.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="ts-block ts-problem">
-                    <span class="ts-label">
-                      <svg class="icon"><use href="#i-warning"></use></svg> The
-                      problem
-                    </span>
-                    <p>
-                      A known VirtualBox bug on older Linux VMs (like Cloudera)
-                      causes <strong>Copy &amp; Paste from Windows/Mac to VM</strong>
-                      to cut off large code blocks.
-                    </p>
-                  </div>
-
-                  <div class="ts-block ts-fix">
-                    <span class="ts-label">
-                      <svg class="icon"><use href="#i-folder"></use></svg> Best
-                      solution — use the shared folder
-                    </span>
-                    <ol class="ts-steps">
-                      <li>
-                        On your Windows/Mac laptop, save the code into a
-                        <code class="mono">.java</code> (or
-                        <code class="mono">.txt</code>) file inside your
-                        <strong><code class="mono">shared-folder</code></strong
-                        >.
-                      </li>
-                      <li>
-                        Inside the Cloudera VM, copy that file from
-                        <code class="mono">/media/sf_shared-folder</code>
-                        directly into your Eclipse project's
-                        <code class="mono">src/&lt;package&gt;</code> folder and
-                        press <span class="kbd">F5</span> in Eclipse.
-                      </li>
-                      <li>
-                        <em>Alternative:</em> open the file inside Cloudera using
-                        the built-in Text Editor
-                        (<code class="mono">gedit</code>) and copy-paste
-                        <strong>inside</strong> the VM — internal VM copy-paste
-                        has no line limit.
-                      </li>
-                    </ol>
-                  </div>
-
-                  <div class="ts-block ts-restart">
-                    <span class="ts-label">
-                      <svg class="icon"><use href="#i-terminal"></use></svg>
-                      Clipboard frozen? restart it
-                    </span>
-                    <p>
-                      If the clipboard freezes completely, run this in the
-                      Cloudera Terminal:
-                    </p>
-                    <div class="code-card ts-code-card">
-                      <div class="code-head">
-                        <span class="code-name"
-                          ><span class="code-dots"><i></i><i></i><i></i></span>
-                          cloudera@quickstart ~</span
-                        >
-                        <button
-                          class="copy-btn"
-                          type="button"
-                          data-copy
-                          aria-label="Copy clipboard restart command"
-                        >
-                          <svg class="icon icon-sm">
-                            <use href="#i-copy"></use>
-                          </svg>
-                          <span>Copy code</span>
-                        </button>
-                      </div>
-                      <pre><code>killall VBoxClient &amp;&amp; VBoxClient --clipboard</code></pre>
-                    </div>
-                  </div>
-                </article>
-              </div>
-
-              <div class="trouble-foot">
-                <p>
-                  Working with the shared folder? The
-                  <a href="#shared" data-route="shared"
-                    >VirtualBox Shared Folder module</a
-                  >
-                  repeats both fixes where you need them.
-                </p>
-                <a class="btn btn-ghost btn-sm" href="#shared" data-route="shared"
-                  >Open Shared Folder guide
-                  <svg class="icon icon-sm"><use href="#i-arrow"></use></svg
-                ></a>
-              </div>
-            </section>
-          </div>
-
-          <div class="block-space">
             <div class="section-head">
               <span class="section-badge">00</span>
               <div>
@@ -3928,13 +3466,8 @@ hadoop-common-2.6.0-cdh5.13.0.jar</code></pre>
               <div>
                 <strong>Before you copy files — two quick fixes</strong>
                 <p>
-                  These are the same issues covered in the
-                  <a
-                    href="#home"
-                    data-route="home"
-                    data-scroll="troubleshoot"
-                    >Home troubleshooting guide</a
-                  >. Check them first if something looks missing.
+                  Check these first if a file looks missing in Eclipse or your
+                  clipboard cuts off a large block of code.
                 </p>
                 <div class="shared-ts-grid">
                   <div class="shared-ts-item">
@@ -3967,14 +3500,6 @@ hadoop-common-2.6.0-cdh5.13.0.jar</code></pre>
                     </p>
                   </div>
                 </div>
-                <a
-                  class="shared-ts-link"
-                  href="#home"
-                  data-route="home"
-                  data-scroll="troubleshoot"
-                  >See the full troubleshooting guide
-                  <svg class="icon"><use href="#i-arrow"></use></svg
-                ></a>
               </div>
             </aside>
 
@@ -6631,18 +6156,6 @@ hdfs dfs -cat /user/cloudera/output_sales/part-r-00000</code></pre>
           if (routeEl) {
             e.preventDefault();
             go(routeEl.getAttribute("data-route"), true);
-            var routeScroll = routeEl.getAttribute("data-scroll");
-            if (routeScroll) {
-              var routeTarget = document.getElementById(routeScroll);
-              if (routeTarget) {
-                setTimeout(function () {
-                  routeTarget.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  });
-                }, 0);
-              }
-            }
             return;
           }
           var scrollEl = e.target.closest("[data-scroll]");
