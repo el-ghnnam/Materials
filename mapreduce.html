@@ -693,6 +693,411 @@
         margin-top: 10px;
       }
 
+      /* ---------- 8b. HDFS default-path help ---------- */
+      .hdfs-card {
+        border-color: rgba(56, 189, 248, 0.26);
+        background:
+          linear-gradient(135deg, rgba(56, 189, 248, 0.07), transparent 42%),
+          var(--card);
+      }
+      .hdfs-facts {
+        display: grid;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .hdfs-fact {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 13px 14px;
+        border-radius: 11px;
+        background: var(--card-2);
+        border: 1px solid var(--border);
+      }
+      .hdfs-fact-num {
+        flex: none;
+        width: 26px;
+        height: 26px;
+        display: grid;
+        place-items: center;
+        border-radius: 7px;
+        background: rgba(250, 204, 21, 0.14);
+        color: var(--yellow);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+      .hdfs-fact strong {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 0.9rem;
+      }
+      .hdfs-fact p {
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+      .hdfs-url-bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--code-bg);
+        border: 1px solid var(--code-border);
+      }
+      .hdfs-url-label {
+        flex: none;
+        color: var(--muted);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+      .hdfs-url {
+        flex: 1 1 290px;
+        min-width: 0;
+        color: var(--cyan);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.76rem;
+        overflow-wrap: anywhere;
+        text-decoration: none;
+      }
+      .hdfs-url:hover {
+        color: var(--yellow);
+        text-decoration: underline;
+      }
+      .hdfs-quick-tip {
+        margin-top: 16px;
+      }
+      .hdfs-quick-tip .hdfs-url-bar {
+        margin-top: 10px;
+      }
+      .hdfs-quick-tip strong code {
+        font-size: 0.82rem;
+      }
+      @media (max-width: 640px) {
+        .hdfs-url {
+          flex-basis: 100%;
+        }
+        .hdfs-url-bar .copy-btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      /* ---------- 8c. Home troubleshooting banner ---------- */
+      .trouble {
+        position: relative;
+        padding: 26px;
+        border-radius: 20px;
+        border: 1px solid rgba(250, 204, 21, 0.5);
+        background:
+          radial-gradient(
+            130% 150% at 0% 0%,
+            rgba(250, 204, 21, 0.13),
+            transparent 55%
+          ),
+          var(--card);
+        box-shadow:
+          0 0 0 1px rgba(250, 204, 21, 0.07) inset,
+          0 30px 64px -38px rgba(250, 204, 21, 0.5),
+          var(--shadow);
+        overflow: hidden;
+      }
+      .trouble::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 4px;
+        background: linear-gradient(90deg, var(--yellow), #fb923c, var(--yellow));
+      }
+      .trouble-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+      .trouble-icon {
+        flex: none;
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        color: #101828;
+        background: linear-gradient(135deg, var(--yellow), var(--yellow-deep));
+        box-shadow: 0 12px 28px -12px rgba(250, 204, 21, 0.85);
+      }
+      .trouble-icon .icon {
+        width: 28px;
+        height: 28px;
+        stroke-width: 2.2;
+      }
+      .trouble-head .eyebrow {
+        color: var(--yellow);
+      }
+      .trouble-head .eyebrow::before {
+        background: var(--yellow);
+      }
+      .trouble-head h2 {
+        margin: 4px 0 6px;
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+      }
+      .trouble-head p {
+        max-width: 74ch;
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+      .trouble-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .trouble-card {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        padding: 20px;
+        border-radius: 16px;
+        background: var(--card);
+        border: 1px solid var(--border-strong);
+        box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.9);
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .trouble-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(250, 204, 21, 0.42);
+      }
+      .trouble-card-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .trouble-badge {
+        flex: none;
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        color: var(--yellow);
+        background: rgba(250, 204, 21, 0.12);
+        border: 1px solid rgba(250, 204, 21, 0.3);
+      }
+      .trouble-badge .icon {
+        width: 19px;
+        height: 19px;
+      }
+      .trouble-card-head h3 {
+        margin: 1px 0 4px;
+        font-size: 1.02rem;
+        line-height: 1.35;
+      }
+      .trouble-card-head p {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .ts-block {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--card-2);
+        border: 1px solid var(--border);
+        border-left-width: 3px;
+      }
+      .ts-block p {
+        color: var(--muted);
+        font-size: 0.83rem;
+      }
+      .ts-block p + p {
+        margin-top: 7px;
+      }
+      .ts-block strong {
+        color: var(--text);
+      }
+      .ts-problem {
+        border-left-color: #f87171;
+      }
+      .ts-fix {
+        border-left-color: #4ade80;
+      }
+      .ts-permanent {
+        border-left-color: var(--cyan);
+      }
+      .ts-restart {
+        border-left-color: var(--yellow);
+      }
+      .ts-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 7px;
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .ts-label .icon {
+        width: 13px;
+        height: 13px;
+      }
+      .ts-problem .ts-label {
+        color: #f87171;
+      }
+      .ts-fix .ts-label {
+        color: #4ade80;
+      }
+      .ts-permanent .ts-label {
+        color: var(--cyan);
+      }
+      .ts-restart .ts-label {
+        color: var(--yellow);
+      }
+      .ts-steps {
+        list-style: none;
+        counter-reset: ts-step;
+        margin: 8px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 7px;
+      }
+      .ts-steps li {
+        counter-increment: ts-step;
+        display: grid;
+        grid-template-columns: 20px 1fr;
+        gap: 9px;
+        align-items: start;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .ts-steps li::before {
+        content: counter(ts-step);
+        width: 20px;
+        height: 20px;
+        display: grid;
+        place-items: center;
+        margin-top: 1px;
+        border-radius: 6px;
+        background: rgba(250, 204, 21, 0.14);
+        color: var(--yellow);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.64rem;
+        font-weight: 700;
+      }
+      .ts-steps code {
+        font-size: 0.78rem;
+      }
+      .ts-code-card {
+        margin-top: 9px;
+        box-shadow: none;
+      }
+      .ts-code-card pre {
+        padding: 14px 16px;
+        font-size: 0.78rem;
+      }
+      .trouble-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px dashed rgba(250, 204, 21, 0.28);
+      }
+      .trouble-foot p {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .trouble-foot a:not(.btn) {
+        color: var(--yellow);
+        font-weight: 600;
+      }
+      .trouble-foot a:not(.btn):hover {
+        text-decoration: underline;
+      }
+
+      /* ---------- 8d. Shared Folder troubleshooting reminder ---------- */
+      .shared-ts {
+        border-left-color: var(--yellow);
+        background:
+          linear-gradient(135deg, rgba(250, 204, 21, 0.08), transparent 45%),
+          var(--card);
+      }
+      .shared-ts-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .shared-ts-item {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--card-2);
+        border: 1px solid var(--border);
+      }
+      .shared-ts-item strong {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 3px;
+        color: var(--text);
+        font-size: 0.84rem;
+      }
+      .shared-ts-item .icon {
+        width: 14px;
+        height: 14px;
+        color: var(--yellow);
+      }
+      .shared-ts-item p {
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .shared-ts-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--yellow);
+      }
+      .shared-ts-link .icon {
+        width: 14px;
+        height: 14px;
+      }
+      .shared-ts-link:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 900px) {
+        .trouble-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .trouble {
+          padding: 20px;
+        }
+        .trouble-head {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .trouble-head h2 {
+          font-size: 1.25rem;
+        }
+        .trouble-card {
+          padding: 16px;
+        }
+        .shared-ts-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
       /* ---------- 9. Numbered step timeline ---------- */
       .steps {
         list-style: none;
@@ -1666,6 +2071,7 @@
       .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
       .viz-controls #vizPrev .icon { transform: rotate(180deg); }
       .viz-controls #viz2Prev .icon { transform: rotate(180deg); }
+      .viz-controls #viz3Prev .icon { transform: rotate(180deg); }
 
       /* ---------- Task 2: Even & Odd visualizer + takeaways ---------- */
       .task-chip.link {
@@ -1834,6 +2240,7 @@
         font-size: 0.72rem;
         color: var(--code-text);
         line-height: 1.6;
+        overflow-wrap: anywhere;
       }
 
       /* "In the Code" snippets inside each breakdown card */
@@ -2143,6 +2550,21 @@
         <circle cx="12" cy="12" r="9" />
         <path d="m8 12 2.5 2.5L16 9" />
       </symbol>
+      <symbol id="i-warning" viewBox="0 0 24 24">
+        <path
+          d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"
+        />
+        <path d="M12 9v4M12 17h.01" />
+      </symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24">
+        <path
+          d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"
+        />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+        <path d="M21 3v6h-6" />
+      </symbol>
       <symbol id="i-windows" viewBox="0 0 24 24">
         <path
           d="M3 5.5 10.5 4.5v6.8H3V5.5ZM12 4.3 21 3v8.3h-9V4.3ZM3 12.7h7.5v6.8L3 18.5v-5.8ZM12 12.7h9V21l-9-1.3v-7Z"
@@ -2240,6 +2662,17 @@
                   ><span>Even &amp; Odd Sum &amp; Count</span></span
                 >
               </a>
+              <a
+                class="tasks-menu-item"
+                href="#tasks3"
+                data-route="tasks3"
+                role="menuitem"
+              >
+                <span class="tasks-menu-num">03</span>
+                <span class="tasks-menu-copy"
+                  ><strong>Task 3</strong><span>Sales Analysis</span></span
+                >
+              </a>
             </div>
           </div>
         </nav>
@@ -2325,7 +2758,7 @@
 Hello Big Data!
 Course: Big Data Analytics
 
-<span class="y">$</span> hadoop jar WordCount.jar WordCount /input /output
+<span class="y">$</span> hadoop jar WordCount.jar /user/cloudera/input /user/cloudera/output
 <span class="g">INFO mapreduce.Job: Job completed successfully</span>
 <span class="g">Hadoop      3</span>
 <span class="g">MapReduce   3</span>
@@ -2337,6 +2770,207 @@ Course: Big Data Analytics
                 doing
               </div>
             </div>
+          </div>
+
+          <div class="block-space">
+            <section
+              class="trouble"
+              id="troubleshoot"
+              aria-labelledby="trouble-title"
+            >
+              <div class="trouble-head">
+                <span class="trouble-icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-warning"></use></svg>
+                </span>
+                <div>
+                  <span class="eyebrow"
+                    >Important troubleshooting &amp; quick fixes</span
+                  >
+                  <h2 id="trouble-title">
+                    Common Cloudera &amp; Eclipse Issues (Read First!)
+                  </h2>
+                  <p>
+                    Almost everyone hits one of these two problems in the first
+                    lab. Try the fixes below before spending time debugging —
+                    they solve the issue in seconds.
+                  </p>
+                </div>
+              </div>
+
+              <div class="trouble-grid">
+                <article class="trouble-card">
+                  <div class="trouble-card-head">
+                    <span class="trouble-badge" aria-hidden="true">
+                      <svg class="icon"><use href="#i-refresh"></use></svg>
+                    </span>
+                    <div>
+                      <h3>File Not Showing Up in Eclipse After Copying It?</h3>
+                      <p>
+                        Your file is in the project folder but Eclipse still
+                        says it is missing.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="ts-block ts-problem">
+                    <span class="ts-label">
+                      <svg class="icon"><use href="#i-warning"></use></svg> The
+                      problem
+                    </span>
+                    <p>
+                      You copied a <code class="mono">.java</code> or
+                      <code class="mono">.txt</code> file from
+                      <code class="mono">sf_shared-folder</code> into your Eclipse
+                      project folder via the File Manager, but it doesn't appear
+                      inside Eclipse's <strong>Package Explorer</strong>.
+                    </p>
+                  </div>
+
+                  <div class="ts-block ts-fix">
+                    <span class="ts-label">
+                      <svg class="icon"><use href="#i-check"></use></svg> Quick
+                      fix — 1 second
+                    </span>
+                    <p>
+                      Click on your project or package in Eclipse's Package
+                      Explorer and press <span class="kbd">F5</span> (or
+                      <strong>Right-Click → Refresh</strong>). Your file will
+                      appear instantly.
+                    </p>
+                  </div>
+
+                  <div class="ts-block ts-permanent">
+                    <span class="ts-label">
+                      <svg class="icon"><use href="#i-wrench"></use></svg>
+                      Permanent fix — auto-refresh
+                    </span>
+                    <ol class="ts-steps">
+                      <li>
+                        In Eclipse, go to
+                        <code class="mono"
+                          >Window → Preferences → General → Workspace</code
+                        >.
+                      </li>
+                      <li>
+                        Check
+                        <strong>Refresh using native hooks or polling</strong>
+                        <em>(and <strong>Refresh on access</strong> if
+                        available)</em>.
+                      </li>
+                      <li>
+                        Click <strong>OK</strong> — Eclipse will now detect new
+                        files automatically.
+                      </li>
+                    </ol>
+                  </div>
+                </article>
+
+                <article class="trouble-card">
+                  <div class="trouble-card-head">
+                    <span class="trouble-badge" aria-hidden="true">
+                      <svg class="icon"><use href="#i-copy"></use></svg>
+                    </span>
+                    <div>
+                      <h3>
+                        Shared Clipboard Cutting Off Code (Only Pastes ~5
+                        Lines)?
+                      </h3>
+                      <p>
+                        Large blocks stop mid-way when pasting from your laptop
+                        into the VM.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="ts-block ts-problem">
+                    <span class="ts-label">
+                      <svg class="icon"><use href="#i-warning"></use></svg> The
+                      problem
+                    </span>
+                    <p>
+                      A known VirtualBox bug on older Linux VMs (like Cloudera)
+                      causes <strong>Copy &amp; Paste from Windows/Mac to VM</strong>
+                      to cut off large code blocks.
+                    </p>
+                  </div>
+
+                  <div class="ts-block ts-fix">
+                    <span class="ts-label">
+                      <svg class="icon"><use href="#i-folder"></use></svg> Best
+                      solution — use the shared folder
+                    </span>
+                    <ol class="ts-steps">
+                      <li>
+                        On your Windows/Mac laptop, save the code into a
+                        <code class="mono">.java</code> (or
+                        <code class="mono">.txt</code>) file inside your
+                        <strong><code class="mono">shared-folder</code></strong
+                        >.
+                      </li>
+                      <li>
+                        Inside the Cloudera VM, copy that file from
+                        <code class="mono">/media/sf_shared-folder</code>
+                        directly into your Eclipse project's
+                        <code class="mono">src/&lt;package&gt;</code> folder and
+                        press <span class="kbd">F5</span> in Eclipse.
+                      </li>
+                      <li>
+                        <em>Alternative:</em> open the file inside Cloudera using
+                        the built-in Text Editor
+                        (<code class="mono">gedit</code>) and copy-paste
+                        <strong>inside</strong> the VM — internal VM copy-paste
+                        has no line limit.
+                      </li>
+                    </ol>
+                  </div>
+
+                  <div class="ts-block ts-restart">
+                    <span class="ts-label">
+                      <svg class="icon"><use href="#i-terminal"></use></svg>
+                      Clipboard frozen? restart it
+                    </span>
+                    <p>
+                      If the clipboard freezes completely, run this in the
+                      Cloudera Terminal:
+                    </p>
+                    <div class="code-card ts-code-card">
+                      <div class="code-head">
+                        <span class="code-name"
+                          ><span class="code-dots"><i></i><i></i><i></i></span>
+                          cloudera@quickstart ~</span
+                        >
+                        <button
+                          class="copy-btn"
+                          type="button"
+                          data-copy
+                          aria-label="Copy clipboard restart command"
+                        >
+                          <svg class="icon icon-sm">
+                            <use href="#i-copy"></use>
+                          </svg>
+                          <span>Copy code</span>
+                        </button>
+                      </div>
+                      <pre><code>killall VBoxClient &amp;&amp; VBoxClient --clipboard</code></pre>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="trouble-foot">
+                <p>
+                  Working with the shared folder? The
+                  <a href="#shared" data-route="shared"
+                    >VirtualBox Shared Folder module</a
+                  >
+                  repeats both fixes where you need them.
+                </p>
+                <a class="btn btn-ghost btn-sm" href="#shared" data-route="shared"
+                  >Open Shared Folder guide
+                  <svg class="icon icon-sm"><use href="#i-arrow"></use></svg
+                ></a>
+              </div>
+            </section>
           </div>
 
           <div class="block-space">
@@ -2443,6 +3077,23 @@ Course: Big Data Analytics
                   <span class="tag">try-catch</span
                   ><span class="tag">package eo</span
                   ><span class="tag">HDFS</span>
+                </div>
+              </a>
+              <a class="roadmap-card" href="#tasks3" data-route="tasks3">
+                <span class="num">MODULE 07</span>
+                <span class="card-icon yellow"
+                  ><svg class="icon"><use href="#i-database"></use></svg
+                ></span>
+                <h3>Task 3: Sales Analysis</h3>
+                <p>
+                  Pack revenue and quantity into one delimited
+                  <code class="mono">Text</code> value, then unpack and total
+                  them per product.
+                </p>
+                <div class="tags">
+                  <span class="tag">composite key</span
+                  ><span class="tag">Text</span
+                  ><span class="tag">validation</span>
                 </div>
               </a>
               <a class="roadmap-card" href="#home" data-route="home">
@@ -2954,6 +3605,71 @@ hadoop-common-2.6.0-cdh5.13.0.jar</code></pre>
               </ol>
             </div>
 
+            <div class="card hdfs-card" id="hdfs-default-path">
+              <h3 class="block-title">
+                <svg class="icon"><use href="#i-folder"></use></svg> Cloudera
+                Default HDFS Path &amp; Browse HDFS in Browser
+              </h3>
+              <p class="subhead-space">
+                In the Cloudera QuickStart VM, your default HDFS home directory
+                is <code class="mono">/user/cloudera</code> — not the filesystem
+                root <code class="mono">/</code>. Always create task input and
+                output folders inside it to avoid permission problems and keep
+                your data organised.
+              </p>
+
+              <div class="hdfs-facts">
+                <div class="hdfs-fact">
+                  <span class="hdfs-fact-num">1</span>
+                  <div>
+                    <strong
+                      >Use <code class="mono">/user/cloudera</code> for every
+                      task path</strong
+                    >
+                    <p>
+                      Keeping
+                      <code class="mono">input</code>,
+                      <code class="mono">output</code>, and each task's folders
+                      under your own HDFS home prevents permission errors and
+                      makes uploaded files easy to find.
+                    </p>
+                  </div>
+                </div>
+                <div class="hdfs-fact">
+                  <span class="hdfs-fact-num">2</span>
+                  <div>
+                    <strong>Browse HDFS visually from Firefox</strong>
+                    <p>
+                      Open the HDFS Web UI inside the Cloudera VM to inspect
+                      uploaded input files and open
+                      <code class="mono">part-r-00000</code> results directly in
+                      the browser — no terminal commands needed.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hdfs-url-bar">
+                <span class="hdfs-url-label">HDFS Web UI</span>
+                <a
+                  class="hdfs-url"
+                  href="http://quickstart.cloudera:50070/explorer.html#/user/cloudera"
+                  target="_blank"
+                  rel="noopener"
+                  >http://quickstart.cloudera:50070/explorer.html#/user/cloudera</a
+                >
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy-url="http://quickstart.cloudera:50070/explorer.html#/user/cloudera"
+                  aria-label="Copy HDFS Web UI URL"
+                >
+                  <svg class="icon icon-sm"><use href="#i-copy"></use></svg
+                  ><span>Copy URL</span>
+                </button>
+              </div>
+            </div>
+
             <div class="card">
               <h3 class="block-title">
                 <svg class="icon"><use href="#i-check-circle"></use></svg> Setup
@@ -3082,12 +3798,14 @@ hadoop-common-2.6.0-cdh5.13.0.jar</code></pre>
                   <div class="step-body">
                     <h3>Export it as a JAR file</h3>
                     <p>
-                      Right-click the project and open the export wizard. Choose
-                      <strong>Runnable JAR file</strong> if you want
-                      <code class="mono">java -jar</code> to work without typing
-                      a class name; choose <strong>JAR file</strong> for a
-                      Hadoop job where you pass the class name on the command
-                      line.
+                      Right-click the project and open the export wizard. For a
+                      Hadoop job, choose <strong>JAR file</strong> and set the
+                      <strong>Main-Class</strong> on the JAR Manifest page — it
+                      is stored in the manifest, so neither
+                      <code class="mono">java -jar</code> nor
+                      <code class="mono">hadoop jar</code> needs a class name. A
+                      <strong>Runnable JAR file</strong> embeds it automatically
+                      from the selected launch configuration.
                     </p>
                     <div class="path">
                       Right-click project <span>→</span> Export
@@ -3203,6 +3921,63 @@ hadoop-common-2.6.0-cdh5.13.0.jar</code></pre>
           </div>
 
           <div class="stack">
+            <aside class="callout tip shared-ts">
+              <div class="callout-icon">
+                <svg class="icon"><use href="#i-warning"></use></svg>
+              </div>
+              <div>
+                <strong>Before you copy files — two quick fixes</strong>
+                <p>
+                  These are the same issues covered in the
+                  <a
+                    href="#home"
+                    data-route="home"
+                    data-scroll="troubleshoot"
+                    >Home troubleshooting guide</a
+                  >. Check them first if something looks missing.
+                </p>
+                <div class="shared-ts-grid">
+                  <div class="shared-ts-item">
+                    <strong>
+                      <svg class="icon"><use href="#i-refresh"></use></svg>
+                      File missing in Eclipse?
+                    </strong>
+                    <p>
+                      Press <span class="kbd">F5</span> (or
+                      <strong>Right-Click → Refresh</strong>). For automatic
+                      refresh: <strong>Window → Preferences → General → Workspace</strong>,
+                      then enable
+                      <strong>Refresh using native hooks or polling</strong>.
+                    </p>
+                  </div>
+                  <div class="shared-ts-item">
+                    <strong>
+                      <svg class="icon"><use href="#i-copy"></use></svg>
+                      Clipboard cuts off code?
+                    </strong>
+                    <p>
+                      Save the code as a
+                      <code class="mono">.java</code> or
+                      <code class="mono">.txt</code> file in
+                      <code class="mono">shared-folder</code>, copy it from
+                      <code class="mono">/media/sf_shared-folder</code> into
+                      <code class="mono">src/&lt;package&gt;</code>, then press
+                      <span class="kbd">F5</span>. Or paste inside the VM with
+                      <code class="mono">gedit</code>.
+                    </p>
+                  </div>
+                </div>
+                <a
+                  class="shared-ts-link"
+                  href="#home"
+                  data-route="home"
+                  data-scroll="troubleshoot"
+                  >See the full troubleshooting guide
+                  <svg class="icon"><use href="#i-arrow"></use></svg
+                ></a>
+              </div>
+            </aside>
+
             <div class="grid-2">
               <div class="card">
                 <div class="card-icon">
@@ -3913,7 +4688,7 @@ FileOutputFormat.setOutputPath(job, new Path(args[1]));</span></code>
                     </div>
                     <div class="mini-example">
                       <span>Mini example</span>
-                      <code>hadoop jar WordCount.jar WordCount<br />/input /output</code>
+                      <code>hadoop jar WordCount.jar<br />/user/cloudera/input /user/cloudera/output</code>
                     </div>
                   </article>
                 </div>
@@ -4005,7 +4780,8 @@ FileOutputFormat.setOutputPath(job, new Path(args[1]));</span></code>
                   </button>
                 </div>
                 <pre><code><span class="comment">// If you use a package, add as the first line: package mapReduceTasks;
-// then run with the full name: hadoop jar WordCount.jar mapReduceTasks.WordCount /input /output</span>
+// then export the JAR with mapReduceTasks.WordCount as the Main Class and run:
+// hadoop jar WordCount.jar /user/cloudera/input /user/cloudera/output</span>
 
 
 <span class="kw">import</span> java.io.IOException;
@@ -4098,9 +4874,11 @@ FileOutputFormat.setOutputPath(job, new Path(args[1]));</span></code>
                       <code class="mono">WordCount.jar</code> and save it
                       somewhere easy to reach (for example
                       <code class="mono">/home/cloudera/JARsFiles</code> or the
-                      shared folder). For a plain JAR, the main class is
-                      supplied in the
-                      <code class="mono">hadoop jar</code> command below.
+                      shared folder). In the JAR export wizard, set the
+                      <strong>Main-Class</strong> to
+                      <code class="mono">WordCount</code> (or the fully qualified
+                      class name if you added a package) so it is stored in the
+                      JAR manifest.
                     </p>
                   </div>
                 </li>
@@ -4147,17 +4925,54 @@ MapReduce runs on fast nodes</code></pre>
 
               <div class="terminal-code">
                 <pre><code><span class="comment"># 1. Create the input directory in HDFS</span>
-<span class="cmd">hdfs dfs -mkdir /input</span>
+<span class="cmd">hdfs dfs -mkdir -p /user/cloudera/input</span>
 
 <span class="comment"># 2. Upload your local text file into HDFS</span>
-<span class="cmd">hdfs dfs -put sample.txt /input</span>
+<span class="cmd">hdfs dfs -put sample.txt /user/cloudera/input</span>
 
-<span class="comment"># 3. Run the MapReduce job: jar  class  input  output</span>
-<span class="cmd">hadoop jar WordCount.jar WordCount /input /output</span>
+<span class="comment"># 3. Run the MapReduce job: jar input output</span>
+<span class="cmd">hadoop jar WordCount.jar /user/cloudera/input /user/cloudera/output</span>
 
 <span class="comment"># 4. View the results</span>
-<span class="cmd">hdfs dfs -cat /output/part-r-00000</span></code></pre>
+<span class="cmd">hdfs dfs -cat /user/cloudera/output/part-r-00000</span></code></pre>
               </div>
+
+              <aside class="callout tip hdfs-quick-tip">
+                <div class="callout-icon">
+                  <svg class="icon"><use href="#i-folder"></use></svg>
+                </div>
+                <div>
+                  <strong
+                    >HDFS quick tip — use
+                    <code class="mono">/user/cloudera</code></strong
+                  >
+                  <p>
+                    Your default HDFS home is
+                    <code class="mono">/user/cloudera</code>, not
+                    <code class="mono">/</code>. Keep every input and output
+                    folder there to avoid permission errors.
+                  </p>
+                  <div class="hdfs-url-bar">
+                    <span class="hdfs-url-label">Browse HDFS</span>
+                    <a
+                      class="hdfs-url"
+                      href="http://quickstart.cloudera:50070/explorer.html#/user/cloudera"
+                      target="_blank"
+                      rel="noopener"
+                      >http://quickstart.cloudera:50070/explorer.html#/user/cloudera</a
+                    >
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy-url="http://quickstart.cloudera:50070/explorer.html#/user/cloudera"
+                      aria-label="Copy HDFS Web UI URL"
+                    >
+                      <svg class="icon icon-sm"><use href="#i-copy"></use></svg
+                      ><span>Copy URL</span>
+                    </button>
+                  </div>
+                </div>
+              </aside>
 
               <div class="grid-2 subhead-space">
                 <div>
@@ -4188,7 +5003,7 @@ scales      1</pre>
                     Remove the old one first:
                   </p>
                   <div class="terminal-code">
-                    <pre><code><span class="cmd">hdfs dfs -rm -r /output</span></code></pre>
+                    <pre><code><span class="cmd">hdfs dfs -rm -r /user/cloudera/output</span></code></pre>
                   </div>
                 </div>
               </div>
@@ -4202,12 +5017,14 @@ scales      1</pre>
                   <p>
                     The general form is
                     <code class="mono"
-                      >hadoop jar &lt;jar-file&gt; &lt;main-class&gt;
-                      &lt;input-path&gt; &lt;output-path&gt;</code
-                    >. <code class="mono">args[0]</code> in the Driver becomes
-                    <code class="mono">/input</code> and
+                      >hadoop jar &lt;jar-file&gt; &lt;input-path&gt;
+                      &lt;output-path&gt;</code
+                    >. The Main Class is stored in the JAR manifest, so no class
+                    name is needed. <code class="mono">args[0]</code> in the
+                    Driver becomes
+                    <code class="mono">/user/cloudera/input</code> and
                     <code class="mono">args[1]</code> becomes
-                    <code class="mono">/output</code>.
+                    <code class="mono">/user/cloudera/output</code>.
                   </p>
                 </div>
               </aside>
@@ -4236,7 +5053,7 @@ scales      1</pre>
       </section>
 
       <!-- ==========================================================
-           VIEW 7/7 — MAPREDUCE TASK 2: EVEN & ODD SUM & COUNT
+           VIEW 7/8 — MAPREDUCE TASK 2: EVEN & ODD SUM & COUNT
            ========================================================== -->
       <section
         class="view"
@@ -4268,6 +5085,14 @@ scales      1</pre>
             <span class="task-chip active"
               ><svg class="icon icon-sm"><use href="#i-cpu"></use></svg>
               Task 2: Even &amp; Odd</span
+            >
+            <a
+              class="task-chip link"
+              href="#tasks3"
+              data-route="tasks3"
+              title="Open Task 3: Sales Analysis"
+              ><svg class="icon icon-sm"><use href="#i-database"></use></svg>
+              Task 3: Sales Analysis</a
             >
           </div>
 
@@ -4731,7 +5556,7 @@ FileOutputFormat.setOutputPath(job, new Path(args[1]));</span></code>
                     </div>
                     <div class="mini-example">
                       <span>Mini example</span>
-                      <code>hadoop jar EvenOddCount.jar<br />eo.EvenOddCount<br />/input_eo /output_eo</code>
+                      <code>hadoop jar EvenOddCount.jar<br />/user/cloudera/input_eo /user/cloudera/output_eo</code>
                     </div>
                   </article>
                 </div>
@@ -4765,12 +5590,13 @@ FileOutputFormat.setOutputPath(job, new Path(args[1]));</span></code>
                       </div>
                       <div class="eo-takeaway">
                         <span class="eo-takeaway-num">3</span>
-                        <strong>Package Name Matters (<code class="mono">package eo;</code>)</strong>
+                        <strong>Main Class Embedded in JAR:</strong>
                         <p>
-                          Because the class lives in package
-                          <code class="mono">eo</code>, the JAR command must use
-                          the full name <code class="mono">eo.EvenOddCount</code>
-                          — not just <code class="mono">EvenOddCount</code>.
+                          Because we specify the Main Class when exporting the
+                          JAR in Eclipse, you don't need to type the class/package
+                          name in the <code class="mono">hadoop jar</code>
+                          command—just pass the JAR file, input path, and output
+                          path.
                         </p>
                       </div>
                     </div>
@@ -4812,7 +5638,10 @@ FileOutputFormat.setOutputPath(job, new Path(args[1]));</span></code>
                       and
                       <code class="mono">hadoop-common-2.6.0-cdh5.13.0.jar</code>
                       from <code class="mono">/usr/lib/hadoop</code>. Then export
-                      the project as <code class="mono">EvenOddCount.jar</code>.
+                      the project as <code class="mono">EvenOddCount.jar</code>
+                      and set the <strong>Main-Class</strong> to
+                      <code class="mono">eo.EvenOddCount</code> so it is embedded
+                      in the JAR manifest.
                     </p>
                   </div>
                 </li>
@@ -4841,23 +5670,768 @@ FileOutputFormat.setOutputPath(job, new Path(args[1]));</span></code>
                           ><span>Copy code</span>
                         </button>
                       </div>
-                      <pre><code>hdfs dfs -mkdir -p /input_eo
-hdfs dfs -put numbers.txt /input_eo
-hadoop jar EvenOddCount.jar eo.EvenOddCount /input_eo /output_eo
-hdfs dfs -cat /output_eo/part-r-00000</code></pre>
+                      <pre><code># 1. Create the input directory in HDFS
+hdfs dfs -mkdir -p /user/cloudera/input_eo
+
+# 2. Upload your local text file into HDFS
+hdfs dfs -put numbers.txt /user/cloudera/input_eo
+
+# 3. Run the MapReduce job
+hadoop jar EvenOddCount.jar /user/cloudera/input_eo /user/cloudera/output_eo
+
+# 4. View the results
+hdfs dfs -cat /user/cloudera/output_eo/part-r-00000</code></pre>
                     </div>
+                    <aside class="callout tip hdfs-quick-tip">
+                      <div class="callout-icon">
+                        <svg class="icon"><use href="#i-folder"></use></svg>
+                      </div>
+                      <div>
+                        <strong
+                          >HDFS quick tip — use
+                          <code class="mono">/user/cloudera</code></strong
+                        >
+                        <p>
+                          Your default HDFS home is
+                          <code class="mono">/user/cloudera</code>, not
+                          <code class="mono">/</code>. Keep every input and
+                          output folder there to avoid permission errors.
+                        </p>
+                        <div class="hdfs-url-bar">
+                          <span class="hdfs-url-label">Browse HDFS</span>
+                          <a
+                            class="hdfs-url"
+                            href="http://quickstart.cloudera:50070/explorer.html#/user/cloudera"
+                            target="_blank"
+                            rel="noopener"
+                            >http://quickstart.cloudera:50070/explorer.html#/user/cloudera</a
+                          >
+                          <button
+                            class="copy-btn"
+                            type="button"
+                            data-copy-url="http://quickstart.cloudera:50070/explorer.html#/user/cloudera"
+                            aria-label="Copy HDFS Web UI URL"
+                          >
+                            <svg class="icon icon-sm"><use href="#i-copy"></use></svg
+                            ><span>Copy URL</span>
+                          </button>
+                        </div>
+                      </div>
+                    </aside>
                     <div class="callout terminal subhead-space">
                       <div class="callout-icon">
                         <svg class="icon"><use href="#i-info"></use></svg>
                       </div>
                       <div>
-                        <strong>Do not forget the package prefix</strong>
+                        <strong>Main Class is already in the JAR</strong>
                         <p>
-                          The run command uses
-                          <code class="mono">eo.EvenOddCount</code> because the
-                          source starts with <code class="mono">package eo;</code>.
-                          Running plain <code class="mono">EvenOddCount</code>
-                          will fail with a class-not-found error.
+                          The JAR manifest contains
+                          <code class="mono">eo.EvenOddCount</code>, so the
+                          <code class="mono">hadoop jar</code> command only needs
+                          the JAR and the two paths. If you forget to set the
+                          Main-Class while exporting, Hadoop will ask you to
+                          provide the class name.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="card">
+              <h3 class="block-title">
+                <svg class="icon"><use href="#i-layers"></use></svg> Ready for
+                Task 3?
+              </h3>
+              <p class="subhead-space">
+                Next, send <b>two numbers in one value</b>. You will pack revenue
+                and quantity into a delimited <code class="mono">Text</code>
+                string, then unpack and total both fields in the Reducer.
+              </p>
+              <a
+                class="btn btn-primary btn-sm"
+                href="#tasks3"
+                data-route="tasks3"
+                >Open Task 3: Sales Analysis
+                <svg class="icon icon-sm"><use href="#i-arrow"></use></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+           VIEW 8/8 — MAPREDUCE TASK 3: SALES ANALYSIS
+           ========================================================== -->
+      <section
+        class="view"
+        id="view-tasks3"
+        aria-label="MapReduce Task 3: Sales Analysis"
+      >
+        <div class="wrap">
+          <div class="section-head">
+            <span class="section-badge">07</span>
+            <div>
+              <span class="eyebrow">Module 07 · MapReduce lab</span>
+              <h2>MapReduce Task 3 — Sales Analysis</h2>
+              <p>
+                Send two numbers in one value: compute revenue in the Mapper and
+                total revenue and quantity together in the Reducer.
+              </p>
+            </div>
+          </div>
+
+          <div class="task-bar">
+            <a
+              class="task-chip link"
+              href="#tasks"
+              data-route="tasks"
+              title="Back to Task 1: WordCount"
+              ><svg class="icon icon-sm"><use href="#i-checklist"></use></svg>
+              Task 1: WordCount</a
+            >
+            <a
+              class="task-chip link"
+              href="#tasks2"
+              data-route="tasks2"
+              title="Back to Task 2: Even &amp; Odd"
+              ><svg class="icon icon-sm"><use href="#i-cpu"></use></svg>
+              Task 2: Even &amp; Odd</a
+            >
+            <span class="task-chip active"
+              ><svg class="icon icon-sm"><use href="#i-database"></use></svg>
+              Task 3: Sales Analysis</span
+            >
+          </div>
+
+          <div class="on-page">
+            <a href="#sales-objective" data-scroll="sales-objective"
+              >1 · Objective &amp; data</a
+            >
+            <a href="#sales-visualizer" data-scroll="sales-visualizer"
+              >2 · Pipeline visualizer</a
+            >
+            <a href="#sales-code" data-scroll="sales-code"
+              >3 · Java code &amp; breakdown</a
+            >
+            <a href="#sales-run" data-scroll="sales-run">4 · Run on Cloudera</a>
+          </div>
+
+          <div class="stack">
+            <!-- ---------- Objective + sample data ---------- -->
+            <div class="card" id="sales-objective">
+              <h3 class="block-title">
+                <svg class="icon"><use href="#i-bulb"></use></svg> Objective &amp;
+                Sample Data
+              </h3>
+              <p class="subhead-space">
+                Each valid row has three columns:
+                <code class="mono">Product Quantity Price</code>. The Mapper
+                computes <code class="mono">revenue = quantity * price</code>
+                and emits a composite value
+                <code class="mono">"revenue,quantity"</code>.
+              </p>
+
+              <div class="grid-2 subhead-space">
+                <div>
+                  <h4 class="block-title">
+                    <svg class="icon"><use href="#i-folder"></use></svg>
+                    sales.txt (Input File)
+                  </h4>
+                  <div class="code-card">
+                    <div class="code-head">
+                      <span class="code-name"
+                        ><span class="code-dots"><i></i><i></i><i></i></span>
+                        sales.txt (Input File)</span
+                      >
+                      <button
+                        class="copy-btn"
+                        type="button"
+                        data-copy
+                        aria-label="Copy code"
+                      >
+                        <svg class="icon icon-sm"><use href="#i-copy"></use></svg
+                        ><span>Copy code</span>
+                      </button>
+                    </div>
+                    <pre><code>Product Quantity Price
+Laptop 2 1000
+Mouse 5 20
+Keyboard 3 50
+Laptop 1 1000
+BadRow 4
+Mouse 3 20
+Keyboard 2 50</code></pre>
+                  </div>
+                </div>
+                <div>
+                  <h4 class="block-title">
+                    <svg class="icon"><use href="#i-check-circle"></use></svg>
+                    Expected Output (part-r-00000)
+                  </h4>
+                  <div class="code-card">
+                    <div class="code-head">
+                      <span class="code-name"
+                        ><span class="code-dots"><i></i><i></i><i></i></span>
+                        part-r-00000 (Expected Output)</span
+                      >
+                      <button
+                        class="copy-btn"
+                        type="button"
+                        data-copy
+                        aria-label="Copy code"
+                      >
+                        <svg class="icon icon-sm"><use href="#i-copy"></use></svg
+                        ><span>Copy code</span>
+                      </button>
+                    </div>
+                    <pre><code>Keyboard    250    5
+Laptop      3000   3
+Mouse       160    8</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="callout tip subhead-space">
+                <div class="callout-icon">
+                  <svg class="icon"><use href="#i-info"></use></svg>
+                </div>
+                <div>
+                  <strong>How to read the output</strong>
+                  <p>
+                    The columns are
+                    <b>Product</b>, <b>Total Revenue</b>, and
+                    <b>Total Quantity</b> — Hadoop writes them separated by
+                    tabs (spaces are shown here for alignment). The header row
+                    <code class="mono">Product Quantity Price</code> and the
+                    incomplete row <code class="mono">BadRow 4</code> were
+                    safely skipped, so they never reached the Reducer.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ---------- Interactive 4-stage visualizer ---------- -->
+            <div class="card viz-card" id="sales-visualizer">
+              <div class="viz-head">
+                <div>
+                  <span class="eyebrow">Interactive walkthrough · sales.txt</span>
+                  <h3 class="block-title subhead-space">
+                    <svg class="icon"><use href="#i-layers"></use></svg>
+                    Sales MapReduce Visualizer
+                  </h3>
+                  <p class="viz-note">
+                    Click a stage tab, or use Previous / Next, to follow the
+                    exact 8 lines of <code class="mono">sales.txt</code> from
+                    validation to the final
+                    <code class="mono">part-r-00000</code>.
+                  </p>
+                </div>
+                <span class="pill pill-yellow">4 interactive stages</span>
+              </div>
+
+              <div class="viz-tabs" role="tablist" aria-label="Sales MapReduce stages">
+                <button class="viz-tab active" type="button" data-viz-tab="0" role="tab" aria-selected="true"><span>1</span> Input</button>
+                <button class="viz-tab" type="button" data-viz-tab="1" role="tab" aria-selected="false"><span>2</span> Map Phase</button>
+                <button class="viz-tab" type="button" data-viz-tab="2" role="tab" aria-selected="false"><span>3</span> Shuffle &amp; Sort</button>
+                <button class="viz-tab" type="button" data-viz-tab="3" role="tab" aria-selected="false"><span>4</span> Reduce &amp; Output</button>
+              </div>
+
+              <!-- Stage 1: raw input lines -->
+              <div class="viz-stage" data-viz-stage="0" role="tabpanel">
+                <p class="viz-note"><strong>Stage 1 — Input:</strong> all 8 lines stored in <code class="mono">sales.txt</code>, including one header row and one malformed row.</p>
+                <div class="viz-inputs">
+                  <div class="viz-line"><span class="line-no">1</span><code>Product Quantity Price</code></div>
+                  <div class="viz-line"><span class="line-no">2</span><code>Laptop 2 1000</code></div>
+                  <div class="viz-line"><span class="line-no">3</span><code>Mouse 5 20</code></div>
+                  <div class="viz-line"><span class="line-no">4</span><code>Keyboard 3 50</code></div>
+                  <div class="viz-line"><span class="line-no">5</span><code>Laptop 1 1000</code></div>
+                  <div class="viz-line"><span class="line-no">6</span><code>BadRow 4</code></div>
+                  <div class="viz-line"><span class="line-no">7</span><code>Mouse 3 20</code></div>
+                  <div class="viz-line"><span class="line-no">8</span><code>Keyboard 2 50</code></div>
+                </div>
+              </div>
+
+              <!-- Stage 2: emitted composite values + skips -->
+              <div class="viz-stage" data-viz-stage="1" role="tabpanel" hidden>
+                <p class="viz-note"><strong>Stage 2 — Map Phase (SalesMapper):</strong> valid rows are split on whitespace, then <code class="mono">revenue = quantity * price</code> is packed with the quantity as <code class="mono">"revenue,quantity"</code>. Invalid rows are skipped with a clear badge.</p>
+                <div class="viz-grid" id="viz3Map"></div>
+              </div>
+
+              <!-- Stage 3: grouped composite values -->
+              <div class="viz-stage" data-viz-stage="2" role="tabpanel" hidden>
+                <p class="viz-note"><strong>Stage 3 — Shuffle &amp; Sort:</strong> Hadoop groups by product and sorts alphabetically: <code class="mono">Keyboard</code>, <code class="mono">Laptop</code>, then <code class="mono">Mouse</code>. Each key carries its list of composite values.</p>
+                <div class="viz-groups" id="viz3Shuffle"></div>
+              </div>
+
+              <!-- Stage 4: split, sum, output -->
+              <div class="viz-stage" data-viz-stage="3" role="tabpanel" hidden>
+                <p class="viz-note"><strong>Stage 4 — Reduce &amp; Output (SalesReducer):</strong> each <code class="mono">"revenue,quantity"</code> string is split on <code class="mono">","</code>. Revenue and quantity are accumulated separately, then written as tab-separated columns.</p>
+                <div class="eo-calc-grid" id="viz3Calc"></div>
+                <h4 class="block-title subhead-space">
+                  <svg class="icon"><use href="#i-check-circle"></use></svg>
+                  Final part-r-00000
+                </h4>
+                <div class="eo-final" id="viz3Output"></div>
+              </div>
+
+              <div class="viz-controls">
+                <button class="btn btn-ghost btn-sm" type="button" id="viz3Prev">
+                  <svg class="icon icon-sm"><use href="#i-arrow"></use></svg> Previous Step
+                </button>
+                <span class="viz-step-count" id="viz3StepCount" aria-live="polite">Step 1 of 4 · Input</span>
+                <button class="btn btn-primary btn-sm" type="button" id="viz3Next">
+                  Next Step <svg class="icon icon-sm"><use href="#i-arrow"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- ---------- Exact Java code + 3-card breakdown ---------- -->
+            <div class="card" id="sales-code">
+              <h3 class="block-title">
+                <svg class="icon"><use href="#i-code"></use></svg> Exact Java
+                Code: SalesAnalysis.java
+              </h3>
+              <p class="subhead-space">
+                Create the package <code class="mono">salesanalysis</code>, add
+                the class <code class="mono">SalesAnalysis</code>, and paste
+                this file exactly as written.
+              </p>
+
+              <div class="code-card">
+                <div class="code-head">
+                  <span class="code-name"
+                    ><span class="code-dots"><i></i><i></i><i></i></span>
+                    SalesAnalysis.java</span
+                  >
+                  <button
+                    class="copy-btn"
+                    type="button"
+                    data-copy
+                    aria-label="Copy code"
+                  >
+                    <svg class="icon icon-sm"><use href="#i-copy"></use></svg
+                    ><span>Copy code</span>
+                  </button>
+                </div>
+                <pre><code><span class="kw">package</span> salesanalysis;
+
+<span class="kw">import</span> java.io.IOException;
+<span class="kw">import</span> org.apache.hadoop.conf.Configuration;
+<span class="kw">import</span> org.apache.hadoop.fs.Path;
+<span class="kw">import</span> org.apache.hadoop.io.LongWritable;
+<span class="kw">import</span> org.apache.hadoop.io.Text;
+<span class="kw">import</span> org.apache.hadoop.mapreduce.Job;
+<span class="kw">import</span> org.apache.hadoop.mapreduce.Mapper;
+<span class="kw">import</span> org.apache.hadoop.mapreduce.Reducer;
+<span class="kw">import</span> org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+<span class="kw">import</span> org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+<span class="kw">public class</span> <span class="type">SalesAnalysis</span> {
+
+    <span class="comment">// Mapper: </span>
+    <span class="kw">public static class</span> <span class="type">SalesMapper</span> <span class="kw">extends</span> Mapper&lt;LongWritable, Text, Text, Text&gt; {
+
+        <span class="kw">private</span> Text product = <span class="kw">new</span> Text();
+        <span class="kw">private</span> Text valueOut = <span class="kw">new</span> Text();
+
+        <span class="kw">@Override</span>
+        <span class="kw">protected void</span> map(LongWritable key, Text value, Context context)
+                <span class="kw">throws</span> IOException, InterruptedException {
+
+            String line = value.toString().trim();
+            <span class="kw">if</span> (line.isEmpty()) <span class="kw">return</span>;
+
+            String[] parts = line.split("\\s+");
+            <span class="kw">if</span> (parts.length != <span class="str">3</span>) <span class="kw">return</span>; 
+
+            <span class="kw">try</span> {
+                String productName = parts[<span class="str">0</span>];
+                <span class="kw">int</span> quantity = Integer.parseInt(parts[<span class="str">1</span>]);
+                <span class="kw">int</span> price = Integer.parseInt(parts[<span class="str">2</span>]);
+
+                <span class="kw">int</span> revenue = quantity * price;
+
+                product.set(productName);
+                valueOut.set(revenue + <span class="str">","</span> + quantity);
+                context.write(product, valueOut);
+
+            } <span class="kw">catch</span> (NumberFormatException e) {
+            }
+        }
+    }
+
+    <span class="comment">// Reducer </span>
+    <span class="kw">public static class</span> <span class="type">SalesReducer</span> <span class="kw">extends</span> Reducer&lt;Text, Text, Text, Text&gt; {
+
+        <span class="kw">private</span> Text result = <span class="kw">new</span> Text();
+
+        <span class="kw">@Override</span>
+        <span class="kw">protected void</span> reduce(Text key, Iterable&lt;Text&gt; values, Context context)
+                <span class="kw">throws</span> IOException, InterruptedException {
+
+            <span class="kw">int</span> totalRevenue = <span class="str">0</span>;
+            <span class="kw">int</span> totalQuantity = <span class="str">0</span>;
+
+            <span class="kw">for</span> (Text val : values) {
+                String[] parts = val.toString().split(<span class="str">","</span>);
+                totalRevenue += Integer.parseInt(parts[<span class="str">0</span>]);
+                totalQuantity += Integer.parseInt(parts[<span class="str">1</span>]);
+            }
+
+            result.set(totalRevenue + <span class="str">"\t"</span> + totalQuantity);
+            context.write(key, result);
+        }
+    }
+
+    <span class="comment">// Driver </span>
+    <span class="kw">public static void</span> main(String[] args) <span class="kw">throws</span> Exception {
+
+        <span class="kw">if</span> (args.length &lt; <span class="str">2</span>) {
+            System.out.println(<span class="str">"Usage: SalesAnalysis &lt;input&gt; &lt;output&gt;"</span>);
+            System.exit(-<span class="str">1</span>);
+        }
+
+        Configuration conf = <span class="kw">new</span> Configuration();
+        Job job = Job.getInstance(conf, <span class="str">"Sales Analysis"</span>);
+        job.setJarByClass(SalesAnalysis.<span class="kw">class</span>);
+
+        job.setMapperClass(SalesMapper.<span class="kw">class</span>);
+        job.setReducerClass(SalesReducer.<span class="kw">class</span>);
+
+        job.setMapOutputKeyClass(Text.<span class="kw">class</span>);
+        job.setMapOutputValueClass(Text.<span class="kw">class</span>);
+
+        job.setOutputKeyClass(Text.<span class="kw">class</span>);
+        job.setOutputValueClass(Text.<span class="kw">class</span>);
+
+        FileInputFormat.addInputPath(job, <span class="kw">new</span> Path(args[<span class="str">0</span>]));
+        FileOutputFormat.setOutputPath(job, <span class="kw">new</span> Path(args[<span class="str">1</span>]));
+
+        System.exit(job.waitForCompletion(<span class="kw">true</span>) ? <span class="str">0</span> : <span class="str">1</span>);
+    }
+}</code></pre>
+              </div>
+
+              <div class="subhead-space">
+                <h3 class="block-title">
+                  <svg class="icon"><use href="#i-book"></use></svg> Understand
+                  the Code, Don't Just Copy-Paste
+                </h3>
+                <p class="subhead-space">
+                  The pattern is familiar — but the Reducer now has to unpack a
+                  composite value before it can total anything.
+                </p>
+
+                <div class="breakdown-grid subhead-space">
+                  <article class="breakdown-card">
+                    <div class="breakdown-top">
+                      <span class="breakdown-num">1</span>
+                      <span class="breakdown-tag">SalesMapper</span>
+                    </div>
+                    <h4>The Mapper Class (<code class="mono">SalesMapper</code>)</h4>
+                    <div class="breakdown-copy">
+                      <p class="role">
+                        <strong>Role:</strong> Validates each 3-column sales
+                        record, calculates
+                        <code class="mono">revenue = quantity * price</code>,
+                        and packs both metrics into one comma-separated
+                        <code class="mono">Text</code> value
+                        <code class="mono">"revenue,quantity"</code>.
+                      </p>
+                      <p>
+                        <strong>How it works:</strong> Blank lines are ignored,
+                        rows without exactly three columns are skipped, and a
+                        <code class="mono">NumberFormatException</code> handler
+                        protects the job from headers or corrupted numbers.
+                      </p>
+                    </div>
+                    <div class="in-code">
+                      <span class="in-code-label">In the code · SalesMapper</span>
+                      <code>String[] parts = line.split("\\s+");
+<span class="code-hl">if (parts.length != 3) return;</span>
+<span class="code-hl">int revenue = quantity * price;
+valueOut.set(revenue + "," + quantity);
+context.write(product, valueOut);</span></code>
+                      <p class="in-code-note">
+                        The value is now a <strong>Text</strong> string, not a
+                        single number. That is how two metrics travel together.
+                      </p>
+                    </div>
+                    <div class="mini-example">
+                      <span>Mini example</span>
+                      <code>"Laptop 2 1000"<br />→ ("Laptop", "2000,2")<br />(skips headers &amp; bad rows)</code>
+                    </div>
+                  </article>
+
+                  <article class="breakdown-card">
+                    <div class="breakdown-top">
+                      <span class="breakdown-num">2</span>
+                      <span class="breakdown-tag">SalesReducer</span>
+                    </div>
+                    <h4>The Reducer Class (<code class="mono">SalesReducer</code>)</h4>
+                    <div class="breakdown-copy">
+                      <p class="role">
+                        <strong>Role:</strong> Receives all
+                        <code class="mono">"revenue,quantity"</code> strings for
+                        each product, splits each string on
+                        <code class="mono">","</code>, accumulates
+                        <code class="mono">totalRevenue</code> and
+                        <code class="mono">totalQuantity</code>, and emits them
+                        separated by a tab
+                        <code class="mono">\t</code>.
+                      </p>
+                      <p>
+                        <strong>How it works:</strong> Hadoop's automatic
+                        <strong>Shuffle &amp; Sort</strong> delivers one
+                        <code class="mono">Iterable&lt;Text&gt;</code> per
+                        product. The loop parses both fields and adds them to
+                        separate accumulators.
+                      </p>
+                    </div>
+                    <div class="in-code">
+                      <span class="in-code-label">In the code · SalesReducer</span>
+                      <code><span class="code-hl">String[] parts = val.toString().split(",");
+totalRevenue += Integer.parseInt(parts[0]);
+totalQuantity += Integer.parseInt(parts[1]);</span>
+<span class="code-hl">result.set(totalRevenue + "\t" + totalQuantity);
+context.write(key, result);</span></code>
+                      <p class="in-code-note">
+                        One output record carries <strong>both totals</strong>
+                        because they are joined with a tab inside the value.
+                      </p>
+                    </div>
+                    <div class="mini-example">
+                      <span>Mini example</span>
+                      <code>("Laptop", ["2000,2", "1000,1"])<br />→ ("Laptop", "3000\t3")</code>
+                    </div>
+                  </article>
+
+                  <article class="breakdown-card">
+                    <div class="breakdown-top">
+                      <span class="breakdown-num">3</span>
+                      <span class="breakdown-tag">Driver</span>
+                    </div>
+                    <h4>The Driver Code (<code class="mono">main</code> method)</h4>
+                    <div class="breakdown-copy">
+                      <p class="role">
+                        <strong>Role:</strong> Configures the job to use
+                        <code class="mono">Text</code> for keys and values in
+                        both phases, wires
+                        <code class="mono">SalesMapper</code> and
+                        <code class="mono">SalesReducer</code>, sets HDFS paths,
+                        and launches the job.
+                      </p>
+                      <p>
+                        <strong>How it works:</strong> It checks
+                        <code class="mono">args.length &lt; 2</code>, reads input
+                        and output paths from
+                        <code class="mono">args[0]</code> and
+                        <code class="mono">args[1]</code>, and waits for
+                        completion.
+                      </p>
+                    </div>
+                    <div class="in-code">
+                      <span class="in-code-label">In the code · Driver</span>
+                      <code><span class="code-hl">if (args.length &lt; 2) {
+    System.out.println("Usage: SalesAnalysis &lt;input&gt; &lt;output&gt;");
+    System.exit(-1);
+}</span>
+<span class="code-hl">job.setMapperClass(SalesMapper.class);
+job.setReducerClass(SalesReducer.class);</span>
+<span class="code-hl">job.setMapOutputValueClass(Text.class);
+job.setOutputKeyClass(Text.class);
+job.setOutputValueClass(Text.class);</span>
+<span class="code-hl">FileInputFormat.addInputPath(job, new Path(args[0]));
+FileOutputFormat.setOutputPath(job, new Path(args[1]));</span></code>
+                      <p class="in-code-note">
+                        Every key and value here is
+                        <code class="mono">Text</code> — including the packed
+                        Map output value.
+                      </p>
+                    </div>
+                    <div class="mini-example">
+                      <span>Mini example</span>
+                      <code>hadoop jar SalesAnalysis.jar<br />/user/cloudera/input_sales /user/cloudera/output_sales</code>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="callout tip subhead-space">
+                  <div class="callout-icon">
+                    <svg class="icon"><use href="#i-bulb"></use></svg>
+                  </div>
+                  <div>
+                    <strong>Key Takeaways &amp; New Concepts in Task 3</strong>
+                    <div class="eo-takeaways">
+                      <div class="eo-takeaway">
+                        <span class="eo-takeaway-num">1</span>
+                        <strong>Composite Values (<code class="mono">Text</code> instead of <code class="mono">IntWritable</code>)</strong>
+                        <p>
+                          When the Mapper must send <b>two values</b> per key,
+                          pack them into a delimited
+                          <code class="mono">Text</code> string
+                          <code class="mono">"revenue,quantity"</code> and
+                          unpack in the Reducer with
+                          <code class="mono">.split(",")</code>.
+                        </p>
+                      </div>
+                      <div class="eo-takeaway">
+                        <span class="eo-takeaway-num">2</span>
+                        <strong>Real-World Data Cleaning</strong>
+                        <p>
+                          <code class="mono">line.isEmpty()</code>,
+                          <code class="mono">parts.length != 3</code>, and
+                          <code class="mono">try-catch</code> ignore blank
+                          lines, table headers, and corrupted rows instead of
+                          crashing the job.
+                        </p>
+                      </div>
+                      <div class="eo-takeaway">
+                        <span class="eo-takeaway-num">3</span>
+                        <strong>Main Class Embedded in JAR:</strong>
+                        <p>
+                          Because we specify the Main Class when exporting the
+                          JAR in Eclipse, you don't need to type the class/package
+                          name in the <code class="mono">hadoop jar</code>
+                          command—just pass the JAR file, input path, and output
+                          path.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ---------- Eclipse + HDFS run steps ---------- -->
+            <div class="card" id="sales-run">
+              <h3 class="block-title">
+                <svg class="icon"><use href="#i-terminal"></use></svg> Run Task 3
+                in Eclipse &amp; Cloudera
+              </h3>
+
+              <ol class="steps subhead-space">
+                <li class="step">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    <h3>Create the package and class in Eclipse</h3>
+                    <p>
+                      In your Java project, create a package named
+                      <code class="mono">salesanalysis</code>, then create the
+                      class <code class="mono">SalesAnalysis</code> inside it
+                      and paste the code above.
+                    </p>
+                  </div>
+                </li>
+                <li class="step">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    <h3>Add the two essential Hadoop JARs and export</h3>
+                    <p>
+                      Add
+                      <code class="mono">hadoop-core-2.6.0-mr1-cdh5.13.0.jar</code>
+                      from
+                      <code class="mono">/usr/lib/hadoop-0.20-mapreduce</code>
+                      and
+                      <code class="mono">hadoop-common-2.6.0-cdh5.13.0.jar</code>
+                      from <code class="mono">/usr/lib/hadoop</code> through
+                      <strong>Build Path → Libraries → Add External JARs</strong>,
+                      then export the project as
+                      <code class="mono">SalesAnalysis.jar</code> and set the
+                      <strong>Main-Class</strong> to
+                      <code class="mono">salesanalysis.SalesAnalysis</code> so it
+                      is embedded in the JAR manifest.
+                    </p>
+                  </div>
+                </li>
+                <li class="step">
+                  <span class="step-num">3</span>
+                  <div class="step-body">
+                    <h3>Run these commands in Cloudera Terminal</h3>
+                    <p class="subhead-space">
+                      Place <code class="mono">sales.txt</code> and
+                      <code class="mono">SalesAnalysis.jar</code> in the same
+                      folder, then run the commands one by one.
+                    </p>
+                    <div class="code-card">
+                      <div class="code-head">
+                        <span class="code-name"
+                          ><span class="code-dots"><i></i><i></i><i></i></span>
+                          Cloudera Terminal · Commands</span
+                        >
+                        <button
+                          class="copy-btn"
+                          type="button"
+                          data-copy
+                          aria-label="Copy code"
+                        >
+                          <svg class="icon icon-sm"><use href="#i-copy"></use></svg
+                          ><span>Copy code</span>
+                        </button>
+                      </div>
+                      <pre><code># 1. Create the input directory in HDFS
+hdfs dfs -mkdir -p /user/cloudera/input_sales
+
+# 2. Upload your local text file into HDFS
+hdfs dfs -put sales.txt /user/cloudera/input_sales
+
+# 3. Run the MapReduce job
+hadoop jar SalesAnalysis.jar /user/cloudera/input_sales /user/cloudera/output_sales
+
+# 4. View the results
+hdfs dfs -cat /user/cloudera/output_sales/part-r-00000</code></pre>
+                    </div>
+                    <aside class="callout tip hdfs-quick-tip">
+                      <div class="callout-icon">
+                        <svg class="icon"><use href="#i-folder"></use></svg>
+                      </div>
+                      <div>
+                        <strong
+                          >HDFS quick tip — use
+                          <code class="mono">/user/cloudera</code></strong
+                        >
+                        <p>
+                          Your default HDFS home is
+                          <code class="mono">/user/cloudera</code>, not
+                          <code class="mono">/</code>. Keep every input and
+                          output folder there to avoid permission errors.
+                        </p>
+                        <div class="hdfs-url-bar">
+                          <span class="hdfs-url-label">Browse HDFS</span>
+                          <a
+                            class="hdfs-url"
+                            href="http://quickstart.cloudera:50070/explorer.html#/user/cloudera"
+                            target="_blank"
+                            rel="noopener"
+                            >http://quickstart.cloudera:50070/explorer.html#/user/cloudera</a
+                          >
+                          <button
+                            class="copy-btn"
+                            type="button"
+                            data-copy-url="http://quickstart.cloudera:50070/explorer.html#/user/cloudera"
+                            aria-label="Copy HDFS Web UI URL"
+                          >
+                            <svg class="icon icon-sm"><use href="#i-copy"></use></svg
+                            ><span>Copy URL</span>
+                          </button>
+                        </div>
+                      </div>
+                    </aside>
+                    <div class="callout terminal subhead-space">
+                      <div class="callout-icon">
+                        <svg class="icon"><use href="#i-info"></use></svg>
+                      </div>
+                      <div>
+                        <strong>Main Class is already in the JAR</strong>
+                        <p>
+                          The JAR manifest contains
+                          <code class="mono">salesanalysis.SalesAnalysis</code>,
+                          so the <code class="mono">hadoop jar</code> command only
+                          needs the JAR and the two paths. If you forget to set
+                          the Main-Class while exporting, Hadoop will ask you to
+                          provide the class name.
                         </p>
                       </div>
                     </div>
@@ -4927,7 +6501,7 @@ hdfs dfs -cat /output_eo/part-r-00000</code></pre>
           menuIcon.setAttribute("href", "#i-menu");
         }
 
-        /* Tasks dropdown — items are data-driven, so adding Task 3 later
+        /* Tasks dropdown — items are data-driven, so adding another task later
            only needs one more .tasks-menu-item in the navbar HTML. */
         var tasksDropdown = document.getElementById("tasksDropdown");
         var tasksToggle = document.getElementById("tasksMenuBtn");
@@ -5000,6 +6574,7 @@ hdfs dfs -cat /output_eo/part-r-00000</code></pre>
           "shared",
           "tasks",
           "tasks2",
+          "tasks3",
         ];
 
         function normalize(hash) {
@@ -5056,6 +6631,18 @@ hdfs dfs -cat /output_eo/part-r-00000</code></pre>
           if (routeEl) {
             e.preventDefault();
             go(routeEl.getAttribute("data-route"), true);
+            var routeScroll = routeEl.getAttribute("data-scroll");
+            if (routeScroll) {
+              var routeTarget = document.getElementById(routeScroll);
+              if (routeTarget) {
+                setTimeout(function () {
+                  routeTarget.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  });
+                }, 0);
+              }
+            }
             return;
           }
           var scrollEl = e.target.closest("[data-scroll]");
@@ -5102,31 +6689,46 @@ hdfs dfs -cat /output_eo/part-r-00000</code></pre>
           }
           return legacyCopy(text);
         }
+        function showCopyFeedback(btn, ok) {
+          var label = btn.querySelector("span");
+          var icon = btn.querySelector("use");
+          if (!label || !icon) return;
+          if (!btn._copyLabel) btn._copyLabel = label.textContent;
+          if (!btn._copyAria) {
+            btn._copyAria = btn.getAttribute("aria-label") || "Copy";
+          }
+          label.textContent = ok ? "Copied!" : "Copy failed";
+          icon.setAttribute("href", ok ? "#i-check" : "#i-info");
+          btn.classList.toggle("copied", ok);
+          btn.setAttribute(
+            "aria-label",
+            ok ? "Copied to clipboard" : "Copy failed",
+          );
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            label.textContent = btn._copyLabel;
+            icon.setAttribute("href", "#i-copy");
+            btn.classList.remove("copied");
+            btn.setAttribute("aria-label", btn._copyAria);
+          }, 1600);
+        }
         document.querySelectorAll("[data-copy]").forEach(function (btn) {
           btn.addEventListener("click", async function () {
             var card = btn.closest(".code-card");
             if (!card) return;
             var code = card.querySelector("code");
             if (!code) return;
-            var ok = await copyText(code.innerText || code.textContent);
-            var label = btn.querySelector("span");
-            var icon = btn.querySelector("use");
-            if (!label || !icon) return;
-            var original = label.textContent;
-            label.textContent = ok ? "Copied!" : "Copy failed";
-            icon.setAttribute("href", ok ? "#i-check" : "#i-info");
-            btn.classList.toggle("copied", ok);
-            btn.setAttribute(
-              "aria-label",
-              ok ? "Copied to clipboard" : "Copy failed",
+            showCopyFeedback(
+              btn,
+              await copyText(code.innerText || code.textContent),
             );
-            clearTimeout(btn._copyTimer);
-            btn._copyTimer = setTimeout(function () {
-              label.textContent = original;
-              icon.setAttribute("href", "#i-copy");
-              btn.classList.remove("copied");
-              btn.setAttribute("aria-label", "Copy code");
-            }, 1600);
+          });
+        });
+        document.querySelectorAll("[data-copy-url]").forEach(function (btn) {
+          btn.addEventListener("click", async function () {
+            var url = btn.getAttribute("data-copy-url");
+            if (!url) return;
+            showCopyFeedback(btn, await copyText(url));
           });
         });
 
@@ -5424,6 +7026,220 @@ hdfs dfs -cat /output_eo/part-r-00000</code></pre>
               );
               outputBox.appendChild(
                 make("eo-final-line", key + padding + t.count),
+              );
+            });
+          }
+
+          function show(index) {
+            current = Math.max(0, Math.min(STAGES.length - 1, index));
+            tabs.forEach(function (tab, i) {
+              var active = i === current;
+              tab.classList.toggle("active", active);
+              tab.setAttribute("aria-selected", active ? "true" : "false");
+            });
+            panels.forEach(function (panel, i) {
+              panel.hidden = i !== current;
+            });
+            stepCount.textContent =
+              "Step " + (current + 1) + " of " + STAGES.length + " · " + STAGES[current];
+            prevBtn.disabled = current === 0;
+            nextBtn.disabled = current === STAGES.length - 1;
+          }
+
+          tabs.forEach(function (tab, i) {
+            tab.addEventListener("click", function () { show(i); });
+          });
+          prevBtn.addEventListener("click", function () { show(current - 1); });
+          nextBtn.addEventListener("click", function () { show(current + 1); });
+
+          renderMap();
+          renderShuffle();
+          renderReduce();
+          show(0);
+        })();
+
+        /* ---------- 8c. Sales pipeline visualizer ----------
+           Data is derived from the exact eight sales.txt lines so every
+           stage mirrors SalesMapper, SalesReducer, and part-r-00000. */
+        (function initSalesVisualizer() {
+          var viz = document.getElementById("sales-visualizer");
+          if (!viz) return;
+
+          var LINES = [
+            "Product Quantity Price",
+            "Laptop 2 1000",
+            "Mouse 5 20",
+            "Keyboard 3 50",
+            "Laptop 1 1000",
+            "BadRow 4",
+            "Mouse 3 20",
+            "Keyboard 2 50",
+          ];
+          var STAGES = ["Input", "Map Phase", "Shuffle & Sort", "Reduce & Output"];
+
+          var tabs = viz.querySelectorAll("[data-viz-tab]");
+          var panels = viz.querySelectorAll("[data-viz-stage]");
+          var stepCount = viz.querySelector("#viz3StepCount");
+          var prevBtn = viz.querySelector("#viz3Prev");
+          var nextBtn = viz.querySelector("#viz3Next");
+          var mapBox = viz.querySelector("#viz3Map");
+          var shuffleBox = viz.querySelector("#viz3Shuffle");
+          var calcBox = viz.querySelector("#viz3Calc");
+          var outputBox = viz.querySelector("#viz3Output");
+          var current = 0;
+
+          // Stage 2: validate like SalesMapper, then emit ("Product", "revenue,quantity").
+          var emitted = [];
+          LINES.forEach(function (line, lineIndex) {
+            var parts = line.trim().split(/\s+/);
+            if (parts.length !== 3) {
+              emitted.push({
+                raw: line,
+                line: lineIndex + 1,
+                invalid: true,
+                reason: "parts.length != 3",
+              });
+              return;
+            }
+            try {
+              var quantity = parseInt(parts[1], 10);
+              var price = parseInt(parts[2], 10);
+              if (isNaN(quantity) || isNaN(price)) {
+                throw new Error("NumberFormatException");
+              }
+              emitted.push({
+                raw: line,
+                line: lineIndex + 1,
+                product: parts[0],
+                value: quantity * price + "," + quantity,
+                invalid: false,
+              });
+            } catch (e) {
+              emitted.push({
+                raw: line,
+                line: lineIndex + 1,
+                invalid: true,
+                reason: "NumberFormatException",
+              });
+            }
+          });
+
+          // Stage 3: Hadoop groups by key and sorts product names alphabetically.
+          var groups = Object.create(null);
+          emitted.forEach(function (item) {
+            if (item.invalid) return;
+            if (!groups[item.product]) groups[item.product] = [];
+            groups[item.product].push(item.value);
+          });
+          var keys = Object.keys(groups).sort();
+
+          function make(className, text) {
+            var node = document.createElement("span");
+            node.className = className;
+            if (text !== undefined) node.textContent = text;
+            return node;
+          }
+          function productTone(product) {
+            if (product === "Laptop") return "tone-1";
+            if (product === "Mouse") return "tone-2";
+            return "tone-3";
+          }
+          function splitValue(value) {
+            var pair = value.split(",");
+            return { revenue: parseInt(pair[0], 10), quantity: parseInt(pair[1], 10) };
+          }
+          function totals(product) {
+            var revenue = 0;
+            var quantity = 0;
+            groups[product].forEach(function (value) {
+              var pair = splitValue(value);
+              revenue += pair.revenue;
+              quantity += pair.quantity;
+            });
+            return { revenue: revenue, quantity: quantity };
+          }
+
+          function renderMap() {
+            mapBox.textContent = "";
+            emitted.forEach(function (item) {
+              if (item.invalid) {
+                var skip = make(
+                  "viz-token eo-token-skip",
+                  item.raw + " — Skipped (" + item.reason + ")",
+                );
+                skip.title = "Line " + item.line + ": skipped by SalesMapper";
+                mapBox.appendChild(skip);
+              } else {
+                var pill = make(
+                  "viz-token " + productTone(item.product),
+                  '("' + item.product + '", "' + item.value + '")',
+                );
+                pill.title =
+                  "Line " +
+                  item.line +
+                  ': ("' +
+                  item.product +
+                  '", "' +
+                  item.value +
+                  '") via context.write(product, valueOut)';
+                mapBox.appendChild(pill);
+              }
+            });
+          }
+
+          function renderShuffle() {
+            shuffleBox.textContent = "";
+            keys.forEach(function (key, i) {
+              var row = make("viz-group");
+              row.appendChild(make("viz-key " + productTone(key), key));
+              row.appendChild(make("viz-arrow", "→"));
+              row.appendChild(make("viz-ones", "[" + groups[key].join(", ") + "]"));
+              row.title = "Shuffle & Sort group " + (i + 1) + " of " + keys.length;
+              shuffleBox.appendChild(row);
+            });
+          }
+
+          function renderReduce() {
+            calcBox.textContent = "";
+            keys.forEach(function (key) {
+              var values = groups[key];
+              var pairLines = values.map(function (value) {
+                var pair = value.split(",");
+                return '["' + pair[0] + '", "' + pair[1] + '"]';
+              });
+              var revenues = values.map(function (value) {
+                return splitValue(value).revenue;
+              });
+              var quantities = values.map(function (value) {
+                return splitValue(value).quantity;
+              });
+              var t = totals(key);
+
+              var card = document.createElement("div");
+              card.className = "eo-calc";
+              var head = document.createElement("h4");
+              head.className = "block-title";
+              head.textContent = key + " group";
+              card.appendChild(head);
+              card.appendChild(make("eo-list", "[" + values.join(", ") + "]"));
+              card.appendChild(make("eo-list", 'split(",") → ' + pairLines.join(", ")));
+              card.appendChild(
+                make("eo-math", "totalRevenue = " + revenues.join(" + ") + " = " + t.revenue),
+              );
+              card.appendChild(
+                make("eo-math", "totalQuantity = " + quantities.join(" + ") + " = " + t.quantity),
+              );
+              calcBox.appendChild(card);
+            });
+
+            outputBox.textContent = "";
+            keys.forEach(function (key) {
+              var t = totals(key);
+              outputBox.appendChild(
+                make(
+                  "eo-final-line",
+                  key.padEnd(12) + String(t.revenue).padEnd(7) + t.quantity,
+                ),
               );
             });
           }
