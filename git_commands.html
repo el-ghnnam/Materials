@@ -1041,6 +1041,7 @@
         <a href="#restoring" class="pill">Restoring</a>
         <a href="#branching" class="pill">Branching</a>
         <a href="#merging" class="pill">Merging</a>
+        <a href="#remotes" class="pill">Remotes</a>
       </nav>
     </div>
   </header>
@@ -1059,8 +1060,8 @@
             <p class="hero__lead">A compact, searchable reference for everyday Git and terminal work — from setup and staging to branching and merging.</p>
           </div>
           <div class="hero__total">
-            <strong>37</strong>
-            <span>commands · 9 sections</span>
+            <strong>44</strong>
+            <span>commands · 10 sections</span>
           </div>
         </div>
         <ul class="hero__stats">
@@ -1073,6 +1074,7 @@
           <li><a href="#restoring"><span>Restoring</span><strong>3</strong></a></li>
           <li><a href="#branching"><span>Branching</span><strong>9</strong></a></li>
           <li><a href="#merging"><span>Merging</span><strong>2</strong></a></li>
+          <li><a href="#remotes"><span>Remotes</span><strong>7</strong></a></li>
         </ul>
       </div>
 
@@ -1950,6 +1952,239 @@
           </div>
         </div>
       </section>
+
+      <!-- ============================================================ -->
+      <!-- 10. Remotes & Collaboration                                  -->
+      <!-- ============================================================ -->
+      <section class="category" id="remotes" data-category>
+        <h2 class="category-title">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </span>
+          Remotes &amp; Collaboration
+        </h2>
+        <div class="card-grid">
+          <div class="callout callout--info" data-searchable>
+            <span class="callout__icon" aria-hidden="true">i</span>
+            <span><strong>When to use <code>git remote</code>.</strong> Remote commands connect a local repository you own to a remote repository you own (for example, on GitHub) so you can push and pull commits between them.</span>
+          </div>
+
+          <div class="sub-label">Connect a remote</div>
+
+          <div class="command-card" id="remote-add" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git remote add origin &lt;repo_link&gt;</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Safe</span>
+                <button type="button" class="copy-btn" data-copy="git remote add origin &lt;repo_link&gt;" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Connects your local repository to a remote repository you own. After this, Git knows where <code>origin</code> points.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>remote</code><span>Manages connections to remote repositories.</span></div>
+              <div class="flag-item"><code>origin</code><span>An alias (nickname) for the remote URL. <code>origin</code> is the default convention, but you can name it anything.</span></div>
+              <div class="flag-item"><code>&lt;repo_link&gt;</code><span>The remote URL. On GitHub, copy the HTTPS link from the <strong>Code</strong> button.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git remote add origin https://github.com/you/my-repo.git</code>
+            </div>
+            <div class="callout callout--info">
+              <span class="callout__icon" aria-hidden="true">i</span>
+              <span><strong>Multiple remotes.</strong> One local repo can connect to more than one remote by using different aliases, for example: <code>git remote add origin2 &lt;second_repo_link&gt;</code>.</span>
+            </div>
+          </div>
+
+          <div class="sub-label">Inspect remotes</div>
+
+          <div class="command-card" id="remote-list" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git remote -v</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Safe</span>
+                <button type="button" class="copy-btn" data-copy="git remote -v" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Lists all configured remote aliases and their URLs. Read-only — it helps you confirm where your local repo is connected.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>-v</code><span>Verbose: shows both the fetch and push URL for each remote.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git remote -v → origin https://github.com/you/my-repo.git (fetch/push)</code>
+            </div>
+          </div>
+
+          <div class="command-card" id="remote-show" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git remote show origin</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Safe</span>
+                <button type="button" class="copy-btn" data-copy="git remote show origin" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Shows detailed information about a specific remote, including its URL, tracked branches, and how local branches are configured for <code>push</code> and <code>pull</code>.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>show &lt;name&gt;</code><span>Inspect one remote by its alias (for example, <code>origin</code>).</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git remote show origin</code>
+            </div>
+          </div>
+
+          <div class="command-card" id="remote-remove" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git remote remove &lt;remote-name&gt;</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--caution"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Caution</span>
+                <button type="button" class="copy-btn" data-copy="git remote remove &lt;remote-name&gt;" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Removes a remote connection/alias from your local repository, such as <code>origin</code> or a second remote like <code>origin2</code>.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>&lt;remote-name&gt;</code><span>The alias to remove (for example, <code>origin</code>).</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git remote remove origin</code>
+            </div>
+            <div class="callout callout--info">
+              <span class="callout__icon" aria-hidden="true">i</span>
+              <span><strong>Local link only.</strong> This removes the connection from your local repo — it does <strong>not</strong> delete your local files or the repository on GitHub.</span>
+            </div>
+          </div>
+
+          <div class="sub-label">Sync with a remote</div>
+
+          <div class="command-card" id="remote-push" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code"><code>git push -u origin main</code></div>
+              <div class="cmd-actions">
+                <span class="badge badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Safe</span>
+                <button type="button" class="copy-btn" data-copy="git push -u origin main" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Pushes commits from your current local branch to the <code>main</code> branch on <code>origin</code>, publishing your work to the remote repository.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>-u</code> / <code>--set-upstream</code><span>Saves the link between your local branch and the remote branch. After that, you can just run <code>git push</code> (or push to a different remote if you have multiple).</span></div>
+              <div class="flag-item"><code>origin</code><span>The remote alias to push to.</span></div>
+              <div class="flag-item"><code>main</code><span>The remote branch that receives the commits.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git push -u origin main</code>
+            </div>
+          </div>
+
+          <div class="command-card" id="remote-pull" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code">
+                <code>git pull</code>
+                <span class="alias-arrow" aria-hidden="true">/</span>
+                <code>git pull &lt;remote&gt; &lt;branch&gt;</code>
+              </div>
+              <div class="cmd-actions">
+                <span class="badge badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Safe</span>
+                <button type="button" class="copy-btn" data-copy="git pull" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Downloads the latest commits from a remote repository and merges them into your current branch, keeping your local copy up to date.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>git pull</code><span>Shorthand: uses the upstream branch you set earlier with <code>-u</code>.</span></div>
+              <div class="flag-item"><code>&lt;remote&gt; &lt;branch&gt;</code><span>Explicit form: choose exactly which remote and branch to pull from, for example <code>git pull origin main</code>.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git pull origin main</code>
+            </div>
+          </div>
+
+          <div class="sub-label">Get a repository</div>
+
+          <div class="command-card" id="remote-clone" data-searchable>
+            <div class="cmd-row">
+              <div class="cmd-code">
+                <code>git clone &lt;repo_link&gt;</code>
+                <span class="alias-arrow" aria-hidden="true">/</span>
+                <code>git clone &lt;repo_link&gt; &lt;folder_name&gt;</code>
+              </div>
+              <div class="cmd-actions">
+                <span class="badge badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Safe</span>
+                <button type="button" class="copy-btn" data-copy="git clone &lt;repo_link&gt;" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+              </div>
+            </div>
+            <p class="cmd-desc">Downloads a full copy of a remote repository to your machine, including its history, and automatically sets up <code>origin</code>.</p>
+            <div class="flag-list">
+              <div class="flag-item"><code>&lt;repo_link&gt;</code><span>Clone into a folder named after the repository.</span></div>
+              <div class="flag-item"><code>&lt;folder_name&gt;</code><span>Optional: choose a custom local folder name, for example <code>git clone &lt;repo_link&gt; my-folder</code>.</span></div>
+            </div>
+            <div class="cmd-example">
+              <span class="cmd-example-label">Example</span>
+              <code>git clone https://github.com/owner/project.git my-folder</code>
+            </div>
+          </div>
+
+          <div class="concept-card" id="remote-workflow-concept" data-searchable>
+            <h3>Collaborator vs. Fork &amp; Pull Request</h3>
+            <p>After you clone a repository, the right way to contribute depends on whether you have write access to the original repo.</p>
+            <div class="callout callout--info">
+              <span class="callout__icon" aria-hidden="true">i</span>
+              <span><strong>If you ARE a Collaborator:</strong> you have permission to push directly to the original repository.</span>
+            </div>
+            <div class="callout callout--caution">
+              <span class="callout__icon" aria-hidden="true">!</span>
+              <span><strong>If you are NOT a Collaborator:</strong> you cannot push to the original repo. Fork it, work on your own copy, then propose changes with a Pull Request.</span>
+            </div>
+          </div>
+
+          <div class="walkthrough" id="remote-workflow" data-searchable>
+            <h3>Fork &amp; Pull Request workflow</h3>
+            <p>Use this path when you want to contribute to a project you do not own.</p>
+            <div class="walkthrough__steps">
+              <div class="step">
+                <span class="step__num" aria-hidden="true">1</span>
+                <div class="step__body">
+                  <span class="step__title">Fork</span>
+                  <span class="step__desc">Create a copy of the original repository in your own GitHub account.</span>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__num" aria-hidden="true">2</span>
+                <div class="step__body">
+                  <span class="step__title">Clone your fork</span>
+                  <span class="step__desc">Clone the forked repository from <em>your</em> GitHub account to your machine: <code>git clone &lt;your_fork_link&gt;</code>.</span>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__num" aria-hidden="true">3</span>
+                <div class="step__body">
+                  <span class="step__title">Commit and push</span>
+                  <span class="step__desc">Make changes locally, commit them, then push to your fork: <code>git push</code>. Use <code>git pull</code> to stay up to date.</span>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__num" aria-hidden="true">4</span>
+                <div class="step__body">
+                  <span class="step__title">Open a Pull Request (PR)</span>
+                  <span class="step__desc">On GitHub, open a PR from your fork back to the original owner's repository to propose your changes.</span>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__num" aria-hidden="true">5</span>
+                <div class="step__body">
+                  <span class="step__title">Review and decision</span>
+                  <span class="step__desc">The original owner reviews your PR. If the changes are helpful, they <strong>merge</strong> it; otherwise, they <strong>reject/close</strong> it.</span>
+                </div>
+              </div>
+            </div>
+            <div class="callout callout--info">
+              <span class="callout__icon" aria-hidden="true">i</span>
+              <span><strong>Collaborator shortcut.</strong> If you are a collaborator, skip the fork and PR: clone the original repo, commit your changes, and <code>git push</code> directly.</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -2069,7 +2304,7 @@
         const badgeText = badgeEl ? ' ' + badgeEl.textContent : '';
         const exampleEl = card.querySelector('.cmd-example code');
         const exampleText = exampleEl ? ' ' + exampleEl.textContent : '';
-        const explainerText = card.matches('.concept-card, .walkthrough')
+        const explainerText = card.matches('.concept-card, .walkthrough, .callout')
           ? ' ' + card.textContent
           : '';
         return (codeText + descText + badgeText + exampleText + explainerText).toLowerCase();
